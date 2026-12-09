@@ -19,6 +19,7 @@ store = ["qdrant-client>=1.10", "fastembed>=0.4", "snowballstemmer>=2.2"]
 neo4j = ["neo4j>=5.20"]
 serve = ["mcp>=2.0"]
 web = ["fastapi>=0.110", "uvicorn>=0.29"]
+monitor = ["langfuse>=5"]
 dev = ["pytest>=8", "ruff>=0.5"]
 
 [tool.setuptools.packages.find]

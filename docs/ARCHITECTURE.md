@@ -21,8 +21,9 @@ MCP, RAG and agent parts sit.
 | CI (ruff, tests, image build + smoke test) and a manual eval workflow | Built | `.github/workflows/` |
 | Web app: reader page, JSON API with quota caps, MCP at /mcp | Live at spoiler-safe-companion.onrender.com | `web/` |
 | Render Blueprint | Deployed (free plan) | `render.yaml` |
+| Monitoring: running stats in /api/health, Langfuse traces per question | Built, tested (in-memory exporter) | `monitor.py` |
 
-124 tests; about 3,200 lines of Python in `src/` and `evals/`.
+129 tests; about 3,200 lines of Python in `src/` and `evals/`.
 
 ## The one idea
 

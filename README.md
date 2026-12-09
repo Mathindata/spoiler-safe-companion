@@ -137,3 +137,21 @@ a time.
 Free services sleep after 15 minutes without traffic and take about a minute to wake up.
 Free instances have 512 MB of memory: `/api/health` reports `peak_memory_mb`, so check it
 after a few questions.
+
+## Monitoring
+
+Two layers:
+
+- **Running stats** (always on): `/api/health` shows answer statuses, p50/p95 seconds per
+  question, the share of questions where the guard rejected a draft, and cache hits.
+- **Traces** (Langfuse, optional): one tree per question. The question is an `agent`
+  observation; under it, each model call is a `generation`, each MCP call a `tool` (with the
+  MCP SDK's own `tools/call` span inside), and each guard check a `guardrail` (the judge's model
+  call sits inside it). Rejected drafts show as WARNING. Traces are private to you.
+
+To turn tracing on:
+1. Sign up at cloud.langfuse.com (Hobby plan: free, no card), create a project, and create API
+   keys in its settings.
+2. Locally: put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL` (the
+   region URL shown with your keys) in `.env`, `pip install -e ".[monitor]"`, run the app.
+3. On Render: add the same three variables in the service's Environment tab.

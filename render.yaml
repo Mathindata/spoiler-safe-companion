@@ -17,3 +17,9 @@ services:
         value: "60"
       - key: JUDGE_ROLES
         value: gemma_fast,extractor
+      - key: LANGFUSE_PUBLIC_KEY   # optional: tracing (cloud.langfuse.com, free Hobby plan)
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_BASE_URL     # your project's region, e.g. https://us.cloud.langfuse.com
+        sync: false               # set in the dashboard, so a sync never overwrites it

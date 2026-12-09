@@ -18,7 +18,7 @@ RUN useradd --create-home app
 # Dependencies first, so code changes don't reinstall them (Docker caches this layer).
 COPY pyproject.toml ./
 RUN mkdir -p src/companion && touch src/companion/__init__.py \
-    && pip install -e ".[store,serve,web]" \
+    && pip install -e ".[store,serve,web,monitor]" \
     && chown -R app /app
 
 # Everything from here runs as a normal user, not root.

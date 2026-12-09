@@ -23,6 +23,10 @@ Protecting the free API quota (the Gemini key is the owner's free tier)
     - one question runs at a time (the model calls are blocking, and the rate limits are
       per minute anyway); others wait their turn.
 
+Monitoring: /api/health carries running stats (statuses, p50/p95 seconds, guard rejection
+rate); with LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY set, every question is also traced in
+Langfuse (see companion.monitor).
+
 Environment: GEMINI_API_KEY (without it, /api/ask says so; search and /mcp still work),
 BOOK, TITLE, AGENT_ROLES, JUDGE_ROLES ("none" to skip), DAILY_QUESTIONS, PER_IP,
 PER_IP_WINDOW, ALLOWED_HOSTS (extra Host names for /mcp), RENDER_EXTERNAL_HOSTNAME (set by
@@ -50,6 +54,7 @@ from pydantic import BaseModel, Field
 from ..agent.loop import FALLBACK, NOT_FOUND, UNAVAILABLE, Agent
 from ..guard.leak_guard import LeakGuard, NameIndex
 from ..llm import PACIFIC
+from ..monitor import Monitor, Stats, TracedClient, TracedGuard, TracedLLM, make_monitor
 from ..tools.mcp_server import build_server
 
 STATIC = Path(__file__).parent / "static"
@@ -124,11 +129,14 @@ def _transport_security() -> TransportSecuritySettings:
 
 
 def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
-               limits: Limits | None = None, cache_size: int = 500) -> FastAPI:
+               limits: Limits | None = None, cache_size: int = 500,
+               monitor: Monitor | None = None) -> FastAPI:
     chapters = max(c.chapter for c in chunks)
     server = build_server(retriever, graph, chapters=chapters, title=title)
     mcp_app = server.streamable_http_app(stateless_http=True, transport_security=_transport_security())
     limits = limits or Limits()
+    monitor = monitor or Monitor()
+    stats = Stats()
     cache: OrderedDict[tuple[str, int], dict] = OrderedDict()
     turn = asyncio.Lock()
 
@@ -136,6 +144,7 @@ def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
     async def lifespan(_app):
         async with mcp_app.router.lifespan_context(mcp_app):  # MCP session manager
             yield
+        monitor.flush()  # send buffered traces before the process exits
 
     app = FastAPI(title="Spoiler-safe companion", lifespan=lifespan, docs_url="/api/docs",
                   openapi_url="/api/openapi.json")
@@ -148,7 +157,8 @@ def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
     def health():
         return {"ok": True, "title": title, "chapters": chapters,
                 "knowledge_graph_upto": graph.last_chapter, "agent": agent is not None,
-                "questions_left_today": limits.left_today(), "peak_memory_mb": _peak_memory_mb()}
+                "questions_left_today": limits.left_today(), "peak_memory_mb": _peak_memory_mb(),
+                "tracing": monitor.enabled, "stats": stats.summary()}
 
     @app.post("/api/ask")
     async def ask(body: Ask, request: Request):
@@ -160,18 +170,26 @@ def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
         key = (" ".join(body.question.lower().split()), body.chapter)
         if key in cache:
             cache.move_to_end(key)
-            return {**cache[key], "cached": True}
+            hit = {**cache[key], "cached": True}
+            stats.record(hit["status"], 0.0, hit["checks"], cached=True)
+            return hit
         fwd = request.headers.get("x-forwarded-for", "")  # behind Render's proxy
         ip = fwd.split(",")[0].strip() or (request.client.host if request.client else "?")
         if reason := limits.refuse(ip):
             return JSONResponse({"error": reason}, 429)
 
         t0 = time.monotonic()
-        async with turn, Client(server) as client:
-            res = await agent.run(body.question, body.chapter, client)
+        async with turn:
+            with monitor.observe("question", as_type="agent", root=True,
+                                 input={"question": body.question, "chapter": body.chapter}) as root:
+                async with Client(server) as client:
+                    res = await agent.run(body.question, body.chapter, TracedClient(client, monitor))
+                status = _status(res.text, res.passed, body.chapter)
+                root.update(output=res.text, metadata={"status": status, "citations": res.citations,
+                                                       "checks": [v.check for v in res.verdicts]})
         out = {
             "answer": res.text,
-            "status": _status(res.text, res.passed, body.chapter),
+            "status": status,
             "citations": [{"ref": r, "chapter": res.evidence[r].chapter, "text": res.evidence[r].text}
                           for r in res.citations if r in res.evidence],
             "checks": [v.check + ("" if v.ok else " failed") for v in res.verdicts],  # names only
@@ -179,6 +197,7 @@ def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
             "seconds": round(time.monotonic() - t0, 1),
             "cached": False,
         }
+        stats.record(status, out["seconds"], out["checks"], cached=False)
         if out["status"] != "unavailable":  # an outage is not an answer worth keeping
             cache[key] = out
             if len(cache) > cache_size:
@@ -199,16 +218,19 @@ def create_from_data() -> FastAPI:
     book = int(os.environ.get("BOOK", 1184))
     chunks, _ = load_chunks(book)
     agent = None
+    monitor = make_monitor()
     if os.environ.get("GEMINI_API_KEY"):
         judge_roles = os.environ.get("JUDGE_ROLES", "gemma_fast,extractor")
-        judge = None if judge_roles == "none" else _client(judge_roles, 120)
-        llm = _client(os.environ.get("AGENT_ROLES", "extractor,extractor_backup"), 60)
-        agent = Agent(llm, LeakGuard(NameIndex(chunks), judge=judge), max_steps=8, protocol="tools")
+        judge = None if judge_roles == "none" else TracedLLM(_client(judge_roles, 120), monitor, "judge")
+        llm = TracedLLM(_client(os.environ.get("AGENT_ROLES", "extractor,extractor_backup"), 60),
+                        monitor, "agent")
+        guard = TracedGuard(LeakGuard(NameIndex(chunks), judge=judge), monitor)
+        agent = Agent(llm, guard, max_steps=8, protocol="tools")
     limits = Limits(daily=int(os.environ.get("DAILY_QUESTIONS", 60)),
                     per_ip=int(os.environ.get("PER_IP", 5)),
                     window=float(os.environ.get("PER_IP_WINDOW", 600)))
     return create_app(open_retriever(book), open_graph(book), chunks, agent=agent, limits=limits,
-                      title=os.environ.get("TITLE", "The Count of Monte Cristo"))
+                      title=os.environ.get("TITLE", "The Count of Monte Cristo"), monitor=monitor)
 
 
 def main() -> None:

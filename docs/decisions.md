@@ -229,8 +229,8 @@ Three failures, three causes. Fixes are general, not tuned to these 10 questions
   agent's search mode becomes whichever has the best recall@5 on these queries (ties keep
   dense), provided it stays >= 85% on the 20 reader questions. Caveat: the queries come from
   the same 5 facts as the agent eval, so this set is small and tied to those facts.
-- **Result (agent queries, k=5):** dense 9/14 (64%), bm25 9-11/14, hybrid 12/14 (86%) in all
-  three variants. By the rule, the MCP tool's default search mode is now **hybrid**; the
+- **Result (agent queries, k=5):** dense 9/14 (64%), bm25 9-11/14, hybrid 12/14 (86%) in three
+  of its four variants (hybrid with question words dropped: 10/14). By the rule, the MCP tool's default search mode is now **hybrid**; the
   reader-question condition holds (hybrid 85-90% there earlier). Tie between the hybrid
   variants broken by simplicity, not by the pre-fixed rule: hybrid-plain is what
   mode="hybrid" already does, and MRR differs by at most 0.03.
@@ -278,3 +278,23 @@ Three failures, three causes. Fixes are general, not tuned to these 10 questions
   it fits, with little headroom. If the service is ever killed for memory, cap the embedding
   runtime's threads and memory arena first. A local answer took 81 s; cause not yet measured
   (likely the Gemma judge's timeout before Flash Lite takes over).
+
+## Monitoring (Dec 8)
+
+- **Two layers.** Aggregate stats in /api/health answer "how is it doing?" (statuses, p50/p95
+  latency, guard rejection rate); Langfuse traces answer "what happened in this question?".
+- **Langfuse Cloud, Hobby plan:** free, no card, 50k units a month, 30 days of data. At 60
+  questions a day and roughly 10-15 observations each, about 20-27k units a month.
+- **Python SDK v5** (OpenTelemetry based). Observation types match the parts: agent (the
+  question), generation (model calls), tool (MCP calls), guardrail (the leak guard).
+- **Wrappers, not agent changes:** TracedLLM, TracedClient and TracedGuard sit around the
+  objects the agent already uses. The judge is wrapped inside the guard, so its call nests
+  under the guard check.
+- **Each question starts a fresh trace context.** In testing, a span left current at startup
+  became the parent of every question; a question must always be its own trace.
+- **Tested without network:** the real Langfuse client with an in-memory span exporter; the
+  test checks the tree shape, the types, that the judge nests under the guard, and that the
+  rejected draft is in the trace but not in the API response.
+- **Cost in memory:** +14 MB measured (448 -> about 462 of 512 MB on Render). Imported only
+  when the keys are set.
+- **Privacy:** traces hold visitors' questions; the page says so. IPs are not logged.
