@@ -273,3 +273,8 @@ Three failures, three causes. Fixes are general, not tuned to these 10 questions
   model loaded; /api/health reports peak memory so this is measured after the first deploy.
 - **Page design:** one memorable element, the bookmark strip (117 chapter ticks; unread ones
   sealed in wax red). Serif (Spectral) for the book's words, sans (Manrope) for controls.
+- **First deploy (Dec 8):** live on Render's free plan from the Blueprint. The smoke test passes
+  against the public /mcp from outside. Peak memory 448 MB of 512 MB (87%) after one question:
+  it fits, with little headroom. If the service is ever killed for memory, cap the embedding
+  runtime's threads and memory arena first. A local answer took 81 s; cause not yet measured
+  (likely the Gemma judge's timeout before Flash Lite takes over).

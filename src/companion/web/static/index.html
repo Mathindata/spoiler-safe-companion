@@ -265,6 +265,7 @@
         $("result").innerHTML = `<div class="answer blocked"><p class="answer-text error">${esc(msg)}</p></div>`;
       } else {
         render(data, chapter);
+        refreshBudget();
       }
     } catch {
       $("result").innerHTML = `<div class="answer blocked"><p class="answer-text error">The server did not answer. If it was asleep, it takes about a minute to wake up: ask again shortly.</p></div>`;
@@ -274,16 +275,21 @@
     }
   });
 
-  async function init() {
-    $("mcp-url").textContent = new URL("mcp", location.href).href;
+  async function refreshBudget() {
     try {
       const h = await (await fetch("api/health")).json();
-      total = h.chapters || total;
-      $("total").textContent = total;
-      range.max = num.max = total;
       if (!h.agent) $("budget").textContent = "Questions are switched off on this server (no model key configured).";
       else $("budget").textContent = `This demo runs on a free model quota: ${h.questions_left_today} new questions left today. Repeated questions are free.`;
-    } catch {}
+      return h;
+    } catch { return {}; }
+  }
+
+  async function init() {
+    $("mcp-url").textContent = new URL("mcp", location.href).href;
+    const h = await refreshBudget();
+    total = h.chapters || total;
+    $("total").textContent = total;
+    range.max = num.max = total;
     drawStrip();
     setChapter(store.get() || 8);
   }

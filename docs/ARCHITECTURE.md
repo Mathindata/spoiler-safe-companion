@@ -19,8 +19,8 @@ MCP, RAG and agent parts sit.
 | Agent eval (10 questions, before/after reveal pairs) | Built; first run pending | `evals/agent_eval.py` |
 | Docker image, docker-compose with a Qdrant server | Built; image build runs in CI | `Dockerfile`, `docker-compose.yml` |
 | CI (ruff, tests, image build + smoke test) and a manual eval workflow | Built | `.github/workflows/` |
-| Web app: reader page, JSON API with quota caps, MCP at /mcp | Built, tested; deploy pending | `web/` |
-| Render Blueprint | Written; first deploy pending | `render.yaml` |
+| Web app: reader page, JSON API with quota caps, MCP at /mcp | Live at spoiler-safe-companion.onrender.com | `web/` |
+| Render Blueprint | Deployed (free plan) | `render.yaml` |
 
 124 tests; about 3,200 lines of Python in `src/` and `evals/`.
 

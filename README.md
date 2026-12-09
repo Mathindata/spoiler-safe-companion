@@ -1,5 +1,7 @@
 # Spoiler-safe book companion
 
+**Live demo:** https://spoiler-safe-companion.onrender.com (free hosting: the first visit after a quiet spell takes about a minute to wake up). Public MCP endpoint: `https://spoiler-safe-companion.onrender.com/mcp`.
+
 Ask questions about a long novel and get answers that use only the chapters you have read.
 
 Status: Stage 1 in progress (ingestion, visibility rule, quote verification, extraction).
