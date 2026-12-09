@@ -1,11 +1,12 @@
-# The spoiler-safe MCP server over HTTP, with the book's stores baked in.
+# The web app (reader page + /api/ask + the MCP server at /mcp), with the book's stores baked in.
 #
 #   docker build -t companion .
-#   docker run -p 8000:8000 companion                 MCP endpoint: http://localhost:8000/mcp
+#   docker run -p 8000:8000 --env-file .env companion   page: http://localhost:8000  MCP: /mcp
 #
 # Needs data/chunks/<book>.json, data/qdrant/<book>/ and data/extraction/<book>/ from
 # `python -m companion.store.cli build` and the extraction run. The API key is NOT in the
-# image: the MCP server needs none (it only searches); the agent gets it at run time.
+# image: it comes from the environment at run time (GEMINI_API_KEY). Without it the page,
+# search and /mcp still work; only /api/ask is switched off.
 
 FROM python:3.12-slim
 
@@ -17,7 +18,7 @@ RUN useradd --create-home app
 # Dependencies first, so code changes don't reinstall them (Docker caches this layer).
 COPY pyproject.toml ./
 RUN mkdir -p src/companion && touch src/companion/__init__.py \
-    && pip install -e ".[store,serve]" \
+    && pip install -e ".[store,serve,web]" \
     && chown -R app /app
 
 # Everything from here runs as a normal user, not root.
@@ -34,6 +35,6 @@ COPY --chown=app data/extraction ./data/extraction
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \
-    CMD python -c "import socket,os; socket.create_connection(('127.0.0.1', int(os.environ['PORT'])), 3)"
+    CMD python -c "import os,urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/api/health', timeout=3)"
 
-CMD ["python", "-m", "companion.tools.mcp_server", "--http", "--root", "/app"]
+CMD ["python", "-m", "companion.web.app"]

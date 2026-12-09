@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoiler-safe companion: The Count of Monte Cristo</title>
+<meta name="description" content="Ask about The Count of Monte Cristo up to the chapter you have finished. Every answer is cited and checked for spoilers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #E8EDEF;
+    --sheet: #F4F7F8;
+    --ink: #15293B;
+    --sea: #2E6E7C;
+    --seal: #8D2A39;
+    --slate: #687A86;
+    --rule: #C9D3D8;
+    --serif: "Spectral", Georgia, "Times New Roman", serif;
+    --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); }
+  body { margin: 0; font: 400 1rem/1.55 var(--sans); }
+  main { max-width: 44rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+
+  h1 {
+    font: 400 2.6rem/1.12 var(--serif);
+    letter-spacing: -0.01em;
+    margin: 0 0 0.9rem;
+    max-width: 19ch;
+  }
+  .lede { font-size: 1.05rem; color: var(--slate); margin: 0 0 2.5rem; max-width: 36rem; }
+  h2, .q-label { display: block; font: 600 1.05rem/1.3 var(--sans); margin: 0 0 0.6rem; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* The bookmark: the spoiler rule made visible */
+  .bookmark { margin-bottom: 2rem; }
+  .bookmark-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
+  .bookmark-head label { font-weight: 600; }
+  .read-count { font: 400 1.05rem var(--serif); }
+  .read-count label { font-weight: 400; }
+  .chapter-input { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .chapter-input input {
+    width: 4.2rem; font: 600 1rem var(--sans); color: var(--ink);
+    padding: 0.35rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet);
+  }
+  .strip-wrap { position: relative; height: 3.4rem; }
+  .strip {
+    position: absolute; inset: 0; display: flex; gap: 1px; align-items: stretch;
+    padding: 0.35rem 0; pointer-events: none;
+  }
+  .tick { flex: 1; background: var(--ink); border-radius: 1px; transition: background 120ms; }
+  .tick.sealed {
+    background: repeating-linear-gradient(135deg, var(--seal) 0 2px, transparent 2px 4px);
+    opacity: 0.55;
+  }
+  .tick.here { background: var(--sea); margin-top: -0.35rem; margin-bottom: -0.35rem; }
+  .strip-wrap input[type=range] {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+    opacity: 0; cursor: pointer;
+  }
+  .strip-wrap:focus-within { outline: 2px solid var(--sea); outline-offset: 4px; border-radius: 4px; }
+  .strip-legend { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--slate); margin-top: 0.4rem; }
+  .strip-legend .sealed-note { color: var(--seal); }
+
+  /* Question */
+  form { margin-bottom: 1rem; }
+  .ask-row { display: flex; gap: 0.6rem; align-items: stretch; }
+  textarea {
+    flex: 1; min-height: 3.2rem; resize: vertical;
+    font: 400 1.1rem/1.4 var(--serif); color: var(--ink);
+    padding: 0.7rem 0.85rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet);
+  }
+  textarea:focus, .chapter-input input:focus { outline: 2px solid var(--sea); outline-offset: 1px; }
+  button.ask {
+    font: 600 1rem var(--sans); color: var(--sheet); background: var(--sea);
+    border: 0; border-radius: 8px; padding: 0 1.4rem; cursor: pointer;
+  }
+  button.ask:hover { background: #255C68; }
+  button.ask:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  button.ask:disabled { background: var(--slate); cursor: wait; }
+  .examples { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
+  .examples button {
+    font: 400 0.9rem var(--sans); color: var(--sea); background: transparent;
+    border: 1px solid var(--rule); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer;
+  }
+  .examples button:hover { border-color: var(--sea); }
+  .examples button:focus-visible { outline: 2px solid var(--sea); outline-offset: 1px; }
+  .hint { font-size: 0.9rem; color: var(--slate); margin: 0.7rem 0 2.2rem; }
+
+  /* Answer */
+  #result:empty { display: none; }
+  .answer { border-left: 3px solid var(--sea); padding: 0.2rem 0 0.2rem 1.2rem; margin-bottom: 2.6rem; }
+  .answer.blocked { border-left-color: var(--seal); }
+  .answer.waiting { border-left-color: var(--rule); color: var(--slate); }
+  .answer-text { font: 400 1.3rem/1.5 var(--serif); margin: 0 0 0.8rem; }
+  .verdict { font-size: 0.9rem; color: var(--slate); margin: 0 0 1.2rem; }
+  .verdict.blocked { color: var(--seal); }
+  .passage { margin: 0 0 0.9rem; }
+  .passage summary { cursor: pointer; font-size: 0.9rem; color: var(--sea); list-style: none; }
+  .passage summary::-webkit-details-marker { display: none; }
+  .passage summary:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+  .passage blockquote { margin: 0.35rem 0 0; font: italic 400 1rem/1.65 var(--serif); color: var(--ink); max-width: 38rem; }
+  .passage .full { display: none; }
+  .passage[open] .short { display: none; }
+  .passage[open] .full { display: inline; }
+  .error { color: var(--seal); }
+
+  /* How it works: a real sequence, so numbered */
+  .how { border-top: 1px solid var(--rule); padding-top: 1.8rem; }
+  .how ol { margin: 0; padding-left: 1.3rem; }
+  .how li { margin-bottom: 0.6rem; padding-left: 0.3rem; max-width: 36rem; }
+  .how li::marker { font: 600 1rem var(--serif); color: var(--sea); }
+  footer { margin-top: 2.4rem; font-size: 0.85rem; color: var(--slate); }
+  footer a { color: var(--sea); }
+  code { font: 0.85em/1 ui-monospace, Consolas, monospace; background: var(--sheet); padding: 0.1rem 0.3rem; border-radius: 4px; }
+
+  @media (max-width: 34rem) {
+    main { padding-top: 2.2rem; }
+    h1 { font-size: 2rem; }
+    .ask-row { flex-direction: column; }
+    button.ask { padding: 0.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tick { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask about The Count of Monte Cristo without reading ahead</h1>
+  <p class="lede">Set your bookmark to the last chapter you finished. Answers come only from those chapters, quote the passages they rely on, and are checked for spoilers before you see them.</p>
+
+  <section class="bookmark" aria-labelledby="bm-label">
+    <div class="bookmark-head">
+      <label id="bm-label" for="chapter-range">Your bookmark</label>
+      <span class="read-count chapter-input">
+        <label for="chapter-num">Finished chapter</label>
+        <input id="chapter-num" type="number" min="1" max="117" value="8" inputmode="numeric">
+        <span>of <span id="total">117</span></span>
+      </span>
+    </div>
+    <div class="strip-wrap">
+      <div class="strip" id="strip" aria-hidden="true"></div>
+      <input id="chapter-range" type="range" min="1" max="117" value="8" aria-describedby="sealed-note">
+    </div>
+    <div class="strip-legend">
+      <span>Chapter 1</span>
+      <span class="sealed-note" id="sealed-note">Chapters 9 to 117 stay sealed</span>
+    </div>
+  </section>
+
+  <form id="ask-form">
+    <label for="question" class="q-label">Your question</label>
+    <div class="ask-row">
+      <textarea id="question" maxlength="300" placeholder="Why was Dantès arrested?" required></textarea>
+      <button class="ask" id="ask-btn" type="submit">Ask</button>
+    </div>
+    <ul class="examples" aria-label="Example questions">
+      <li><button type="button">Why was Dantès arrested?</button></li>
+      <li><button type="button">How did Danglars disguise his handwriting?</button></li>
+      <li><button type="button">What did Villefort do with the letter Dantès carried?</button></li>
+      <li><button type="button">Where was Dantès imprisoned?</button></li>
+    </ul>
+  </form>
+  <p class="hint">Try the same question with your bookmark at chapter 3. The arrest has not happened yet, so the companion holds the answer back.</p>
+
+  <section id="result" aria-live="polite"></section>
+
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol>
+      <li>An agent searches the book, but the search can only reach chapters 1 to your bookmark. The limit is set in code, not by the model.</li>
+      <li>It drafts an answer and cites the passages it used.</li>
+      <li>A safety check rejects the draft if it cites anything you have not read, names someone the book has not introduced yet, or claims something the cited passages do not say.</li>
+      <li>You see the checked answer with its passages, or an honest "not found yet".</li>
+    </ol>
+    <footer>
+      <p>Built with retrieval over the book text, an MCP server, a tool-calling agent and a spoiler guard. Code and evaluations: <a href="https://github.com/Mathindata/spoiler-safe-companion">github.com/Mathindata/spoiler-safe-companion</a>. MCP clients can connect to <code id="mcp-url">/mcp</code>.</p>
+      <p id="budget">This demo runs on a free model quota, so there is a daily question limit.</p>
+    </footer>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const range = $("chapter-range"), num = $("chapter-num"), strip = $("strip");
+  let total = 117;
+
+  const store = {
+    get() { try { return parseInt(localStorage.getItem("bookmark"), 10) || null; } catch { return null; } },
+    set(v) { try { localStorage.setItem("bookmark", String(v)); } catch {} },
+  };
+
+  function drawStrip() {
+    strip.innerHTML = "";
+    for (let i = 1; i <= total; i++) {
+      const t = document.createElement("div");
+      t.className = "tick";
+      strip.appendChild(t);
+    }
+  }
+
+  function setChapter(v) {
+    v = Math.min(total, Math.max(1, parseInt(v, 10) || 1));
+    range.value = v; num.value = v;
+    $("sealed-note").textContent = v < total ? `Chapters ${v + 1} to ${total} stay sealed` : "Nothing sealed: you finished the book";
+    range.setAttribute("aria-valuetext", `Finished chapter ${v} of ${total}`);
+    strip.childNodes.forEach((t, i) => {
+      t.className = "tick" + (i + 1 > v ? " sealed" : "") + (i + 1 === v ? " here" : "");
+    });
+    store.set(v);
+  }
+
+  range.addEventListener("input", () => setChapter(range.value));
+  num.addEventListener("change", () => setChapter(num.value));
+
+  document.querySelectorAll(".examples button").forEach((b) =>
+    b.addEventListener("click", () => { $("question").value = b.textContent; $("question").focus(); }));
+
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const VERDICT = {
+    answered: (c) => `Checked: every claim is stated in the passages below, all from chapters 1 to ${c}.`,
+    not_found: (c) => `Nothing in chapters 1 to ${c} answers this. It may come later in the book.`,
+    blocked: (c) => `The safety check stopped the draft answers: they could not be backed by chapters 1 to ${c} alone.`,
+    unavailable: () => "The language models did not respond. Ask again in a minute.",
+  };
+
+  function render(data, chapter) {
+    const blocked = data.status === "blocked";
+    const passages = (data.citations || []).map((p) => {
+      const t = p.text.trim();
+      const short = t.length > 260 ? t.slice(0, 260).replace(/\s+\S*$/, "") + " …" : t;
+      return `<details class="passage"><summary>Chapter ${p.chapter} passage</summary>
+        <blockquote><span class="short">${esc(short)}</span><span class="full">${esc(t)}</span></blockquote></details>`;
+    }).join("");
+    $("result").innerHTML = `<div class="answer${blocked ? " blocked" : ""}">
+      <p class="answer-text">${esc(data.answer)}</p>
+      <p class="verdict${blocked ? " blocked" : ""}">${VERDICT[data.status](chapter)}${data.cached ? " Answered before, so no new model calls." : ""}</p>
+      ${passages}</div>`;
+  }
+
+  $("ask-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const question = $("question").value.trim();
+    const chapter = parseInt(range.value, 10);
+    if (question.length < 3) return;
+    const btn = $("ask-btn");
+    btn.disabled = true; btn.textContent = "Asking";
+    const started = Date.now();
+    $("result").innerHTML = `<div class="answer waiting"><p class="answer-text" id="wait">Searching chapters 1 to ${chapter}…</p>
+      <p class="verdict">Answers usually take 5 to 30 seconds: the agent searches, drafts, then the draft is checked.</p></div>`;
+    const timer = setInterval(() => {
+      const w = $("wait");
+      if (w) w.textContent = `Searching chapters 1 to ${chapter}… ${Math.round((Date.now() - started) / 1000)} s`;
+    }, 1000);
+    try {
+      const r = await fetch("api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+                                         body: JSON.stringify({ question, chapter }) });
+      const data = await r.json();
+      if (!r.ok) {
+        const msg = data.error || (Array.isArray(data.detail) ? "The question must be 3 to 300 characters." : "Something went wrong.");
+        $("result").innerHTML = `<div class="answer blocked"><p class="answer-text error">${esc(msg)}</p></div>`;
+      } else {
+        render(data, chapter);
+      }
+    } catch {
+      $("result").innerHTML = `<div class="answer blocked"><p class="answer-text error">The server did not answer. If it was asleep, it takes about a minute to wake up: ask again shortly.</p></div>`;
+    } finally {
+      clearInterval(timer);
+      btn.disabled = false; btn.textContent = "Ask";
+    }
+  });
+
+  async function init() {
+    $("mcp-url").textContent = new URL("mcp", location.href).href;
+    try {
+      const h = await (await fetch("api/health")).json();
+      total = h.chapters || total;
+      $("total").textContent = total;
+      range.max = num.max = total;
+      if (!h.agent) $("budget").textContent = "Questions are switched off on this server (no model key configured).";
+      else $("budget").textContent = `This demo runs on a free model quota: ${h.questions_left_today} new questions left today. Repeated questions are free.`;
+    } catch {}
+    drawStrip();
+    setChapter(store.get() || 8);
+  }
+  init();
+})();
+</script>
+</body>
+</html>

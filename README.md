@@ -105,3 +105,33 @@ docker compose up -d companion
 
 The image build needs the book's stores in the repo: commit `data/chunks/`, `data/qdrant/`
 and `data/extraction/`. Never commit `.env`; `data/raw/` and `data/models/` are ignored.
+
+## The website (Stage 4: deployment)
+
+```bash
+pip install -e ".[store,serve,web]"
+python -m companion.web.app          # http://127.0.0.1:8000
+```
+One app serves three things: the reader page at `/`, the JSON API (`POST /api/ask`,
+`GET /api/health`, docs at `/api/docs`) and the MCP server at `/mcp`. The API returns only
+checked answers, their passages and the names of the guard checks, never rejected drafts or
+the model's search words (both can hold spoilers).
+
+The demo spends the owner's free Gemini quota, so it caps questions per day
+(`DAILY_QUESTIONS`, default 60) and per visitor (`PER_IP` per `PER_IP_WINDOW` seconds,
+default 5 per 10 minutes), answers repeated questions from a cache, and runs one question at
+a time.
+
+### Deploy on Render (free)
+
+1. Sign in to render.com with GitHub.
+2. New -> Blueprint -> choose this repository. Render reads `render.yaml` and builds the
+   Dockerfile.
+3. When asked, paste your Gemini key as `GEMINI_API_KEY` (or set it later in the service's
+   Environment tab). Never put the key in a file.
+4. After the first deploy, check `https://<your-service>.onrender.com/api/health` and run
+   `python -m companion.tools.smoke --url https://<your-service>.onrender.com/mcp`.
+
+Free services sleep after 15 minutes without traffic and take about a minute to wake up.
+Free instances have 512 MB of memory: `/api/health` reports `peak_memory_mb`, so check it
+after a few questions.

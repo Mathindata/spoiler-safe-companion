@@ -1,5 +1,5 @@
 # On every push and pull request: lint, unit tests, then build the Docker image and
-# smoke-test the running container. No API key needed: nothing here calls a model.
+# smoke-test the running container (MCP endpoint, health, the page). No API key needed: nothing here calls a model.
 name: ci
 
 on:
@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[store,serve,dev]"
+      - run: pip install -e ".[store,serve,web,dev]"
       - run: ruff check src tests evals
       - run: python -m pytest -q
 
@@ -41,6 +41,8 @@ jobs:
         run: |
           docker run -d --name companion -p 8000:8000 companion
           docker exec companion python -m companion.tools.smoke --url http://127.0.0.1:8000/mcp --wait 120
+          docker exec companion python -c "import urllib.request,json; h=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health')); print(h); assert h['ok'] and h['chapters'] > 0"
+          curl -sf http://127.0.0.1:8000/ | grep -q "Monte Cristo"
       - name: Server log (on failure)
         if: failure()
         run: docker logs companion || true

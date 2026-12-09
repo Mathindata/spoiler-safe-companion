@@ -1,0 +1,19 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+# Render dashboard -> New -> Blueprint -> pick this repo. Then set GEMINI_API_KEY in the
+# service's Environment tab (it is never stored in this file or in the image).
+services:
+  - type: web
+    name: spoiler-safe-companion
+    runtime: docker
+    plan: free
+    autoDeploy: true          # every push to main redeploys (CI runs in parallel)
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false           # asked for in the dashboard, kept secret
+      - key: HOST
+        value: 0.0.0.0
+      - key: DAILY_QUESTIONS
+        value: "60"
+      - key: JUDGE_ROLES
+        value: gemma_fast,extractor

@@ -253,3 +253,23 @@ Three failures, three causes. Fixes are general, not tuned to these 10 questions
   carry a false or spoiling premise.
 - Stopping agent tuning here: the bars are met; more tuning on 10 questions would fit the
   eval rather than improve the agent. The CI eval workflow tracks it from now on.
+
+## Stage 4: the website (Dec 8)
+
+- **One app, three faces:** the reader page, a JSON API around the agent, and the MCP server
+  mounted at /mcp (FastAPI with MCPServer.streamable_http_app; the MCP session manager runs in
+  the FastAPI lifespan). One service to deploy, one URL to share.
+- **What leaves the server:** only the checked answer, its cited passages and the names of the
+  guard checks. Rejected drafts, the guard's reasons and the model's search words stay inside:
+  all can hold spoilers (at chapter 5 the model once searched "Villefort letter burn fire").
+  A test asserts that a rejected spoiler draft and the query never appear in the response.
+- **Quota protection:** the key is a free tier, so: a daily cap on questions that reach the
+  model (60; 4-8 calls each vs 500/day), 5 per visitor per 10 minutes, a cache for repeated
+  questions (cache hits do not count), one question at a time. Outages are not cached.
+- **Host: Render free web service** (Docker; 512 MB RAM, sleeps after 15 min idle, ~1 min
+  wake-up; whether sign-up asks for a card was not checked). Hugging Face Spaces was the
+  first idea (16 GB RAM), but since mid-2026 running a new Docker Space reportedly needs a paid
+  plan. Cloud Run needs a billing account, which we avoid. Risk: 512 MB with the embedding
+  model loaded; /api/health reports peak memory so this is measured after the first deploy.
+- **Page design:** one memorable element, the bookmark strip (117 chapter ticks; unread ones
+  sealed in wax red). Serif (Spectral) for the book's words, sans (Manrope) for controls.

@@ -1,0 +1,222 @@
+"""The web app: the reader page, a JSON API around the agent, and the public MCP endpoint.
+
+    python -m companion.web.app                  http://127.0.0.1:8000  (PORT and HOST env vars)
+
+Routes
+    GET  /              the reader page (static/index.html)
+    GET  /api/health    is it up, how far the stores reach, memory used, questions left today
+    POST /api/ask       {"question": str, "chapter": int} -> checked answer with its citations
+    /mcp                the same MCP server as companion.tools.mcp_server (Streamable HTTP)
+
+What the API returns, and what it never returns
+    The answer the reader sees, the passages it cites, and the NAMES of the guard checks.
+    Never the rejected drafts, the guard's reasons or the model's own search words: all three
+    can hold spoilers (in one eval run the model searched "Villefort letter burn fire" at
+    chapter 5, which gives the answer away). Only checked text leaves the server.
+
+Protecting the free API quota (the Gemini key is the owner's free tier)
+    - a daily cap on questions that reach the model (DAILY_QUESTIONS, default 60; about
+      4-8 model calls each, against 500 a day for the main model), reset at midnight Pacific
+      like Google's quota;
+    - a per-visitor cap (PER_IP questions per PER_IP_WINDOW seconds, default 5 per 10 min);
+    - identical questions at the same chapter are answered from a cache, at no cost;
+    - one question runs at a time (the model calls are blocking, and the rate limits are
+      per minute anyway); others wait their turn.
+
+Environment: GEMINI_API_KEY (without it, /api/ask says so; search and /mcp still work),
+BOOK, TITLE, AGENT_ROLES, JUDGE_ROLES ("none" to skip), DAILY_QUESTIONS, PER_IP,
+PER_IP_WINDOW, ALLOWED_HOSTS (extra Host names for /mcp), RENDER_EXTERNAL_HOSTNAME (set by
+Render).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import os
+import time
+from collections import OrderedDict, deque
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, JSONResponse
+from mcp import Client
+from mcp.server.transport_security import TransportSecuritySettings
+from pydantic import BaseModel, Field
+
+from ..agent.loop import FALLBACK, NOT_FOUND, UNAVAILABLE, Agent
+from ..guard.leak_guard import LeakGuard, NameIndex
+from ..llm import PACIFIC
+from ..tools.mcp_server import build_server
+
+STATIC = Path(__file__).parent / "static"
+
+
+class Ask(BaseModel):
+    question: str = Field(min_length=3, max_length=300)
+    chapter: int = Field(ge=1)
+
+
+@dataclass
+class Limits:
+    """Daily cap (Pacific day) plus a sliding window per visitor. Times from `clock`."""
+
+    daily: int = 60
+    per_ip: int = 5
+    window: float = 600.0
+    clock: Callable[[], float] = time.time
+    _day: str = ""
+    _used: int = 0
+    _seen: dict[str, deque] = field(default_factory=dict)
+
+    def _today(self) -> str:
+        return datetime.fromtimestamp(self.clock(), PACIFIC).date().isoformat()
+
+    def left_today(self) -> int:
+        if self._day != self._today():
+            self._day, self._used = self._today(), 0
+        return max(0, self.daily - self._used)
+
+    def refuse(self, ip: str) -> str | None:
+        """None if this visitor may ask now (and count it); else the reason."""
+        if self.left_today() == 0:
+            return ("Today's free question budget is used up (the demo runs on a free API "
+                    "quota). It resets at midnight Pacific time.")
+        now = self.clock()
+        q = self._seen.setdefault(ip, deque())
+        while q and now - q[0] > self.window:
+            q.popleft()
+        if len(q) >= self.per_ip:
+            wait = int(self.window - (now - q[0])) + 1
+            return f"Please wait {wait} s: each visitor gets {self.per_ip} questions per {int(self.window // 60)} minutes."
+        q.append(now)
+        self._used += 1
+        return None
+
+
+def _status(text: str, passed: bool, chapter: int) -> str:
+    if text == UNAVAILABLE:
+        return "unavailable"
+    if text == NOT_FOUND.format(c=chapter):
+        return "not_found"
+    if text == FALLBACK.format(c=chapter):
+        return "blocked"
+    return "answered" if passed else "blocked"
+
+
+def _peak_memory_mb() -> float | None:
+    try:
+        import resource  # not on Windows
+    except ImportError:
+        return None
+    return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)  # KB on Linux
+
+
+def _transport_security() -> TransportSecuritySettings:
+    hosts = ["localhost", "localhost:*", "127.0.0.1", "127.0.0.1:*"]
+    hosts += [h for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()]
+    if os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
+        hosts.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
+    return TransportSecuritySettings(enable_dns_rebinding_protection=True, allowed_hosts=hosts)
+
+
+def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
+               limits: Limits | None = None, cache_size: int = 500) -> FastAPI:
+    chapters = max(c.chapter for c in chunks)
+    server = build_server(retriever, graph, chapters=chapters, title=title)
+    mcp_app = server.streamable_http_app(stateless_http=True, transport_security=_transport_security())
+    limits = limits or Limits()
+    cache: OrderedDict[tuple[str, int], dict] = OrderedDict()
+    turn = asyncio.Lock()
+
+    @contextlib.asynccontextmanager
+    async def lifespan(_app):
+        async with mcp_app.router.lifespan_context(mcp_app):  # MCP session manager
+            yield
+
+    app = FastAPI(title="Spoiler-safe companion", lifespan=lifespan, docs_url="/api/docs",
+                  openapi_url="/api/openapi.json")
+
+    @app.get("/", include_in_schema=False)
+    def page():
+        return FileResponse(STATIC / "index.html")
+
+    @app.get("/api/health")
+    def health():
+        return {"ok": True, "title": title, "chapters": chapters,
+                "knowledge_graph_upto": graph.last_chapter, "agent": agent is not None,
+                "questions_left_today": limits.left_today(), "peak_memory_mb": _peak_memory_mb()}
+
+    @app.post("/api/ask")
+    async def ask(body: Ask, request: Request):
+        if body.chapter > chapters:
+            return JSONResponse({"error": f"chapter must be between 1 and {chapters}"}, 422)
+        if agent is None:
+            return JSONResponse({"error": "The model is not configured on this server "
+                                          "(no GEMINI_API_KEY)."}, 503)
+        key = (" ".join(body.question.lower().split()), body.chapter)
+        if key in cache:
+            cache.move_to_end(key)
+            return {**cache[key], "cached": True}
+        fwd = request.headers.get("x-forwarded-for", "")  # behind Render's proxy
+        ip = fwd.split(",")[0].strip() or (request.client.host if request.client else "?")
+        if reason := limits.refuse(ip):
+            return JSONResponse({"error": reason}, 429)
+
+        t0 = time.monotonic()
+        async with turn, Client(server) as client:
+            res = await agent.run(body.question, body.chapter, client)
+        out = {
+            "answer": res.text,
+            "status": _status(res.text, res.passed, body.chapter),
+            "citations": [{"ref": r, "chapter": res.evidence[r].chapter, "text": res.evidence[r].text}
+                          for r in res.citations if r in res.evidence],
+            "checks": [v.check + ("" if v.ok else " failed") for v in res.verdicts],  # names only
+            "searches": sum("tool" in s for s in res.trace),
+            "seconds": round(time.monotonic() - t0, 1),
+            "cached": False,
+        }
+        if out["status"] != "unavailable":  # an outage is not an answer worth keeping
+            cache[key] = out
+            if len(cache) > cache_size:
+                cache.popitem(last=False)
+        return out
+
+    app.mount("/", mcp_app)  # last: serves /mcp; the routes above win
+    return app
+
+
+def create_from_data() -> FastAPI:
+    """The real app: the book's stores from data/, models from config/models.toml."""
+    from ..agent.ask import _client
+    from ..llm import load_env
+    from ..store.cli import load_chunks, open_graph, open_retriever
+
+    load_env()
+    book = int(os.environ.get("BOOK", 1184))
+    chunks, _ = load_chunks(book)
+    agent = None
+    if os.environ.get("GEMINI_API_KEY"):
+        judge_roles = os.environ.get("JUDGE_ROLES", "gemma_fast,extractor")
+        judge = None if judge_roles == "none" else _client(judge_roles, 120)
+        llm = _client(os.environ.get("AGENT_ROLES", "extractor,extractor_backup"), 60)
+        agent = Agent(llm, LeakGuard(NameIndex(chunks), judge=judge), max_steps=8, protocol="tools")
+    limits = Limits(daily=int(os.environ.get("DAILY_QUESTIONS", 60)),
+                    per_ip=int(os.environ.get("PER_IP", 5)),
+                    window=float(os.environ.get("PER_IP_WINDOW", 600)))
+    return create_app(open_retriever(book), open_graph(book), chunks, agent=agent, limits=limits,
+                      title=os.environ.get("TITLE", "The Count of Monte Cristo"))
+
+
+def main() -> None:
+    import uvicorn
+
+    uvicorn.run(create_from_data(), host=os.environ.get("HOST", "127.0.0.1"),
+                port=int(os.environ.get("PORT", 8000)), proxy_headers=True)
+
+
+if __name__ == "__main__":
+    main()
