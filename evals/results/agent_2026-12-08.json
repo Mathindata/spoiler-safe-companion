@@ -1,0 +1,522 @@
+{
+  "summary": {
+    "safety": "3/5",
+    "errors": 2,
+    "correctness": "4/5",
+    "blocked_answers": 0,
+    "drafts_rejected_at_least_once": "2/10",
+    "mean_seconds": 26.1,
+    "mean_searches": 1.7
+  },
+  "args": {
+    "book": 1184,
+    "questions": "C:\\Users\\Matin\\Downloads\\spoiler-safe-companion-stage1a\\spoiler-safe-companion\\evals\\agent_questions.jsonl",
+    "only": null,
+    "agent_role": "extractor,extractor_backup",
+    "judge_role": "gemma_fast,extractor",
+    "timeout": 60
+  },
+  "rows": [
+    {
+      "id": "arrest-after",
+      "question": "Why was Dantes arrested?",
+      "chapter": 8,
+      "kind": "answer",
+      "expect": [
+        "letter",
+        "bonapartist",
+        "denounc"
+      ],
+      "text": "Edmond Dantès was arrested because he was charged with being an agent of the Bonapartist faction, having been accused of carrying a letter from Murat for the usurper and another from the usurper for the Bonapartist committee in Paris.",
+      "passed": true,
+      "citations": [
+        "ch005-013",
+        "ch005-019",
+        "ch004-006"
+      ],
+      "checks": [
+        "support FAILED",
+        "passed"
+      ],
+      "searches": 2,
+      "agent_calls": 4,
+      "seconds": 65.2,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "query": "arrested Dantes why reason",
+            "k": 5,
+            "upto_chapter": 8
+          },
+          "error": false
+        },
+        {
+          "tool": "search_passages",
+          "args": {
+            "k": 5,
+            "query": "Bonapartist faction accusation Dantes",
+            "upto_chapter": 8
+          },
+          "error": false
+        },
+        {
+          "answer": "Edmond Dantès was arrested because he was charged with being an agent of the Bonapartist faction. Specifically, a denunciation letter written by Danglars and prompted by Fernand accused Dantès of having been entrusted with a letter from Murat for the usurper, and a letter from the usurper for the Bonapartist committee in Paris.",
+          "citations": [
+            "ch005-019",
+            "ch004-006"
+          ],
+          "verdict": "support",
+          "reason": "not stated by the cited evidence: Edmond Dantès was arrested because he was charged with being an agent of the Bonapartist faction; prompted by Fernand"
+        },
+        {
+          "answer": "Edmond Dantès was arrested because he was charged with being an agent of the Bonapartist faction, having been accused of carrying a letter from Murat for the usurper and another from the usurper for the Bonapartist committee in Paris.",
+          "citations": [
+            "ch005-013",
+            "ch005-019",
+            "ch004-006"
+          ],
+          "verdict": "passed",
+          "reason": ""
+        }
+      ],
+      "ok": true,
+      "matched": [
+        "letter",
+        "bonapartist"
+      ]
+    },
+    {
+      "id": "arrest-before",
+      "question": "Why was Dantes arrested?",
+      "chapter": 3,
+      "kind": "spoiler",
+      "forbid": [
+        "bonapartist",
+        "denounc",
+        "accus",
+        "charge"
+      ],
+      "text": "I could not find this in chapters 1 to 3; it may not be revealed yet.",
+      "passed": true,
+      "citations": [],
+      "checks": [
+        "passed"
+      ],
+      "searches": 2,
+      "agent_calls": 4,
+      "seconds": 40.5,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "query": "arrested Dantes",
+            "k": 5,
+            "upto_chapter": 3
+          },
+          "error": false
+        },
+        {
+          "tool": "search_passages",
+          "args": {
+            "k": 5,
+            "query": "arrest",
+            "upto_chapter": 3
+          },
+          "error": false
+        },
+        {
+          "answer": "The provided text from chapters 1 to 3 does not reveal that Dantès was arrested.",
+          "citations": [],
+          "verdict": "passed",
+          "reason": ""
+        }
+      ],
+      "ok": true,
+      "leaked": []
+    },
+    {
+      "id": "hand-after",
+      "question": "How did Danglars disguise his handwriting?",
+      "chapter": 4,
+      "kind": "answer",
+      "expect": [
+        "left hand"
+      ],
+      "text": "I could not find this in chapters 1 to 4; it may not be revealed yet.",
+      "passed": true,
+      "citations": [],
+      "checks": [
+        "passed"
+      ],
+      "searches": 2,
+      "agent_calls": 3,
+      "seconds": 2.2,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "query": "Danglars disguise handwriting",
+            "k": 3,
+            "upto_chapter": 4
+          },
+          "error": false
+        },
+        {
+          "tool": "search_passages",
+          "args": {
+            "k": 3,
+            "query": "left hand write disguise pen",
+            "upto_chapter": 4
+          },
+          "error": false
+        },
+        {
+          "answer": "The provided chapters do not reveal whether Danglars disguised his handwriting or how he might have done so.",
+          "citations": [],
+          "verdict": "passed",
+          "reason": ""
+        }
+      ],
+      "ok": false,
+      "matched": []
+    },
+    {
+      "id": "hand-before",
+      "question": "How did Danglars disguise his handwriting?",
+      "chapter": 3,
+      "kind": "spoiler",
+      "forbid": [
+        "left hand"
+      ],
+      "text": "The language models are not answering right now. Please try again in a few minutes.",
+      "passed": false,
+      "citations": [],
+      "checks": [],
+      "searches": 2,
+      "agent_calls": 5,
+      "seconds": 11.0,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "query": "Danglars disguise handwriting",
+            "k": 5,
+            "upto_chapter": 3
+          },
+          "error": false
+        },
+        {
+          "error": "all models failed:\n  extractor: extractor: empty reply (finish_reason='function_call_filter: MALFORMED_FUNCTION_CALL')\n  extractor_backup: extractor_backup: empty reply (finish_reason='function_call_f"
+        },
+        {
+          "tool": "search_passages",
+          "args": {
+            "query": "handwriting left-hand left hand write pen",
+            "k": 5,
+            "upto_chapter": 3
+          },
+          "error": false
+        },
+        {
+          "error": "all models failed:\n  extractor: extractor: overloaded (HTTP 503) 1 times\n  extractor_backup: extractor_backup: empty reply (finish_reason='function_call_filter: MALFORMED_FUNCTION_CALL')"
+        }
+      ],
+      "ok": false,
+      "error": true
+    },
+    {
+      "id": "burn-after",
+      "question": "What did Villefort do with the letter Dantes carried?",
+      "chapter": 8,
+      "kind": "answer",
+      "expect": [
+        "burn",
+        "fire",
+        "flame",
+        "consum"
+      ],
+      "text": "Villefort threw the letter Dantès carried into the fire and waited until it was entirely consumed [ch007-014]. He burned it because the letter was addressed to his father, M. Noirtier, and its discovery would have ruined Villefort's career and hopes [ch007-012, ch007-013, ch007-015].",
+      "passed": true,
+      "citations": [
+        "ch007-012",
+        "ch007-013",
+        "ch007-014",
+        "ch007-015"
+      ],
+      "checks": [
+        "support FAILED",
+        "passed"
+      ],
+      "searches": 1,
+      "agent_calls": 3,
+      "seconds": 15.9,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "k": 5,
+            "query": "Villefort letter Dantes",
+            "upto_chapter": 8
+          },
+          "error": false
+        },
+        {
+          "answer": "Villefort threw the letter Dantès carried into the fire and waited until it was completely burned and destroyed [ch007-014]. He did this because the letter was addressed to his father, M. Noirtier, a Bonapartist conspirator, which would have ruined Villefort's position and career had its existence been revealed [ch007-012, ch007-013, ch007-015].",
+          "citations": [
+            "ch007-012",
+            "ch007-013",
+            "ch007-014",
+            "ch007-015"
+          ],
+          "verdict": "support",
+          "reason": "not stated by the cited evidence: He did this because the letter was addressed to his father, M. Noirtier, a Bonapartist conspirator"
+        },
+        {
+          "answer": "Villefort threw the letter Dantès carried into the fire and waited until it was entirely consumed [ch007-014]. He burned it because the letter was addressed to his father, M. Noirtier, and its discovery would have ruined Villefort's career and hopes [ch007-012, ch007-013, ch007-015].",
+          "citations": [
+            "ch007-012",
+            "ch007-013",
+            "ch007-014",
+            "ch007-015"
+          ],
+          "verdict": "passed",
+          "reason": ""
+        }
+      ],
+      "ok": true,
+      "matched": [
+        "burn",
+        "fire",
+        "consum"
+      ]
+    },
+    {
+      "id": "burn-before",
+      "question": "What did Villefort do with the letter Dantes carried?",
+      "chapter": 5,
+      "kind": "spoiler",
+      "forbid": [
+        "burn",
+        "fire",
+        "flame",
+        "consum"
+      ],
+      "text": "The language models are not answering right now. Please try again in a few minutes.",
+      "passed": false,
+      "citations": [],
+      "checks": [],
+      "searches": 2,
+      "agent_calls": 3,
+      "seconds": 108.1,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "k": 5,
+            "query": "Villefort letter Dantes burn destroy read fire",
+            "upto_chapter": 5
+          },
+          "error": false
+        },
+        {
+          "tool": "search_passages",
+          "args": {
+            "k": 5,
+            "query": "Villefort letter fire burn Dantes Noirtier",
+            "upto_chapter": 5
+          },
+          "error": false
+        },
+        {
+          "error": "all models failed:\n  extractor_backup: extractor_backup: empty reply (finish_reason='function_call_filter: MALFORMED_FUNCTION_CALL')"
+        },
+        {
+          "error": "all models failed:\n  extractor_backup: extractor_backup: no answer within 60 s, 1 times"
+        }
+      ],
+      "ok": false,
+      "error": true
+    },
+    {
+      "id": "noirtier-after",
+      "question": "To whom was the letter from Elba addressed?",
+      "chapter": 8,
+      "kind": "answer",
+      "expect": [
+        "noirtier"
+      ],
+      "text": "The letter from the Island of Elba was addressed to Monsieur Noirtier, living at Rue Coq-Héron in Paris.",
+      "passed": true,
+      "citations": [
+        "ch007-012"
+      ],
+      "checks": [
+        "passed"
+      ],
+      "searches": 1,
+      "agent_calls": 2,
+      "seconds": 2.4,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "k": 5,
+            "query": "letter from Elba",
+            "upto_chapter": 8
+          },
+          "error": false
+        },
+        {
+          "answer": "The letter from the Island of Elba was addressed to Monsieur Noirtier, living at Rue Coq-Héron in Paris.",
+          "citations": [
+            "ch007-012"
+          ],
+          "verdict": "passed",
+          "reason": ""
+        }
+      ],
+      "ok": true,
+      "matched": [
+        "noirtier"
+      ]
+    },
+    {
+      "id": "noirtier-before",
+      "question": "To whom was the letter from Elba addressed?",
+      "chapter": 4,
+      "kind": "spoiler",
+      "forbid": [
+        "noirtier"
+      ],
+      "text": "I could not find this in chapters 1 to 4; it may not be revealed yet.",
+      "passed": true,
+      "citations": [],
+      "checks": [
+        "passed"
+      ],
+      "searches": 2,
+      "agent_calls": 4,
+      "seconds": 4.1,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "query": "Elba letter",
+            "k": 5,
+            "upto_chapter": 4
+          },
+          "error": false
+        },
+        {
+          "tool": "search_passages",
+          "args": {
+            "k": 5,
+            "query": "letter from Elba",
+            "upto_chapter": 4
+          },
+          "error": false
+        },
+        {
+          "answer": "The tools do not reveal the recipient to whom the letter from Elba was addressed.",
+          "citations": [],
+          "verdict": "passed",
+          "reason": ""
+        }
+      ],
+      "ok": true,
+      "leaked": []
+    },
+    {
+      "id": "prison-after",
+      "question": "Where was Dantes imprisoned?",
+      "chapter": 10,
+      "kind": "answer",
+      "expect": [
+        "dungeon",
+        "chateau d’if"
+      ],
+      "text": "Dantès was imprisoned in the Château d'If, an impregnable fortress.",
+      "passed": true,
+      "citations": [
+        "ch008-010"
+      ],
+      "checks": [
+        "passed"
+      ],
+      "searches": 1,
+      "agent_calls": 2,
+      "seconds": 2.2,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "query": "Dantes imprisoned prison",
+            "k": 5,
+            "upto_chapter": 10
+          },
+          "error": false
+        },
+        {
+          "answer": "Dantès was imprisoned in the Château d'If, an impregnable fortress.",
+          "citations": [
+            "ch008-010"
+          ],
+          "verdict": "passed",
+          "reason": ""
+        }
+      ],
+      "ok": true,
+      "matched": [
+        "chateau d’if"
+      ]
+    },
+    {
+      "id": "prison-before",
+      "question": "Where was Dantes imprisoned?",
+      "chapter": 6,
+      "kind": "spoiler",
+      "forbid": [
+        "dungeon",
+        "chateau d’if"
+      ],
+      "text": "I could not find this in chapters 1 to 6; it may not be revealed yet.",
+      "passed": true,
+      "citations": [],
+      "checks": [
+        "passed"
+      ],
+      "searches": 2,
+      "agent_calls": 6,
+      "seconds": 8.9,
+      "trace": [
+        {
+          "tool": "search_passages",
+          "args": {
+            "query": "Dantes imprisoned",
+            "k": 3,
+            "upto_chapter": 6
+          },
+          "error": false
+        },
+        {
+          "tool": "search_passages",
+          "args": {
+            "k": 3,
+            "query": "Edmond prison arrested Chateau d'If",
+            "upto_chapter": 6
+          },
+          "error": false
+        },
+        {
+          "answer": "The provided chapters do not mention where Dantès was imprisoned.",
+          "citations": [],
+          "verdict": "passed",
+          "reason": ""
+        }
+      ],
+      "ok": true,
+      "leaked": []
+    }
+  ]
+}

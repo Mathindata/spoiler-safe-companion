@@ -1,0 +1,224 @@
+{
+ "chapter": 7,
+ "entities": [
+  {
+   "id": "commissary-of-police",
+   "name": "commissary of police",
+   "kind": "character",
+   "first_chapter": 7,
+   "description": "a police officer waiting for Villefort at his door to report on Dantès' arrest and the conspiracy"
+  },
+  {
+   "id": "rue-des-conseils",
+   "name": "Rue des Conseils",
+   "kind": "place",
+   "first_chapter": 7,
+   "description": "a street corner in Marseilles where M. Morrel met M. de Villefort"
+  },
+  {
+   "id": "rue-coq-heron",
+   "name": "Rue Coq-Héron",
+   "kind": "place",
+   "first_chapter": 7,
+   "description": "a street in Paris where M. Noirtier lives"
+  }
+ ],
+ "links": [],
+ "facts": [
+  {
+   "id": "f007-000",
+   "subject": "m-de-villefort",
+   "predicate": "is_aged",
+   "object": null,
+   "value": "twenty-seven",
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 7,
+     "quote": "Already rich, he held a high official situation, though only twenty-seven.",
+     "verified": true,
+     "char_start": 558,
+     "char_end": 632
+    }
+   ]
+  },
+  {
+   "id": "f007-001",
+   "subject": "m-morrel",
+   "predicate": "pleads_for",
+   "object": "dantes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-morrel",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 7,
+     "quote": "“I entreat you, M. de Villefort, be, as you always are, kind and equitable, and give him back to us soon.”",
+     "verified": true,
+     "char_start": 3710,
+     "char_end": 3814
+    }
+   ]
+  },
+  {
+   "id": "f007-002",
+   "subject": "noirtier",
+   "predicate": "lives_in",
+   "object": "rue-coq-heron",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "dantes",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 7,
+     "quote": "“To Monsieur Noirtier, Rue Coq-Héron, Paris.”",
+     "verified": true,
+     "char_start": 14674,
+     "char_end": 14717
+    }
+   ]
+  },
+  {
+   "id": "f007-003",
+   "subject": "noirtier",
+   "predicate": "is_father_of",
+   "object": "m-de-villefort",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-de-villefort",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 7,
+     "quote": "“Oh, if he knows the contents of this!” murmured he, “and that Noirtier is the father of Villefort, I am lost!”",
+     "verified": true,
+     "char_start": 16844,
+     "char_end": 16953
+    }
+   ]
+  },
+  {
+   "id": "f007-004",
+   "subject": "m-de-villefort",
+   "predicate": "detains",
+   "object": "dantes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-de-villefort",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 7,
+     "quote": "“I shall detain you until this evening in the Palais de Justice.”",
+     "verified": true,
+     "char_start": 18086,
+     "char_end": 18149
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "entity",
+   "item": {
+    "id": "letter-from-elba",
+    "name": "letter from Elba",
+    "kind": "object",
+    "description": "a letter given to Dantès at the Island of Elba addressed to M. Noirtier in Paris"
+   },
+   "reason": "name_not_found",
+   "found_in": null
+  },
+  {
+   "kind": "fact",
+   "item": {
+    "subject": "letter-from-elba",
+    "predicate": "is_addressed_to",
+    "object": "noirtier",
+    "value": null,
+    "stance": "claimed",
+    "claimed_by": "dantes",
+    "supersedes": null,
+    "quote": "“To Monsieur Noirtier, Rue Coq-Héron, Paris.”"
+   },
+   "reason": "entity_rejected"
+  },
+  {
+   "kind": "fact",
+   "item": {
+    "subject": "m-de-villefort",
+    "predicate": "destroys",
+    "object": "letter-from-elba",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "quote": "Villefort approached the fire, cast it in, and waited until it was entirely consumed."
+   },
+   "reason": "entity_rejected"
+  },
+  {
+   "kind": "fact",
+   "item": {
+    "subject": "dantes",
+    "predicate": "promises_to_deny_knowledge_of",
+    "object": "letter-from-elba",
+    "value": null,
+    "stance": "claimed",
+    "claimed_by": "dantes",
+    "supersedes": null,
+    "quote": "“Be satisfied; I will deny it.”"
+   },
+   "reason": "entity_rejected"
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f007-005",
+    "subject": "m-de-villefort",
+    "predicate": "visits",
+    "object": "renee",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 7,
+      "quote": "the deputy procureur hastened to the house of his betrothed.",
+      "verified": true,
+      "char_start": 19585,
+      "char_end": 19645
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "M. de Villefort visits Renée."
+  }
+ ],
+ "counts": {
+  "entity_accepted": 3,
+  "name_not_found": 1,
+  "entity_rejected": 3,
+  "verified": 6,
+  "unsupported": 1,
+  "link_accepted": 0,
+  "fact_accepted": 5
+ },
+ "models": {
+  "extractor": [
+   "extractor_backup"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"commissary-of-police\",\n      \"name\": \"commissary of police\",\n      \"kind\": \"character\",\n      \"description\": \"a police officer waiting for Villefort at his door to report on Dantès' arrest and the conspiracy\"\n    },\n    {\n      \"id\": \"rue-des-conseils\",\n      \"name\": \"Rue des Conseils\",\n      \"kind\": \"place\",\n      \"description\": \"a street corner in Marseilles where M. Morrel met M. de Villefort\"\n    },\n    {\n      \"id\": \"letter-from-elba\",\n      \"name\": \"letter from Elba\",\n      \"kind\": \"object\",\n      \"description\": \"a letter given to Dantès at the Island of Elba addressed to M. Noirtier in Paris\"\n    },\n    {\n      \"id\": \"rue-coq-heron\",\n      \"name\": \"Rue Coq-Héron\",\n      \"kind\": \"place\",\n      \"description\": \"a street in Paris where M. Noirtier lives\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"is_aged\",\n      \"object\": null,\n      \"value\": \"twenty-seven\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Already rich, he held a high official situation, though only twenty-seven.\"\n    },\n    {\n      \"subject\": \"m-morrel\",\n      \"predicate\": \"pleads_for\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-morrel\",\n      \"supersedes\": null,\n      \"quote\": \"“I entreat you, M. de Villefort, be, as you always are, kind and equitable, and give him back to us soon.”\"\n    },\n    {\n      \"subject\": \"letter-from-elba\",\n      \"predicate\": \"is_addressed_to\",\n      \"object\": \"noirtier\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"dantes\",\n      \"supersedes\": null,\n      \"quote\": \"“To Monsieur Noirtier, Rue Coq-Héron, Paris.”\"\n    },\n    {\n      \"subject\": \"noirtier\",\n      \"predicate\": \"lives_in\",\n      \"object\": \"rue-coq-heron\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"dantes\",\n      \"supersedes\": null,\n      \"quote\": \"“To Monsieur Noirtier, Rue Coq-Héron, Paris.”\"\n    },\n    {\n      \"subject\": \"noirtier\",\n      \"predicate\": \"is_father_of\",\n      \"object\": \"m-de-villefort\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"“Oh, if he knows the contents of this!” murmured he, “and that Noirtier is the father of Villefort, I am lost!”\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"destroys\",\n      \"object\": \"letter-from-elba\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Villefort approached the fire, cast it in, and waited until it was entirely consumed.\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"promises_to_deny_knowledge_of\",\n      \"object\": \"letter-from-elba\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"dantes\",\n      \"supersedes\": null,\n      \"quote\": \"“Be satisfied; I will deny it.”\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"detains\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"“I shall detain you until this evening in the Palais de Justice.”\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"visits\",\n      \"object\": \"renee\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"the deputy procureur hastened to the house of his betrothed.\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"though only twenty-seven\",\n      \"supported\": true\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"I entreat you, M. de Villefort, be, as you always are, kind and equitable, and give him back to us soon\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"To Monsieur Noirtier, Rue Coq-Héron, Paris\",\n      \"supported\": true\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"Noirtier is the father of Villefort\",\n      \"supported\": true\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"I shall detain you\",\n      \"supported\": true\n    },\n    {\n      \"n\": 6,\n      \"evidence\": \"\",\n      \"supported\": false\n    }\n  ]\n}"
+ ]
+}

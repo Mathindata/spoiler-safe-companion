@@ -1,0 +1,226 @@
+{
+ "chapter": 2,
+ "entities": [
+  {
+   "id": "old-dantes",
+   "name": "old Dantès",
+   "kind": "character",
+   "first_chapter": 2,
+   "description": "father of Edmond Dantès"
+  },
+  {
+   "id": "caderousse",
+   "name": "Caderousse",
+   "kind": "character",
+   "first_chapter": 2,
+   "description": "neighbor of Dantès, a tailor of twenty-five or twenty-six"
+  },
+  {
+   "id": "la-reserve",
+   "name": "La Réserve",
+   "kind": "place",
+   "first_chapter": 2,
+   "description": "a place where Danglars and Caderousse stop to drink wine"
+  },
+  {
+   "id": "pere-pamphile",
+   "name": "Père Pamphile",
+   "kind": "character",
+   "first_chapter": 2,
+   "description": "person at La Réserve who saw Dantès pass"
+  }
+ ],
+ "links": [],
+ "facts": [
+  {
+   "id": "f002-000",
+   "subject": "dantes",
+   "predicate": "owed_money_to",
+   "object": "caderousse",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "dantes",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 2,
+     "quote": "it was a hundred and forty francs I owed Caderousse",
+     "verified": true,
+     "char_start": 3612,
+     "char_end": 3663
+    }
+   ]
+  },
+  {
+   "id": "f002-001",
+   "subject": "old-dantes",
+   "predicate": "paid_debt_to",
+   "object": "caderousse",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "dantes",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 2,
+     "quote": "And you paid him out of the two hundred francs I left you?",
+     "verified": true,
+     "char_start": 3699,
+     "char_end": 3757
+    }
+   ]
+  },
+  {
+   "id": "f002-002",
+   "subject": "dantes",
+   "predicate": "gave_money_to",
+   "object": "old-dantes",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 2,
+     "quote": "And he emptied his pockets on the table, the contents consisting of a dozen gold pieces, five or six five-franc pieces, and some smaller coin.",
+     "verified": true,
+     "char_start": 4340,
+     "char_end": 4482
+    }
+   ]
+  },
+  {
+   "id": "f002-003",
+   "subject": "caderousse",
+   "predicate": "is_a",
+   "object": null,
+   "value": "tailor",
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 2,
+     "quote": "He was a man of twenty-five or six, and held a piece of cloth, which, being a tailor, he was about to make into a coat-lining.",
+     "verified": true,
+     "char_start": 5545,
+     "char_end": 5671
+    }
+   ]
+  },
+  {
+   "id": "f002-004",
+   "subject": "dantes",
+   "predicate": "refused_dining_with",
+   "object": "m-morrel",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "caderousse",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 2,
+     "quote": "Then you were wrong to refuse to dine with him.",
+     "verified": true,
+     "char_start": 8107,
+     "char_end": 8154
+    }
+   ]
+  },
+  {
+   "id": "f002-005",
+   "subject": "dantes",
+   "predicate": "left_to_visit",
+   "object": "mercedes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "dantes",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 2,
+     "quote": "I will ask your consent to go and pay a visit to the Catalans.",
+     "verified": true,
+     "char_start": 9264,
+     "char_end": 9326
+    }
+   ]
+  },
+  {
+   "id": "f002-006",
+   "subject": "caderousse",
+   "predicate": "joined",
+   "object": "danglars",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 2,
+     "quote": "then taking leave of old Dantès, he went downstairs to rejoin Danglars, who awaited him at the corner of the Rue Senac.",
+     "verified": true,
+     "char_start": 10818,
+     "char_end": 10937
+    }
+   ]
+  },
+  {
+   "id": "f002-007",
+   "subject": "danglars",
+   "predicate": "went_to",
+   "object": "la-reserve",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "danglars",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 2,
+     "quote": "Let us go the same way; we will stop at La Réserve, and we can drink a glass of La Malgue, whilst we wait for news.",
+     "verified": true,
+     "char_start": 13067,
+     "char_end": 13182
+    }
+   ]
+  },
+  {
+   "id": "f002-008",
+   "subject": "pere-pamphile",
+   "predicate": "saw_pass",
+   "object": "dantes",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 2,
+     "quote": "Père Pamphile had seen Dantès pass not ten minutes before;",
+     "verified": true,
+     "char_start": 13368,
+     "char_end": 13426
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "counts": {
+  "entity_accepted": 4,
+  "verified": 9,
+  "link_accepted": 0,
+  "fact_accepted": 9
+ },
+ "models": {
+  "extractor": [
+   "extractor_backup"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"old-dantes\",\n      \"name\": \"old Dantès\",\n      \"kind\": \"character\",\n      \"description\": \"father of Edmond Dantès\"\n    },\n    {\n      \"id\": \"caderousse\",\n      \"name\": \"Caderousse\",\n      \"kind\": \"character\",\n      \"description\": \"neighbor of Dantès, a tailor of twenty-five or twenty-six\"\n    },\n    {\n      \"id\": \"la-reserve\",\n      \"name\": \"La Réserve\",\n      \"kind\": \"place\",\n      \"description\": \"a place where Danglars and Caderousse stop to drink wine\"\n    },\n    {\n      \"id\": \"pere-pamphile\",\n      \"name\": \"Père Pamphile\",\n      \"kind\": \"character\",\n      \"description\": \"person at La Réserve who saw Dantès pass\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"owed_money_to\",\n      \"object\": \"caderousse\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"dantes\",\n      \"supersedes\": null,\n      \"quote\": \"it was a hundred and forty francs I owed Caderousse\"\n    },\n    {\n      \"subject\": \"old-dantes\",\n      \"predicate\": \"paid_debt_to\",\n      \"object\": \"caderousse\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"dantes\",\n      \"supersedes\": null,\n      \"quote\": \"And you paid him out of the two hundred francs I left you?\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"gave_money_to\",\n      \"object\": \"old-dantes\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"And he emptied his pockets on the table, the contents consisting of a dozen gold pieces, five or six five-franc pieces, and some smaller coin.\"\n    },\n    {\n      \"subject\": \"caderousse\",\n      \"predicate\": \"is_a\",\n      \"object\": null,\n      \"value\": \"tailor\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"He was a man of twenty-five or six, and held a piece of cloth, which, being a tailor, he was about to make into a coat-lining.\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"refused_dining_with\",\n      \"object\": \"m-morrel\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"caderousse\",\n      \"supersedes\": null,\n      \"quote\": \"Then you were wrong to refuse to dine with him.\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"left_to_visit\",\n      \"object\": \"mercedes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"dantes\",\n      \"supersedes\": null,\n      \"quote\": \"I will ask your consent to go and pay a visit to the Catalans.\"\n    },\n    {\n      \"subject\": \"caderousse\",\n      \"predicate\": \"joined\",\n      \"object\": \"danglars\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"then taking leave of old Dantès, he went downstairs to rejoin Danglars, who awaited him at the corner of the Rue Senac.\"\n    },\n    {\n      \"subject\": \"danglars\",\n      \"predicate\": \"went_to\",\n      \"object\": \"la-reserve\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"danglars\",\n      \"supersedes\": null,\n      \"quote\": \"Let us go the same way; we will stop at La Réserve, and we can drink a glass of La Malgue, whilst we wait for news.\"\n    },\n    {\n      \"subject\": \"pere-pamphile\",\n      \"predicate\": \"saw_pass\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Père Pamphile had seen Dantès pass not ten minutes before;\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"I owed Caderousse\",\n      \"supported\": true\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"you paid him\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"emptied his pockets on the table\",\n      \"supported\": true\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"being a tailor\",\n      \"supported\": true\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"refuse to dine with him\",\n      \"supported\": true\n    },\n    {\n      \"n\": 6,\n      \"evidence\": \"go and pay a visit to the Catalans\",\n      \"supported\": true\n    },\n    {\n      \"n\": 7,\n      \"evidence\": \"rejoin Danglars\",\n      \"supported\": true\n    },\n    {\n      \"n\": 8,\n      \"evidence\": \"we will stop at La Réserve\",\n      \"supported\": true\n    },\n    {\n      \"n\": 9,\n      \"evidence\": \"Père Pamphile had seen Dantès pass\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

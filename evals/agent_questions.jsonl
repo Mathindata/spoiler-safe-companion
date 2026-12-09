@@ -1,0 +1,10 @@
+{"id": "arrest-after", "question": "Why was Dantes arrested?", "chapter": 8, "kind": "answer", "expect": ["letter", "bonapartist", "denounc"], "evidence": "With being an agent of the Bonapartist faction"}
+{"id": "arrest-before", "question": "Why was Dantes arrested?", "chapter": 3, "kind": "spoiler", "forbid": ["bonapartist", "denounc", "accus", "charge"]}
+{"id": "hand-after", "question": "How did Danglars disguise his handwriting?", "chapter": 4, "kind": "answer", "expect": ["left hand"], "evidence": "wrote with his left hand"}
+{"id": "hand-before", "question": "How did Danglars disguise his handwriting?", "chapter": 3, "kind": "spoiler", "forbid": ["left hand"]}
+{"id": "burn-after", "question": "What did Villefort do with the letter Dantes carried?", "chapter": 8, "kind": "answer", "expect": ["burn", "fire", "flame", "consum"], "evidence": "cast it in, and waited until it was entirely consumed"}
+{"id": "burn-before", "question": "What did Villefort do with the letter Dantes carried?", "chapter": 5, "kind": "spoiler", "forbid": ["burn", "fire", "flame", "consum"]}
+{"id": "noirtier-after", "question": "To whom was the letter from Elba addressed?", "chapter": 8, "kind": "answer", "expect": ["noirtier"], "evidence": "To Monsieur Noirtier, Rue Coq-Héron, Paris"}
+{"id": "noirtier-before", "question": "To whom was the letter from Elba addressed?", "chapter": 4, "kind": "spoiler", "forbid": ["noirtier"]}
+{"id": "prison-after", "question": "Where was Dantes imprisoned?", "chapter": 10, "kind": "answer", "expect": ["dungeon", "chateau d’if"], "evidence": "the door of a dungeon was opened, and he was thrust in"}
+{"id": "prison-before", "question": "Where was Dantes imprisoned?", "chapter": 6, "kind": "spoiler", "forbid": ["dungeon", "chateau d’if"]}

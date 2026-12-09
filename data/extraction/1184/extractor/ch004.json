@@ -1,0 +1,276 @@
+{
+ "chapter": 4,
+ "entities": [
+  {
+   "id": "denunciation",
+   "name": "denunciation",
+   "kind": "object",
+   "first_chapter": 4,
+   "description": "a letter written by Danglars with his left hand, falsely accusing Dantès of being a Bonapartist agent"
+  },
+  {
+   "id": "king-s-attorney",
+   "name": "king’s attorney",
+   "kind": "character",
+   "first_chapter": 4,
+   "description": "the royal legal official to whom the letter of denunciation against Dantès is addressed"
+  }
+ ],
+ "links": [],
+ "facts": [
+  {
+   "id": "f004-000",
+   "subject": "fernand",
+   "predicate": "loves",
+   "object": "mercedes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "fernand",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "“Do you, then, love Mercédès?” “I adore her!”",
+     "verified": true,
+     "char_start": 449,
+     "char_end": 493
+    }
+   ]
+  },
+  {
+   "id": "f004-001",
+   "subject": "mercedes",
+   "predicate": "threatened_suicide_if_killed",
+   "object": "dantes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "fernand",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "I would stab the man, but the woman told me that if any misfortune happened to her betrothed, she would kill herself.",
+     "verified": true,
+     "char_start": 908,
+     "char_end": 1025
+    }
+   ]
+  },
+  {
+   "id": "f004-002",
+   "subject": "caderousse",
+   "predicate": "likes",
+   "object": "dantes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "caderousse",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "Dantès is a good fellow; I like Dantès.",
+     "verified": true,
+     "char_start": 3173,
+     "char_end": 3212
+    }
+   ]
+  },
+  {
+   "id": "f004-003",
+   "subject": "caderousse",
+   "predicate": "opposes_killing",
+   "object": "dantes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "caderousse",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "Kill Dantès! who talks of killing Dantès? I won’t have him killed—I won’t!",
+     "verified": true,
+     "char_start": 5525,
+     "char_end": 5599
+    }
+   ]
+  },
+  {
+   "id": "f004-005",
+   "subject": "fernand",
+   "predicate": "hates",
+   "object": "dantes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "fernand",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "whether you have any angry feeling or not against Dantès. I hate him! I confess it openly.",
+     "verified": true,
+     "char_start": 5155,
+     "char_end": 5245
+    }
+   ]
+  },
+  {
+   "id": "f004-006",
+   "subject": "danglars",
+   "predicate": "wrote",
+   "object": "denunciation",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "And Danglars, uniting practice with theory, wrote with his left hand, and in a writing reversed from his usual style, and totally unlike it, the following lines",
+     "verified": true,
+     "char_start": 8645,
+     "char_end": 8805
+    }
+   ]
+  },
+  {
+   "id": "f004-007",
+   "subject": "denunciation",
+   "predicate": "accuses",
+   "object": "dantes",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "one Edmond Dantès, mate of the ship Pharaon, arrived this morning from Smyrna, after having touched at Naples and Porto-Ferrajo, has been intrusted by Murat with a letter for the usurper",
+     "verified": true,
+     "char_start": 8970,
+     "char_end": 9158
+    }
+   ]
+  },
+  {
+   "id": "f004-008",
+   "subject": "danglars",
+   "predicate": "wrote_address_on",
+   "object": "denunciation",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "there is nothing to do now but fold the letter as I am doing, and write upon it, ‘To the king’s attorney,’ and that’s all settled.” And Danglars wrote the address as he spoke.",
+     "verified": true,
+     "char_start": 9544,
+     "char_end": 9719
+    }
+   ]
+  },
+  {
+   "id": "f004-009",
+   "subject": "danglars",
+   "predicate": "threw_into_corner",
+   "object": "denunciation",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "And taking the letter, he squeezed it up in his hands and threw it into a corner of the arbor.",
+     "verified": true,
+     "char_start": 10269,
+     "char_end": 10363
+    }
+   ]
+  },
+  {
+   "id": "f004-010",
+   "subject": "fernand",
+   "predicate": "picked_up",
+   "object": "denunciation",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "Danglars looked back and saw Fernand stoop, pick up the crumpled paper, and putting it into his pocket then rush out of the arbor towards Pillon.",
+     "verified": true,
+     "char_start": 11926,
+     "char_end": 12071
+    }
+   ]
+  },
+  {
+   "id": "f004-011",
+   "subject": "danglars",
+   "predicate": "left_for_marseilles_with",
+   "object": "caderousse",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 4,
+     "quote": "Danglars took advantage of Caderousse’s temper at the moment, to take him off towards Marseilles by the Porte Saint-Victor, staggering as he went.",
+     "verified": true,
+     "char_start": 11735,
+     "char_end": 11881
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "support",
+   "item": {
+    "id": "f004-004",
+    "subject": "danglars",
+    "predicate": "suggests_imprisoning",
+    "object": "dantes",
+    "value": null,
+    "stance": "claimed",
+    "claimed_by": "danglars",
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 4,
+      "quote": "Absence severs as well as death, and if the walls of a prison were between Edmond and Mercédès they would be as effectually separated as if he lay under a tombstone.",
+      "verified": true,
+      "char_start": 3375,
+      "char_end": 3540
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Danglars suggests imprisoning Dantès (according to Danglars)."
+  }
+ ],
+ "counts": {
+  "entity_accepted": 2,
+  "verified": 12,
+  "unsupported": 1,
+  "link_accepted": 0,
+  "fact_accepted": 11
+ },
+ "models": {
+  "extractor": [
+   "extractor_backup"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"denunciation\",\n      \"name\": \"denunciation\",\n      \"kind\": \"object\",\n      \"description\": \"a letter written by Danglars with his left hand, falsely accusing Dantès of being a Bonapartist agent\"\n    },\n    {\n      \"id\": \"king-s-attorney\",\n      \"name\": \"king’s attorney\",\n      \"kind\": \"character\",\n      \"description\": \"the royal legal official to whom the letter of denunciation against Dantès is addressed\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"fernand\",\n      \"predicate\": \"loves\",\n      \"object\": \"mercedes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"fernand\",\n      \"supersedes\": null,\n      \"quote\": \"“Do you, then, love Mercédès?” “I adore her!”\"\n    },\n    {\n      \"subject\": \"mercedes\",\n      \"predicate\": \"threatened_suicide_if_killed\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"fernand\",\n      \"supersedes\": null,\n      \"quote\": \"I would stab the man, but the woman told me that if any misfortune happened to her betrothed, she would kill herself.\"\n    },\n    {\n      \"subject\": \"caderousse\",\n      \"predicate\": \"likes\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"caderousse\",\n      \"supersedes\": null,\n      \"quote\": \"Dantès is a good fellow; I like Dantès.\"\n    },\n    {\n      \"subject\": \"caderousse\",\n      \"predicate\": \"opposes_killing\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"caderousse\",\n      \"supersedes\": null,\n      \"quote\": \"Kill Dantès! who talks of killing Dantès? I won’t have him killed—I won’t!\"\n    },\n    {\n      \"subject\": \"danglars\",\n      \"predicate\": \"suggests_imprisoning\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"danglars\",\n      \"supersedes\": null,\n      \"quote\": \"Absence severs as well as death, and if the walls of a prison were between Edmond and Mercédès they would be as effectually separated as if he lay under a tombstone.\"\n    },\n    {\n      \"subject\": \"fernand\",\n      \"predicate\": \"hates\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"fernand\",\n      \"supersedes\": null,\n      \"quote\": \"whether you have any angry feeling or not against Dantès. I hate him! I confess it openly.\"\n    },\n    {\n      \"subject\": \"danglars\",\n      \"predicate\": \"wrote\",\n      \"object\": \"denunciation\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"And Danglars, uniting practice with theory, wrote with his left hand, and in a writing reversed from his usual style, and totally unlike it, the following lines\"\n    },\n    {\n      \"subject\": \"denunciation\",\n      \"predicate\": \"accuses\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"one Edmond Dantès, mate of the ship Pharaon, arrived this morning from Smyrna, after having touched at Naples and Porto-Ferrajo, has been intrusted by Murat with a letter for the usurper\"\n    },\n    {\n      \"subject\": \"danglars\",\n      \"predicate\": \"wrote_address_on\",\n      \"object\": \"denunciation\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"there is nothing to do now but fold the letter as I am doing, and write upon it, ‘To the king’s attorney,’ and that’s all settled.” And Danglars wrote the address as he spoke.\"\n    },\n    {\n      \"subject\": \"danglars\",\n      \"predicate\": \"threw_into_corner\",\n      \"object\": \"denunciation\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"And taking the letter, he squeezed it up in his hands and threw it into a corner of the arbor.\"\n    },\n    {\n      \"subject\": \"fernand\",\n      \"predicate\": \"picked_up\",\n      \"object\": \"denunciation\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Danglars looked back and saw Fernand stoop, pick up the crumpled paper, and putting it into his pocket then rush out of the arbor towards Pillon.\"\n    },\n    {\n      \"subject\": \"danglars\",\n      \"predicate\": \"left_for_marseilles_with\",\n      \"object\": \"caderousse\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Danglars took advantage of Caderousse’s temper at the moment, to take him off towards Marseilles by the Porte Saint-Victor, staggering as he went.\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"I adore her\",\n      \"supported\": true\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"the woman told me that if any misfortune happened to her betrothed, she would kill herself\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"I like Dantès\",\n      \"supported\": true\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"I won’t have him killed\",\n      \"supported\": true\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 6,\n      \"evidence\": \"I hate him\",\n      \"supported\": true\n    },\n    {\n      \"n\": 7,\n      \"evidence\": \"Danglars, uniting practice with theory, wrote with his left hand, and in a writing reversed from his usual style, and totally unlike it, the following lines\",\n      \"supported\": true\n    },\n    {\n      \"n\": 8,\n      \"evidence\": \"one Edmond Dantès, mate of the ship _Pharaon_, arrived this morning from Smyrna, after having touched at Naples and Porto-Ferrajo, has been intrusted by Murat with a letter for the usurper\",\n      \"supported\": true\n    },\n    {\n      \"n\": 9,\n      \"evidence\": \"Danglars wrote the address\",\n      \"supported\": true\n    },\n    {\n      \"n\": 10,\n      \"evidence\": \"threw it into a corner of the arbor\",\n      \"supported\": true\n    },\n    {\n      \"n\": 11,\n      \"evidence\": \"Fernand stoop, pick up the crumpled paper\",\n      \"supported\": true\n    },\n    {\n      \"n\": 12,\n      \"evidence\": \"take him off towards Marseilles\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

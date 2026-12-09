@@ -1,0 +1,31 @@
+# The 10-question agent eval. Manual only (Actions tab -> agent-eval -> Run workflow),
+# because it spends free-tier API quota. Needs the repository secret GEMINI_API_KEY.
+name: agent-eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      judge_role:
+        description: "support judge model(s), or none"
+        default: "gemma_fast,extractor"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[store,serve]"
+      - name: Run the eval
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python evals/agent_eval.py --judge-role "${{ inputs.judge_role }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-eval-results
+          path: evals/results/

@@ -1,0 +1,306 @@
+{
+ "chapter": 1,
+ "entities": [
+  {
+   "id": "pharaon",
+   "name": "Pharaon",
+   "kind": "object",
+   "first_chapter": 1,
+   "description": "a three-master ship from Smyrna, Trieste, and Naples, belonging to the firm of Morrel & Son"
+  },
+  {
+   "id": "notre-dame-de-la-garde",
+   "name": "Notre-Dame de la Garde",
+   "kind": "place",
+   "first_chapter": 1,
+   "description": "location of the look-out at Marseilles"
+  },
+  {
+   "id": "chateau-d-if",
+   "name": "Château d’If",
+   "kind": "place",
+   "first_chapter": 1,
+   "description": "a chateau near the port of Marseilles"
+  },
+  {
+   "id": "fort-saint-jean",
+   "name": "Fort Saint-Jean",
+   "kind": "place",
+   "first_chapter": 1,
+   "description": "fort in Marseilles with ramparts overlooking the port"
+  },
+  {
+   "id": "dantes",
+   "name": "Dantès",
+   "kind": "character",
+   "first_chapter": 1,
+   "description": "a fine, tall, slim young fellow of eighteen or twenty, captain's mate of the Pharaon"
+  },
+  {
+   "id": "m-morrel",
+   "name": "M. Morrel",
+   "kind": "character",
+   "first_chapter": 1,
+   "description": "shipowner and partner in Morrel & Son"
+  },
+  {
+   "id": "captain-leclere",
+   "name": "Captain Leclere",
+   "kind": "character",
+   "first_chapter": 1,
+   "description": "the late brave captain of the Pharaon who died of brain-fever off Civita Vecchia"
+  },
+  {
+   "id": "danglars",
+   "name": "Danglars",
+   "kind": "character",
+   "first_chapter": 1,
+   "description": "supercargo of the Pharaon, twenty-five or twenty-six years of age, disliked by the crew"
+  },
+  {
+   "id": "marshal-bertrand",
+   "name": "Marshal Bertrand",
+   "kind": "character",
+   "first_chapter": 1,
+   "description": "marshal at Porto-Ferrajo to whom Captain Leclere sent a packet via Dantès"
+  },
+  {
+   "id": "the-emperor",
+   "name": "the emperor",
+   "kind": "character",
+   "first_chapter": 1,
+   "description": "emperor seen by Dantès at the Island of Elba"
+  },
+  {
+   "id": "policar-morrel",
+   "name": "Policar Morrel",
+   "kind": "character",
+   "first_chapter": 1,
+   "description": "M. Morrel's uncle, a former captain who served in the same regiment with the emperor"
+  },
+  {
+   "id": "mercedes",
+   "name": "Mercédès",
+   "kind": "character",
+   "first_chapter": 1,
+   "description": "the lovely betrothed of Edmond Dantès living at the Catalans"
+  }
+ ],
+ "links": [],
+ "facts": [
+  {
+   "id": "f001-002",
+   "subject": "dantes",
+   "predicate": "is_mate_of",
+   "object": "pharaon",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 1,
+     "quote": "As to taking command of the vessel,’ replied Morrel, ‘that was his\nduty as captain’s mate",
+     "verified": true,
+     "char_start": 6533,
+     "char_end": 6622
+    }
+   ]
+  },
+  {
+   "id": "f001-003",
+   "subject": "captain-leclere",
+   "predicate": "died_of",
+   "object": null,
+   "value": "brain-fever",
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 1,
+     "quote": "Off Civita Vecchia we lost our brave\nCaptain Leclere... He died of brain-fever in dreadful agony.",
+     "verified": true,
+     "char_start": 2355,
+     "char_end": 2767
+    }
+   ]
+  },
+  {
+   "id": "f001-004",
+   "subject": "dantes",
+   "predicate": "met",
+   "object": "marshal-bertrand",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 1,
+     "quote": "‘I do not know, sir; it was to fulfil the last instructions of Captain\nLeclere, who, when dying, gave me a packet for Marshal Bertrand.’\n‘Then did you see him, Edmond?’\n‘Who?’\n‘The marshal.’\n‘Yes.’",
+     "verified": true,
+     "char_start": 7938,
+     "char_end": 8137
+    }
+   ]
+  },
+  {
+   "id": "f001-005",
+   "subject": "dantes",
+   "predicate": "met",
+   "object": "the-emperor",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 1,
+     "quote": "‘You saw the emperor, then?’\n‘He entered the marshal’s apartment while I was there.’",
+     "verified": true,
+     "char_start": 8312,
+     "char_end": 8395
+    }
+   ]
+  },
+  {
+   "id": "f001-006",
+   "subject": "policar-morrel",
+   "predicate": "served_in_regiment_with",
+   "object": "the-emperor",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 1,
+     "quote": "‘And there was a Morrel who served in the same\nregiment with me when I was in garrison at Valence.’\n_Pardieu!_ and that is true!’ cried the owner, greatly delighted. ‘And\nthat was Policar Morrel, my uncle, who was afterwards a captain.",
+     "verified": true,
+     "char_start": 8900,
+     "char_end": 9137
+    }
+   ]
+  },
+  {
+   "id": "f001-007",
+   "subject": "dantes",
+   "predicate": "is_betrothed_to",
+   "object": "mercedes",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 1,
+     "quote": "‘She is not my mistress,’ replied the young sailor, gravely; ‘she is my\nbetrothed.’",
+     "verified": true,
+     "char_start": 12762,
+     "char_end": 12843
+    }
+   ]
+  },
+  {
+   "id": "f001-008",
+   "subject": "m-morrel",
+   "predicate": "intends_to_make_captain",
+   "object": "dantes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-morrel",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 1,
+     "quote": "If I were sole owner we’d shake hands on it now, my dear Dantès, and\ncall it settled; but I have a partner... Rely on me to procure you the other; I will do my best.",
+     "verified": true,
+     "char_start": 14343,
+     "char_end": 14676
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "entity",
+   "item": {
+    "id": "dantes-father",
+    "name": "Dantès' father",
+    "kind": "character",
+    "description": "poor, proud father of Edmond Dantès"
+   },
+   "reason": "name_recalled",
+   "found_in": 2
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f001-000",
+    "subject": "pharaon",
+    "predicate": "arrived_at",
+    "object": "notre-dame-de-la-garde",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 1,
+      "quote": "On the 24th of February, 1815, the look-out at Notre-Dame de la Garde\nsignalled the three-master, the _Pharaon_ from Smyrna, Trieste, and\nNaples.",
+      "verified": true,
+      "char_start": 0,
+      "char_end": 145
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Pharaon arrived at Notre-Dame de la Garde."
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f001-001",
+    "subject": "pharaon",
+    "predicate": "belongs_to",
+    "object": "m-morrel",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 1,
+      "quote": "especially when this ship, like the _Pharaon_,\nhas been built, rigged, and laden at the old Phocée docks, and belongs\nto an owner of the city.",
+      "verified": true,
+      "char_start": 446,
+      "char_end": 588
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Pharaon belongs to M. Morrel."
+  }
+ ],
+ "counts": {
+  "entity_accepted": 12,
+  "name_recalled": 1,
+  "verified": 9,
+  "unsupported": 2,
+  "link_accepted": 0,
+  "fact_accepted": 7
+ },
+ "models": {
+  "extractor": [
+   "extractor"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"pharaon\",\n      \"name\": \"_Pharaon_\",\n      \"kind\": \"object\",\n      \"description\": \"a three-master ship from Smyrna, Trieste, and Naples, belonging to the firm of Morrel & Son\"\n    },\n    {\n      \"id\": \"notre-dame-de-la-garde\",\n      \"name\": \"Notre-Dame de la Garde\",\n      \"kind\": \"place\",\n      \"description\": \"location of the look-out at Marseilles\"\n    },\n    {\n      \"id\": \"chateau-dif\",\n      \"name\": \"Château d’If\",\n      \"kind\": \"place\",\n      \"description\": \"a chateau near the port of Marseilles\"\n    },\n    {\n      \"id\": \"fort-saint-jean\",\n      \"name\": \"Fort Saint-Jean\",\n      \"kind\": \"place\",\n      \"description\": \"fort in Marseilles with ramparts overlooking the port\"\n    },\n    {\n      \"id\": \"edmond-dantes\",\n      \"name\": \"Dantès\",\n      \"kind\": \"character\",\n      \"description\": \"a fine, tall, slim young fellow of eighteen or twenty, captain's mate of the Pharaon\"\n    },\n    {\n      \"id\": \"m-morrel\",\n      \"name\": \"M. Morrel\",\n      \"kind\": \"character\",\n      \"description\": \"shipowner and partner in Morrel & Son\"\n    },\n    {\n      \"id\": \"captain-leclere\",\n      \"name\": \"Captain Leclere\",\n      \"kind\": \"character\",\n      \"description\": \"the late brave captain of the Pharaon who died of brain-fever off Civita Vecchia\"\n    },\n    {\n      \"id\": \"danglars\",\n      \"name\": \"Danglars\",\n      \"kind\": \"character\",\n      \"description\": \"supercargo of the Pharaon, twenty-five or twenty-six years of age, disliked by the crew\"\n    },\n    {\n      \"id\": \"marshal-bertrand\",\n      \"name\": \"Marshal Bertrand\",\n      \"kind\": \"character\",\n      \"description\": \"marshal at Porto-Ferrajo to whom Captain Leclere sent a packet via Dantès\"\n    },\n    {\n      \"id\": \"the-emperor\",\n      \"name\": \"the emperor\",\n      \"kind\": \"character\",\n      \"description\": \"emperor seen by Dantès at the Island of Elba\"\n    },\n    {\n      \"id\": \"policar-morrel\",\n      \"name\": \"Policar Morrel\",\n      \"kind\": \"character\",\n      \"description\": \"M. Morrel's uncle, a former captain who served in the same regiment with the emperor\"\n    },\n    {\n      \"id\": \"dantes-father\",\n      \"name\": \"Dantès' father\",\n      \"kind\": \"character\",\n      \"description\": \"poor, proud father of Edmond Dantès\"\n    },\n    {\n      \"id\": \"mercedes\",\n      \"name\": \"Mercédès\",\n      \"kind\": \"character\",\n      \"description\": \"the lovely betrothed of Edmond Dantès living at the Catalans\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"pharaon\",\n      \"predicate\": \"arrived_at\",\n      \"object\": \"notre-dame-de-la-garde\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"On the 24th of February, 1815, the look-out at Notre-Dame de la Garde\\nsignalled the three-master, the _Pharaon_ from Smyrna, Trieste, and\\nNaples.\"\n    },\n    {\n      \"subject\": \"pharaon\",\n      \"predicate\": \"belongs_to\",\n      \"object\": \"m-morrel\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"especially when this ship, like the _Pharaon_,\\nhas been built, rigged, and laden at the old Phocée docks, and belongs\\nto an owner of the city.\"\n    },\n    {\n      \"subject\": \"edmond-dantes\",\n      \"predicate\": \"is_mate_of\",\n      \"object\": \"pharaon\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"As to taking command of the vessel,’ replied Morrel, ‘that was his\\nduty as captain’s mate\"\n    },\n    {\n      \"subject\": \"captain-leclere\",\n      \"predicate\": \"died_of\",\n      \"object\": null,\n      \"value\": \"brain-fever\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Off Civita Vecchia we lost our brave\\nCaptain Leclere... He died of brain-fever in dreadful agony.\"\n    },\n    {\n      \"subject\": \"edmond-dantes\",\n      \"predicate\": \"met\",\n      \"object\": \"marshal-bertrand\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"‘I do not know, sir; it was to fulfil the last instructions of Captain\\nLeclere, who, when dying, gave me a packet for Marshal Bertrand.’\\n‘Then did you see him, Edmond?’\\n‘Who?’\\n‘The marshal.’\\n‘Yes.’\"\n    },\n    {\n      \"subject\": \"edmond-dantes\",\n      \"predicate\": \"met\",\n      \"object\": \"the-emperor\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"‘You saw the emperor, then?’\\n‘He entered the marshal’s apartment while I was there.’\"\n    },\n    {\n      \"subject\": \"policar-morrel\",\n      \"predicate\": \"served_in_regiment_with\",\n      \"object\": \"the-emperor\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"‘And there was a Morrel who served in the same\\nregiment with me when I was in garrison at Valence.’\\n_Pardieu!_ and that is true!’ cried the owner, greatly delighted. ‘And\\nthat was Policar Morrel, my uncle, who was afterwards a captain.\"\n    },\n    {\n      \"subject\": \"edmond-dantes\",\n      \"predicate\": \"is_betrothed_to\",\n      \"object\": \"mercedes\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"‘She is not my mistress,’ replied the young sailor, gravely; ‘she is my\\nbetrothed.’\"\n    },\n    {\n      \"subject\": \"m-morrel\",\n      \"predicate\": \"intends_to_make_captain\",\n      \"object\": \"edmond-dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-morrel\",\n      \"supersedes\": null,\n      \"quote\": \"If I were sole owner we’d shake hands on it now, my dear Dantès, and\\ncall it settled; but I have a partner... Rely on me to procure you the other; I will do my best.\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"belongs to an owner of the city\",\n      \"supported\": false\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"his duty as captain’s mate\",\n      \"supported\": true\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"he died of brain-fever\",\n      \"supported\": true\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"did you see him... Yes\",\n      \"supported\": true\n    },\n    {\n      \"n\": 6,\n      \"evidence\": \"He entered the marshal’s apartment while I was there\",\n      \"supported\": true\n    },\n    {\n      \"n\": 7,\n      \"evidence\": \"a Morrel who served in the same regiment with me\",\n      \"supported\": true\n    },\n    {\n      \"n\": 8,\n      \"evidence\": \"she is my betrothed\",\n      \"supported\": true\n    },\n    {\n      \"n\": 9,\n      \"evidence\": \"Rely on me to procure you the other; I will do my best\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

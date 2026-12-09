@@ -1,0 +1,134 @@
+{
+ "chapter": 10,
+ "entities": [
+  {
+   "id": "louis-xviii",
+   "name": "Louis XVIII",
+   "kind": "character",
+   "first_chapter": 10,
+   "description": "the king of France, seated before a walnut table from Hartwell, fond of Horace and pleasant jests"
+  },
+  {
+   "id": "blacas",
+   "name": "Blacas",
+   "kind": "character",
+   "first_chapter": 10,
+   "description": "a duke who is disquieted by rumors of a storm brewing in the south against the king"
+  },
+  {
+   "id": "m-dandre",
+   "name": "M. Dandré",
+   "kind": "character",
+   "first_chapter": 10,
+   "description": "the baron and minister of police"
+  },
+  {
+   "id": "m-de-breze",
+   "name": "M. de Brézé",
+   "kind": "character",
+   "first_chapter": 10,
+   "description": "master of ceremonies who is concerned with courtly attire and protocol"
+  }
+ ],
+ "links": [],
+ "facts": [
+  {
+   "id": "f010-001",
+   "subject": "blacas",
+   "predicate": "fears_attempt_by",
+   "object": "the-emperor",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "blacas",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 10,
+     "quote": "I fear I am not altogether wrong in dreading some desperate attempt. — By whom? — By Bonaparte, or, at least, by his adherents.",
+     "verified": true,
+     "char_start": 2088,
+     "char_end": 2217
+    }
+   ]
+  },
+  {
+   "id": "f010-004",
+   "subject": "m-de-villefort",
+   "predicate": "reports_conspiracy_to",
+   "object": "louis-xviii",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 10,
+     "quote": "Sire, I have come as rapidly to Paris as possible, to inform your majesty that I have discovered, in the exercise of my duties, not a commonplace and insignificant plot... but an actual conspiracy",
+     "verified": true,
+     "char_start": 12794,
+     "char_end": 13066
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "quote",
+   "item": "f010-002",
+   "quote": "and M. Dandré, announced by the chamberlain-in-waiting, entered. — Come in, Baron... tell the duke all you know—the latest news of M. de Bonaparte",
+   "reason": "not_found",
+   "found_in": null
+  },
+  {
+   "kind": "quote",
+   "item": "f010-003",
+   "quote": "Yes, Noirtier? — Noirtier the Girondin?—Noirtier the senator?—He himself. — And your majesty has employed the son of such a man?",
+   "reason": "not_found",
+   "found_in": null
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f010-000",
+    "subject": "louis-xviii",
+    "predicate": "listens_to",
+    "object": "blacas",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 10,
+      "quote": "the king, Louis XVIII., was carelessly listening to a man of fifty or fifty-two years of age, with gray hair, aristocratic bearing, and exceedingly gentlemanly attire",
+      "verified": true,
+      "char_start": 486,
+      "char_end": 652
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Louis XVIII listens to Blacas."
+  }
+ ],
+ "counts": {
+  "entity_accepted": 4,
+  "verified": 3,
+  "not_found": 2,
+  "unsupported": 1,
+  "link_accepted": 0,
+  "fact_accepted": 2
+ },
+ "models": {
+  "extractor": [
+   "extractor"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"louis-xviii\",\n      \"name\": \"Louis XVIII\",\n      \"kind\": \"character\",\n      \"description\": \"the king of France, seated before a walnut table from Hartwell, fond of Horace and pleasant jests\"\n    },\n    {\n      \"id\": \"duc-de-blacas\",\n      \"name\": \"Blacas\",\n      \"kind\": \"character\",\n      \"description\": \"a duke who is disquieted by rumors of a storm brewing in the south against the king\"\n    },\n    {\n      \"id\": \"m-dandre\",\n      \"name\": \"M. Dandré\",\n      \"kind\": \"character\",\n      \"description\": \"the baron and minister of police\"\n    },\n    {\n      \"id\": \"m-de-breze\",\n      \"name\": \"M. de Brézé\",\n      \"kind\": \"character\",\n      \"description\": \"master of ceremonies who is concerned with courtly attire and protocol\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"louis-xviii\",\n      \"predicate\": \"listens_to\",\n      \"object\": \"duc-de-blacas\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"the king, Louis XVIII., was carelessly listening to a man of fifty or fifty-two years of age, with gray hair, aristocratic bearing, and exceedingly gentlemanly attire\"\n    },\n    {\n      \"subject\": \"duc-de-blacas\",\n      \"predicate\": \"fears_attempt_by\",\n      \"object\": \"the-emperor\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"duc-de-blacas\",\n      \"supersedes\": null,\n      \"quote\": \"I fear I am not altogether wrong in dreading some desperate attempt. — By whom? — By Bonaparte, or, at least, by his adherents.\"\n    },\n    {\n      \"subject\": \"m-dandre\",\n      \"predicate\": \"is_minister_of\",\n      \"object\": \"louis-xviii\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"and M. Dandré, announced by the chamberlain-in-waiting, entered. — Come in, Baron... tell the duke all you know—the latest news of M. de Bonaparte\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"is_son_of\",\n      \"object\": \"noirtier\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Yes, Noirtier? — Noirtier the Girondin?—Noirtier the senator?—He himself. — And your majesty has employed the son of such a man?\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"reports_conspiracy_to\",\n      \"object\": \"louis-xviii\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Sire, I have come as rapidly to Paris as possible, to inform your majesty that I have discovered, in the exercise of my duties, not a commonplace and insignificant plot... but an actual conspiracy\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"I fear I am not altogether wrong in dreading some desperate attempt... By Bonaparte\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"inform your majesty that I have discovered... an actual conspiracy\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

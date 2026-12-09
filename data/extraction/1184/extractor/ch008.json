@@ -1,0 +1,163 @@
+{
+ "chapter": 8,
+ "entities": [
+  {
+   "id": "the-governor",
+   "name": "the governor",
+   "kind": "character",
+   "first_chapter": 8,
+   "description": "the governor of the Château d'If"
+  },
+  {
+   "id": "under-jailer",
+   "name": "under-jailer",
+   "kind": "character",
+   "first_chapter": 8,
+   "description": "an ill-clothed, sullen under-jailer at the Château d'If"
+  },
+  {
+   "id": "an-abbe",
+   "name": "an abbé",
+   "kind": "character",
+   "first_chapter": 8,
+   "description": "a former prisoner who became mad after always offering a million of francs to the governor for his liberty and was put in a dungeon"
+  }
+ ],
+ "links": [],
+ "facts": [
+  {
+   "id": "f008-001",
+   "subject": "the-governor",
+   "predicate": "is_governor_of",
+   "object": "chateau-d-if",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 8,
+     "quote": "There are only, said the gendarme, a governor, a garrison, turnkeys, and good thick walls.",
+     "verified": true,
+     "char_start": 8169,
+     "char_end": 8261
+    }
+   ]
+  },
+  {
+   "id": "f008-003",
+   "subject": "an-abbe",
+   "predicate": "was_imprisoned_at",
+   "object": "chateau-d-if",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 8,
+     "quote": "it was by always offering a million of francs to the governor for his liberty that an abbé became mad, who was in this chamber before you.",
+     "verified": true,
+     "char_start": 15562,
+     "char_end": 15700
+    }
+   ]
+  },
+  {
+   "id": "f008-004",
+   "subject": "an-abbe",
+   "predicate": "became",
+   "object": null,
+   "value": "mad",
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 8,
+     "quote": "it was by always offering a million of francs to the governor for his liberty that an abbé became mad, who was in this chamber before you.",
+     "verified": true,
+     "char_start": 15562,
+     "char_end": 15700
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "quote",
+   "item": "f008-000",
+   "quote": "The Château d’If? cried he, what are we going there for? ... You are a native of Marseilles, and a sailor, and yet you do not know where you are going? ... You think, then, said he, that I am taken to the Château d’If to be imprisoned there? It is probable",
+   "reason": "not_found",
+   "found_in": null
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f008-002",
+    "subject": "under-jailer",
+    "predicate": "works_at",
+    "object": "chateau-d-if",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 8,
+      "quote": "Here is your chamber for tonight, said he. It is late, and the governor is asleep.",
+      "verified": true,
+      "char_start": 11642,
+      "char_end": 11726
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "under-jailer works at Château d’If."
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f008-005",
+    "subject": "dantes",
+    "predicate": "put_in_dungeon_at",
+    "object": "chateau-d-if",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 8,
+      "quote": "By the governor’s orders, said he, conduct the prisoner to the tier beneath. To the dungeon, then, said the corporal. Yes; we must put the madman with the madmen.",
+      "verified": true,
+      "char_start": 17170,
+      "char_end": 17340
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Dantès put in dungeon at Château d’If."
+  }
+ ],
+ "counts": {
+  "entity_accepted": 3,
+  "not_found": 1,
+  "verified": 5,
+  "unsupported": 2,
+  "link_accepted": 0,
+  "fact_accepted": 3
+ },
+ "models": {
+  "extractor": [
+   "extractor"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"governor\",\n      \"name\": \"the governor\",\n      \"kind\": \"character\",\n      \"description\": \"the governor of the Château d'If\"\n    },\n    {\n      \"id\": \"under-jailer\",\n      \"name\": \"under-jailer\",\n      \"kind\": \"character\",\n      \"description\": \"an ill-clothed, sullen under-jailer at the Château d'If\"\n    },\n    {\n      \"id\": \"mad-abbe\",\n      \"name\": \"an abbé\",\n      \"kind\": \"character\",\n      \"description\": \"a former prisoner who became mad after always offering a million of francs to the governor for his liberty and was put in a dungeon\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"imprisoned_at\",\n      \"object\": \"chateau-d-if\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"The Château d’If? cried he, what are we going there for? ... You are a native of Marseilles, and a sailor, and yet you do not know where you are going? ... You think, then, said he, that I am taken to the Château d’If to be imprisoned there? It is probable\"\n    },\n    {\n      \"subject\": \"governor\",\n      \"predicate\": \"is_governor_of\",\n      \"object\": \"chateau-d-if\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"There are only, said the gendarme, a governor, a garrison, turnkeys, and good thick walls.\"\n    },\n    {\n      \"subject\": \"under-jailer\",\n      \"predicate\": \"works_at\",\n      \"object\": \"chateau-d-if\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Here is your chamber for tonight, said he. It is late, and the governor is asleep.\"\n    },\n    {\n      \"subject\": \"mad-abbe\",\n      \"predicate\": \"was_imprisoned_at\",\n      \"object\": \"chateau-d-if\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"it was by always offering a million of francs to the governor for his liberty that an abbé became mad, who was in this chamber before you.\"\n    },\n    {\n      \"subject\": \"mad-abbe\",\n      \"predicate\": \"became\",\n      \"object\": null,\n      \"value\": \"mad\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"it was by always offering a million of francs to the governor for his liberty that an abbé became mad, who was in this chamber before you.\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"put_in_dungeon_at\",\n      \"object\": \"chateau-d-if\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"By the governor’s orders, said he, conduct the prisoner to the tier beneath. To the dungeon, then, said the corporal. Yes; we must put the madman with the madmen.\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"There are only... a governor\",\n      \"supported\": true\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"offering a million of francs to the governor for his liberty that an abbé... was in this chamber before you\",\n      \"supported\": true\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"an abbé became mad\",\n      \"supported\": true\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"\",\n      \"supported\": false\n    }\n  ]\n}"
+ ]
+}

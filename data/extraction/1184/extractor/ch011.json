@@ -1,0 +1,181 @@
+{
+ "chapter": 11,
+ "entities": [
+  {
+   "id": "gulf-of-juan",
+   "name": "Gulf of Juan",
+   "kind": "place",
+   "first_chapter": 11,
+   "description": "a small port near Antibes where the emperor landed"
+  },
+  {
+   "id": "general-quesnel",
+   "name": "General Quesnel",
+   "kind": "character",
+   "first_chapter": 11,
+   "description": "a general devoted to King Louis XVIII who was assassinated after leaving a Bonapartist club"
+  },
+  {
+   "id": "hotel-de-madrid",
+   "name": "Hotel de Madrid",
+   "kind": "place",
+   "first_chapter": 11,
+   "description": "a hotel in the Rue de Tournon where Villefort stayed in Paris"
+  },
+  {
+   "id": "germain",
+   "name": "Germain",
+   "kind": "character",
+   "first_chapter": 11,
+   "description": "Villefort's valet at the Hotel de Madrid"
+  }
+ ],
+ "links": [],
+ "facts": [
+  {
+   "id": "f011-001",
+   "subject": "louis-xviii",
+   "predicate": "gave_cross_to",
+   "object": "m-de-villefort",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 11,
+     "quote": "the king here detached the cross of the Legion of Honor which he usually wore over his blue coat, near the cross of St. Louis, above the order of Notre-Dame-du-Mont-Carmel and St. Lazare, and gave it to Villefort",
+     "verified": true,
+     "char_start": 13374,
+     "char_end": 13586
+    }
+   ]
+  },
+  {
+   "id": "f011-002",
+   "subject": "general-quesnel",
+   "predicate": "was_devoted_to",
+   "object": "louis-xviii",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "louis-xviii",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 11,
+     "quote": "General Quesnel, whom they believed attached to the usurper, but who was really entirely devoted to me, has perished the victim of a Bonapartist ambush?",
+     "verified": true,
+     "char_start": 10651,
+     "char_end": 10803
+    }
+   ]
+  },
+  {
+   "id": "f011-003",
+   "subject": "m-de-villefort",
+   "predicate": "stayed_at",
+   "object": "hotel-de-madrid",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-de-villefort",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 11,
+     "quote": "I alighted at the Hotel de Madrid, in the Rue de Tournon.",
+     "verified": true,
+     "char_start": 12666,
+     "char_end": 12723
+    }
+   ]
+  },
+  {
+   "id": "f011-005",
+   "subject": "germain",
+   "predicate": "is_servant_of",
+   "object": "m-de-villefort",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 11,
+     "quote": "“Leave us, Germain,” said Villefort. The servant quitted the apartment with evident signs of astonishment.",
+     "verified": true,
+     "char_start": 16483,
+     "char_end": 16588
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "support",
+   "item": {
+    "id": "f011-000",
+    "subject": "the-emperor",
+    "predicate": "landed_in",
+    "object": "gulf-of-juan",
+    "value": null,
+    "stance": "claimed",
+    "claimed_by": "m-dandre",
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 11,
+      "quote": "the usurper left Elba on the 26th February, and landed on the 1st of March.",
+      "verified": true,
+      "char_start": 984,
+      "char_end": 1059
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "the emperor landed in Gulf of Juan (according to M. Dandré)."
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f011-004",
+    "subject": "noirtier",
+    "predicate": "visited",
+    "object": "m-de-villefort",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 11,
+      "quote": "Is it the custom in Marseilles for sons to keep their fathers waiting in their anterooms?",
+      "verified": true,
+      "char_start": 16093,
+      "char_end": 16182
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Noirtier visited M. de Villefort."
+  }
+ ],
+ "counts": {
+  "entity_accepted": 4,
+  "verified": 6,
+  "unsupported": 2,
+  "link_accepted": 0,
+  "fact_accepted": 4
+ },
+ "models": {
+  "extractor": [
+   "extractor_backup"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"gulf-of-juan\",\n      \"name\": \"Gulf of Juan\",\n      \"kind\": \"place\",\n      \"description\": \"a small port near Antibes where the emperor landed\"\n    },\n    {\n      \"id\": \"general-quesnel\",\n      \"name\": \"General Quesnel\",\n      \"kind\": \"character\",\n      \"description\": \"a general devoted to King Louis XVIII who was assassinated after leaving a Bonapartist club\"\n    },\n    {\n      \"id\": \"hotel-de-madrid\",\n      \"name\": \"Hotel de Madrid\",\n      \"kind\": \"place\",\n      \"description\": \"a hotel in the Rue de Tournon where Villefort stayed in Paris\"\n    },\n    {\n      \"id\": \"germain\",\n      \"name\": \"Germain\",\n      \"kind\": \"character\",\n      \"description\": \"Villefort's valet at the Hotel de Madrid\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"the-emperor\",\n      \"predicate\": \"landed_in\",\n      \"object\": \"gulf-of-juan\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-dandre\",\n      \"supersedes\": null,\n      \"quote\": \"the usurper left Elba on the 26th February, and landed on the 1st of March.\"\n    },\n    {\n      \"subject\": \"louis-xviii\",\n      \"predicate\": \"gave_cross_to\",\n      \"object\": \"m-de-villefort\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"the king here detached the cross of the Legion of Honor which he usually wore over his blue coat, near the cross of St. Louis, above the order of Notre-Dame-du-Mont-Carmel and St. Lazare, and gave it to Villefort\"\n    },\n    {\n      \"subject\": \"general-quesnel\",\n      \"predicate\": \"was_devoted_to\",\n      \"object\": \"louis-xviii\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"louis-xviii\",\n      \"supersedes\": null,\n      \"quote\": \"General Quesnel, whom they believed attached to the usurper, but who was really entirely devoted to me, has perished the victim of a Bonapartist ambush?\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"stayed_at\",\n      \"object\": \"hotel-de-madrid\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"I alighted at the Hotel de Madrid, in the Rue de Tournon.\"\n    },\n    {\n      \"subject\": \"noirtier\",\n      \"predicate\": \"visited\",\n      \"object\": \"m-de-villefort\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Is it the custom in Marseilles for sons to keep their fathers waiting in their anterooms?\"\n    },\n    {\n      \"subject\": \"germain\",\n      \"predicate\": \"is_servant_of\",\n      \"object\": \"m-de-villefort\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"“Leave us, Germain,” said Villefort. The servant quitted the apartment with evident signs of astonishment.\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"gave it to Villefort\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"who was really entirely devoted to me\",\n      \"supported\": true\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"I alighted at the Hotel de Madrid\",\n      \"supported\": true\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 6,\n      \"evidence\": \"The servant quitted the apartment\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

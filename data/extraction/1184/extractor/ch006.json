@@ -1,0 +1,240 @@
+{
+ "chapter": 6,
+ "entities": [
+  {
+   "id": "marquis-de-saint-meran",
+   "name": "Marquis de Saint-Méran",
+   "kind": "character",
+   "first_chapter": 6,
+   "description": "an old nobleman decorated with the cross of Saint Louis and father of Renée"
+  },
+  {
+   "id": "marquise-de-saint-meran",
+   "name": "Marquise de Saint-Méran",
+   "kind": "character",
+   "first_chapter": 6,
+   "description": "a woman with a stern, forbidding eye, mother of Renée"
+  },
+  {
+   "id": "renee",
+   "name": "Renée",
+   "kind": "character",
+   "first_chapter": 6,
+   "description": "a young and lovely girl with light brown hair, daughter of the Marquis and Marquise de Saint-Méran and betrothed to M. de Villefort"
+  },
+  {
+   "id": "king-louis-xviii",
+   "name": "King Louis XVIII",
+   "kind": "character",
+   "first_chapter": 6,
+   "description": "the King of France"
+  },
+  {
+   "id": "noirtier",
+   "name": "Noirtier",
+   "kind": "character",
+   "first_chapter": 6,
+   "description": "father of M. de Villefort, a former Girondin and Bonapartist senator"
+  },
+  {
+   "id": "comte-de-salvieux",
+   "name": "Comte de Salvieux",
+   "kind": "character",
+   "first_chapter": 6,
+   "description": "one of M. de Saint-Méran's oldest friends and chamberlain to the Comte d'Artois"
+  }
+ ],
+ "links": [],
+ "facts": [
+  {
+   "id": "f006-000",
+   "subject": "marquis-de-saint-meran",
+   "predicate": "proposes_health_of",
+   "object": "king-louis-xviii",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 6,
+     "quote": "An old man, decorated with the cross of Saint Louis, now rose and proposed the health of King Louis XVIII. It was the Marquis de Saint-Méran.",
+     "verified": true,
+     "char_start": 2004,
+     "char_end": 2145
+    }
+   ]
+  },
+  {
+   "id": "f006-001",
+   "subject": "m-de-villefort",
+   "predicate": "is_betrothed_to",
+   "object": "renee",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-de-villefort",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 6,
+     "quote": "that of not being able to call a day my own, not even that of my betrothal.",
+     "verified": true,
+     "char_start": 20378,
+     "char_end": 20453
+    }
+   ]
+  },
+  {
+   "id": "f006-002",
+   "subject": "noirtier",
+   "predicate": "is_father_of",
+   "object": "m-de-villefort",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-de-villefort",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 6,
+     "quote": "For my own part, I have laid aside even the name of my father, and altogether disown his political principles. He was—nay, probably may still be—a Bonapartist, and is called Noirtier",
+     "verified": true,
+     "char_start": 7623,
+     "char_end": 7805
+    }
+   ]
+  },
+  {
+   "id": "f006-003",
+   "subject": "marquise-de-saint-meran",
+   "predicate": "is_mother_of",
+   "object": "renee",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "renee",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 6,
+     "quote": "“Never mind, dearest mother,” said a young and lovely girl, with a profusion of light brown hair",
+     "verified": true,
+     "char_start": 3638,
+     "char_end": 3733
+    }
+   ]
+  },
+  {
+   "id": "f006-004",
+   "subject": "comte-de-salvieux",
+   "predicate": "is_friend_of",
+   "object": "marquis-de-saint-meran",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 6,
+     "quote": "said the Comte de Salvieux, one of M. de Saint-Méran’s oldest friends, and chamberlain to the Comte d’Artois,",
+     "verified": true,
+     "char_start": 9929,
+     "char_end": 10038
+    }
+   ]
+  },
+  {
+   "id": "f006-005",
+   "subject": "m-de-villefort",
+   "predicate": "reads",
+   "object": "denunciation",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 6,
+     "quote": "“I will read you the letter containing the accusation, at least,” said Villefort:",
+     "verified": true,
+     "char_start": 20951,
+     "char_end": 21031
+    }
+   ]
+  },
+  {
+   "id": "f006-006",
+   "subject": "dantes",
+   "predicate": "is_held_at_house_of",
+   "object": "m-de-villefort",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-de-villefort",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 6,
+     "quote": "“He is at my house.”",
+     "verified": true,
+     "char_start": 22596,
+     "char_end": 22614
+    }
+   ]
+  },
+  {
+   "id": "f006-007",
+   "subject": "renee",
+   "predicate": "pleads_for_mercy_to",
+   "object": "m-de-villefort",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "renee",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 6,
+     "quote": "“Oh, Villefort!” cried Renée, clasping her hands, and looking towards her lover with piteous earnestness, “be merciful on this the day of our betrothal.”",
+     "verified": true,
+     "char_start": 22789,
+     "char_end": 22940
+    }
+   ]
+  },
+  {
+   "id": "f006-008",
+   "subject": "m-de-villefort",
+   "predicate": "promises_lenity_to",
+   "object": "renee",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-de-villefort",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 6,
+     "quote": "“To give you pleasure, my sweet Renée, I promise to show all the lenity in my power;",
+     "verified": true,
+     "char_start": 23067,
+     "char_end": 23150
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "counts": {
+  "entity_accepted": 6,
+  "verified": 9,
+  "link_accepted": 0,
+  "fact_accepted": 9
+ },
+ "models": {
+  "extractor": [
+   "extractor_backup"
+  ],
+  "judge": [
+   "gemma_fast"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"marquis-de-saint-meran\",\n      \"name\": \"Marquis de Saint-Méran\",\n      \"kind\": \"character\",\n      \"description\": \"an old nobleman decorated with the cross of Saint Louis and father of Renée\"\n    },\n    {\n      \"id\": \"marquise-de-saint-meran\",\n      \"name\": \"Marquise de Saint-Méran\",\n      \"kind\": \"character\",\n      \"description\": \"a woman with a stern, forbidding eye, mother of Renée\"\n    },\n    {\n      \"id\": \"renee\",\n      \"name\": \"Renée\",\n      \"kind\": \"character\",\n      \"description\": \"a young and lovely girl with light brown hair, daughter of the Marquis and Marquise de Saint-Méran and betrothed to M. de Villefort\"\n    },\n    {\n      \"id\": \"king-louis-xviii\",\n      \"name\": \"King Louis XVIII\",\n      \"kind\": \"character\",\n      \"description\": \"the King of France\"\n    },\n    {\n      \"id\": \"noirtier\",\n      \"name\": \"Noirtier\",\n      \"kind\": \"character\",\n      \"description\": \"father of M. de Villefort, a former Girondin and Bonapartist senator\"\n    },\n    {\n      \"id\": \"comte-de-salvieux\",\n      \"name\": \"Comte de Salvieux\",\n      \"kind\": \"character\",\n      \"description\": \"one of M. de Saint-Méran's oldest friends and chamberlain to the Comte d'Artois\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"marquis-de-saint-meran\",\n      \"predicate\": \"proposes_health_of\",\n      \"object\": \"king-louis-xviii\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"An old man, decorated with the cross of Saint Louis, now rose and proposed the health of King Louis XVIII. It was the Marquis de Saint-Méran.\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"is_betrothed_to\",\n      \"object\": \"renee\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"that of not being able to call a day my own, not even that of my betrothal.\"\n    },\n    {\n      \"subject\": \"noirtier\",\n      \"predicate\": \"is_father_of\",\n      \"object\": \"m-de-villefort\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"For my own part, I have laid aside even the name of my father, and altogether disown his political principles. He was—nay, probably may still be—a Bonapartist, and is called Noirtier\"\n    },\n    {\n      \"subject\": \"marquise-de-saint-meran\",\n      \"predicate\": \"is_mother_of\",\n      \"object\": \"renee\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"renee\",\n      \"supersedes\": null,\n      \"quote\": \"“Never mind, dearest mother,” said a young and lovely girl, with a profusion of light brown hair\"\n    },\n    {\n      \"subject\": \"comte-de-salvieux\",\n      \"predicate\": \"is_friend_of\",\n      \"object\": \"marquis-de-saint-meran\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"said the Comte de Salvieux, one of M. de Saint-Méran’s oldest friends, and chamberlain to the Comte d’Artois,\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"reads\",\n      \"object\": \"denunciation\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"“I will read you the letter containing the accusation, at least,” said Villefort:\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"is_held_at_house_of\",\n      \"object\": \"m-de-villefort\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"“He is at my house.”\"\n    },\n    {\n      \"subject\": \"renee\",\n      \"predicate\": \"pleads_for_mercy_to\",\n      \"object\": \"m-de-villefort\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"renee\",\n      \"supersedes\": null,\n      \"quote\": \"“Oh, Villefort!” cried Renée, clasping her hands, and looking towards her lover with piteous earnestness, “be merciful on this the day of our betrothal.”\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"promises_lenity_to\",\n      \"object\": \"renee\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"“To give you pleasure, my sweet Renée, I promise to show all the lenity in my power;\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"proposed the health of King Louis XVIII\",\n      \"supported\": true\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"not even that of my betrothal\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"He was—nay, probably may still be—a Bonapartist, and is called Noirtier\",\n      \"supported\": true\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"Never mind, dearest mother\",\n      \"supported\": true\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"one of M. de Saint-Méran’s oldest friends\",\n      \"supported\": true\n    },\n    {\n      \"n\": 6,\n      \"evidence\": \"I will read you the letter containing the accusation\",\n      \"supported\": true\n    },\n    {\n      \"n\": 7,\n      \"evidence\": \"He is at my house\",\n      \"supported\": true\n    },\n    {\n      \"n\": 8,\n      \"evidence\": \"be merciful on this the day of our betrothal\",\n      \"supported\": true\n    },\n    {\n      \"n\": 9,\n      \"evidence\": \"I promise to show all the lenity in my power\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

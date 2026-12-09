@@ -1,0 +1,271 @@
+{
+ "chapter": 5,
+ "entities": [
+  {
+   "id": "m-de-villefort",
+   "name": "M. de Villefort",
+   "kind": "character",
+   "first_chapter": 5,
+   "description": "assistant procureur and king's attorney in Marseilles"
+  },
+  {
+   "id": "fort-saint-nicholas",
+   "name": "Fort Saint Nicholas",
+   "kind": "place",
+   "first_chapter": 5,
+   "description": "a fort in Marseilles past which Dantès was taken in a carriage"
+  },
+  {
+   "id": "allees-de-meilhan",
+   "name": "Allées de Meilhan",
+   "kind": "place",
+   "first_chapter": 5,
+   "description": "a location in Marseilles where Dantès' father was taken after Dantès' arrest"
+  },
+  {
+   "id": "palais-de-justice",
+   "name": "Palais de Justice",
+   "kind": "place",
+   "first_chapter": 5,
+   "description": "the legal building in Marseilles towards which M. Morrel proceeded"
+  }
+ ],
+ "links": [
+  {
+   "a": "m-de-villefort",
+   "b": "king-s-attorney",
+   "evidence": [
+    {
+     "chapter": 5,
+     "quote": "directly I have seen M. de Villefort, whom I shall endeavor to interest in Edmond’s favor. I am aware he is a furious royalist; but, in spite of that, and of his being king’s attorney",
+     "verified": true,
+     "char_start": 28675,
+     "char_end": 28858
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "f005-000",
+   "subject": "m-morrel",
+   "predicate": "attended_feast_at",
+   "object": "la-reserve",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 5,
+     "quote": "In fact, a moment later M. Morrel appeared and was saluted with an enthusiastic burst of applause from the crew of the _Pharaon_,",
+     "verified": true,
+     "char_start": 1362,
+     "char_end": 1491
+    }
+   ]
+  },
+  {
+   "id": "f005-001",
+   "subject": "dantes",
+   "predicate": "intends_to_travel_to",
+   "object": null,
+   "value": "Paris",
+   "stance": "claimed",
+   "claimed_by": "dantes",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 5,
+     "quote": "Tomorrow morning I start for Paris; four days to go, and the same to return, with one day to discharge the commission entrusted to me, is all the time I shall be absent.",
+     "verified": true,
+     "char_start": 11184,
+     "char_end": 11353
+    }
+   ]
+  },
+  {
+   "id": "f005-004",
+   "subject": "caderousse",
+   "predicate": "accuses",
+   "object": "fernand",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "caderousse",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 5,
+     "quote": "“He is the cause of all this misery—I am quite sure of it,” whispered Caderousse, who had never taken his eyes off Fernand, to Danglars.",
+     "verified": true,
+     "char_start": 20903,
+     "char_end": 21038
+    }
+   ]
+  },
+  {
+   "id": "f005-005",
+   "subject": "m-morrel",
+   "predicate": "authorizes_command_of",
+   "object": "danglars",
+   "value": "Pharaon",
+   "stance": "claimed",
+   "claimed_by": "m-morrel",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 5,
+     "quote": "“I fully authorize you at once to assume the command of the _Pharaon_, and look carefully to the unloading of her freight.”",
+     "verified": true,
+     "char_start": 28355,
+     "char_end": 28476
+    }
+   ]
+  },
+  {
+   "id": "f005-006",
+   "subject": "fernand",
+   "predicate": "accompanied_home",
+   "object": "mercedes",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 5,
+     "quote": "Fernand, who had now again become the friend and protector of Mercédès, led the girl to her home",
+     "verified": true,
+     "char_start": 25336,
+     "char_end": 25432
+    }
+   ]
+  },
+  {
+   "id": "f005-007",
+   "subject": "old-dantes",
+   "predicate": "taken_to",
+   "object": "allees-de-meilhan",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 5,
+     "quote": "while some friends of Dantès conducted his father, nearly lifeless, to the Allées de Meilhan.",
+     "verified": true,
+     "char_start": 25434,
+     "char_end": 25527
+    }
+   ]
+  },
+  {
+   "id": "f005-008",
+   "subject": "m-morrel",
+   "predicate": "seeks_help_from",
+   "object": "m-de-villefort",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-morrel",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 5,
+     "quote": "I will let you know that directly I have seen M. de Villefort, whom I shall endeavor to interest in Edmond’s favor.",
+     "verified": true,
+     "char_start": 28650,
+     "char_end": 28765
+    }
+   ]
+  },
+  {
+   "id": "f005-009",
+   "subject": "danglars",
+   "predicate": "claimed_dantes_stopped_at",
+   "object": null,
+   "value": "Island of Elba",
+   "stance": "claimed",
+   "claimed_by": "danglars",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 5,
+     "quote": "The vessel did touch at Elba, where he quitted it, and passed a whole day in the island.",
+     "verified": true,
+     "char_start": 24340,
+     "char_end": 24428
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "support",
+   "item": {
+    "id": "f005-002",
+    "subject": "dantes",
+    "predicate": "arrested_by",
+    "object": null,
+    "value": "a magistrate and soldiers",
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 5,
+      "quote": "a magistrate, wearing his official scarf, presented himself, followed by four soldiers and a corporal.",
+      "verified": true,
+      "char_start": 15292,
+      "char_end": 15394
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Dantès arrested by a magistrate and soldiers."
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f005-003",
+    "subject": "dantes",
+    "predicate": "accused_of_being_agent_of",
+    "object": null,
+    "value": "Bonapartist faction",
+    "stance": "claimed",
+    "claimed_by": "m-morrel",
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 5,
+      "quote": "“With being an agent of the Bonapartist faction!”",
+      "verified": true,
+      "char_start": 23662,
+      "char_end": 23709
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Dantès accused of being agent of Bonapartist faction (according to M. Morrel)."
+  }
+ ],
+ "counts": {
+  "entity_accepted": 4,
+  "verified": 11,
+  "unsupported": 2,
+  "link_accepted": 1,
+  "fact_accepted": 8
+ },
+ "models": {
+  "extractor": [
+   "extractor_backup"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"m-de-villefort\",\n      \"name\": \"M. de Villefort\",\n      \"kind\": \"character\",\n      \"description\": \"assistant procureur and king's attorney in Marseilles\"\n    },\n    {\n      \"id\": \"fort-saint-nicholas\",\n      \"name\": \"Fort Saint Nicholas\",\n      \"kind\": \"place\",\n      \"description\": \"a fort in Marseilles past which Dantès was taken in a carriage\"\n    },\n    {\n      \"id\": \"allees-de-meilhan\",\n      \"name\": \"Allées de Meilhan\",\n      \"kind\": \"place\",\n      \"description\": \"a location in Marseilles where Dantès' father was taken after Dantès' arrest\"\n    },\n    {\n      \"id\": \"palais-de-justice\",\n      \"name\": \"Palais de Justice\",\n      \"kind\": \"place\",\n      \"description\": \"the legal building in Marseilles towards which M. Morrel proceeded\"\n    }\n  ],\n  \"identity_links\": [\n    {\n      \"a\": \"m-de-villefort\",\n      \"b\": \"king-s-attorney\",\n      \"quote\": \"directly I have seen M. de Villefort, whom I shall endeavor to interest in Edmond’s favor. I am aware he is a furious royalist; but, in spite of that, and of his being king’s attorney\"\n    }\n  ],\n  \"facts\": [\n    {\n      \"subject\": \"m-morrel\",\n      \"predicate\": \"attended_feast_at\",\n      \"object\": \"la-reserve\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"In fact, a moment later M. Morrel appeared and was saluted with an enthusiastic burst of applause from the crew of the _Pharaon_,\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"intends_to_travel_to\",\n      \"object\": null,\n      \"value\": \"Paris\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"dantes\",\n      \"supersedes\": null,\n      \"quote\": \"Tomorrow morning I start for Paris; four days to go, and the same to return, with one day to discharge the commission entrusted to me, is all the time I shall be absent.\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"arrested_by\",\n      \"object\": null,\n      \"value\": \"a magistrate and soldiers\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"a magistrate, wearing his official scarf, presented himself, followed by four soldiers and a corporal.\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"accused_of_being_agent_of\",\n      \"object\": null,\n      \"value\": \"Bonapartist faction\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-morrel\",\n      \"supersedes\": null,\n      \"quote\": \"“With being an agent of the Bonapartist faction!”\"\n    },\n    {\n      \"subject\": \"caderousse\",\n      \"predicate\": \"accuses\",\n      \"object\": \"fernand\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"caderousse\",\n      \"supersedes\": null,\n      \"quote\": \"“He is the cause of all this misery—I am quite sure of it,” whispered Caderousse, who had never taken his eyes off Fernand, to Danglars.\"\n    },\n    {\n      \"subject\": \"m-morrel\",\n      \"predicate\": \"authorizes_command_of\",\n      \"object\": \"danglars\",\n      \"value\": \"Pharaon\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-morrel\",\n      \"supersedes\": null,\n      \"quote\": \"“I fully authorize you at once to assume the command of the _Pharaon_, and look carefully to the unloading of her freight.”\"\n    },\n    {\n      \"subject\": \"fernand\",\n      \"predicate\": \"accompanied_home\",\n      \"object\": \"mercedes\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Fernand, who had now again become the friend and protector of Mercédès, led the girl to her home\"\n    },\n    {\n      \"subject\": \"old-dantes\",\n      \"predicate\": \"taken_to\",\n      \"object\": \"allees-de-meilhan\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"while some friends of Dantès conducted his father, nearly lifeless, to the Allées de Meilhan.\"\n    },\n    {\n      \"subject\": \"m-morrel\",\n      \"predicate\": \"seeks_help_from\",\n      \"object\": \"m-de-villefort\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-morrel\",\n      \"supersedes\": null,\n      \"quote\": \"I will let you know that directly I have seen M. de Villefort, whom I shall endeavor to interest in Edmond’s favor.\"\n    },\n    {\n      \"subject\": \"danglars\",\n      \"predicate\": \"claimed_dantes_stopped_at\",\n      \"object\": null,\n      \"value\": \"Island of Elba\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"danglars\",\n      \"supersedes\": null,\n      \"quote\": \"The vessel did touch at Elba, where he quitted it, and passed a whole day in the island.\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"his being king’s attorney\",\n      \"supported\": true\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"M. Morrel appeared\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"I start for Paris\",\n      \"supported\": true\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 6,\n      \"evidence\": \"He is the cause of all this misery\",\n      \"supported\": true\n    },\n    {\n      \"n\": 7,\n      \"evidence\": \"I fully authorize you at once to assume the command of the _Pharaon_\",\n      \"supported\": true\n    },\n    {\n      \"n\": 8,\n      \"evidence\": \"led the girl to her home\",\n      \"supported\": true\n    },\n    {\n      \"n\": 9,\n      \"evidence\": \"conducted his father, nearly lifeless, to the Allées de Meilhan\",\n      \"supported\": true\n    },\n    {\n      \"n\": 10,\n      \"evidence\": \"endeavor to interest in Edmond’s favor\",\n      \"supported\": true\n    },\n    {\n      \"n\": 11,\n      \"evidence\": \"The vessel did touch at Elba, where he quitted it, and passed a whole day in the island\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

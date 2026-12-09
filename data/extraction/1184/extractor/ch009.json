@@ -1,0 +1,161 @@
+{
+ "chapter": 9,
+ "entities": [],
+ "links": [],
+ "facts": [
+  {
+   "id": "f009-001",
+   "subject": "marquis-de-saint-meran",
+   "predicate": "wrote_letter_to",
+   "object": null,
+   "value": "broker",
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 9,
+     "quote": "And, sitting down, he wrote a letter to his broker, ordering him to sell out at the market price.",
+     "verified": true,
+     "char_start": 2172,
+     "char_end": 2269
+    }
+   ]
+  },
+  {
+   "id": "f009-002",
+   "subject": "mercedes",
+   "predicate": "inquired_about",
+   "object": "dantes",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 9,
+     "quote": "It was Mercédès, who, hearing no news of her lover, had come unobserved to inquire after him.",
+     "verified": true,
+     "char_start": 4047,
+     "char_end": 4140
+    }
+   ]
+  },
+  {
+   "id": "f009-003",
+   "subject": "m-de-villefort",
+   "predicate": "called_criminal",
+   "object": "dantes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "m-de-villefort",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 9,
+     "quote": "“The young man you speak of,” said Villefort abruptly, “is a great criminal, and I can do nothing for him, mademoiselle.”",
+     "verified": true,
+     "char_start": 4430,
+     "char_end": 4549
+    }
+   ]
+  },
+  {
+   "id": "f009-004",
+   "subject": "m-morrel",
+   "predicate": "failed_to_save",
+   "object": "dantes",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 9,
+     "quote": "he met with nothing but refusal, and had returned home in despair, declaring that the matter was serious and that nothing more could be done.",
+     "verified": true,
+     "char_start": 8737,
+     "char_end": 8878
+    }
+   ]
+  },
+  {
+   "id": "f009-005",
+   "subject": "caderousse",
+   "predicate": "drank",
+   "object": null,
+   "value": "black currant brandy",
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 9,
+     "quote": "he had shut himself up with two bottles of black currant brandy, in the hope of drowning reflection.",
+     "verified": true,
+     "char_start": 8979,
+     "char_end": 9079
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "fact",
+   "item": {
+    "subject": "danglars",
+    "predicate": "felt_content",
+    "object": null,
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "quote": "Danglars alone was content and joyous—he had got rid of an enemy and made his own situation on the Pharaon secure."
+   },
+   "reason": "schema"
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f009-000",
+    "subject": "m-de-villefort",
+    "predicate": "departed_for",
+    "object": null,
+    "value": "Paris",
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 9,
+      "quote": "An affair of the greatest importance, that demands my immediate presence in Paris.",
+      "verified": true,
+      "char_start": 1593,
+      "char_end": 1675
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "M. de Villefort departed for Paris."
+  }
+ ],
+ "counts": {
+  "schema": 1,
+  "verified": 6,
+  "unsupported": 1,
+  "link_accepted": 0,
+  "fact_accepted": 5
+ },
+ "models": {
+  "extractor": [
+   "extractor"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"departed_for\",\n      \"object\": null,\n      \"value\": \"Paris\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"An affair of the greatest importance, that demands my immediate presence in Paris.\"\n    },\n    {\n      \"subject\": \"marquis-de-saint-meran\",\n      \"predicate\": \"wrote_letter_to\",\n      \"object\": null,\n      \"value\": \"broker\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"And, sitting down, he wrote a letter to his broker, ordering him to sell out at the market price.\"\n    },\n    {\n      \"subject\": \"mercedes\",\n      \"predicate\": \"inquired_about\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"It was Mercédès, who, hearing no news of her lover, had come unobserved to inquire after him.\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"called_criminal\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"“The young man you speak of,” said Villefort abruptly, “is a great criminal, and I can do nothing for him, mademoiselle.”\"\n    },\n    {\n      \"subject\": \"m-morrel\",\n      \"predicate\": \"failed_to_save\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"he met with nothing but refusal, and had returned home in despair, declaring that the matter was serious and that nothing more could be done.\"\n    },\n    {\n      \"subject\": \"caderousse\",\n      \"predicate\": \"drank\",\n      \"object\": null,\n      \"value\": \"black currant brandy\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"he had shut himself up with two bottles of black currant brandy, in the hope of drowning reflection.\"\n    },\n    {\n      \"subject\": \"danglars\",\n      \"predicate\": \"felt_content\",\n      \"object\": null,\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Danglars alone was content and joyous—he had got rid of an enemy and made his own situation on the Pharaon secure.\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"he wrote a letter to his broker\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"had come unobserved to inquire after him\",\n      \"supported\": true\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"is a great criminal\",\n      \"supported\": true\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"he met with nothing but refusal\",\n      \"supported\": true\n    },\n    {\n      \"n\": 6,\n      \"evidence\": \"had shut himself up with two bottles of black currant brandy, in the hope of drowning reflection\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

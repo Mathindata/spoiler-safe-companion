@@ -1,0 +1,26 @@
+# The MCP server with a real Qdrant server, instead of the vector index baked in the image.
+#
+#   docker compose up -d qdrant
+#   docker compose run --rm companion python -m companion.store.cli index    (once: fill Qdrant)
+#   docker compose up -d companion
+#   python -m companion.tools.client --url http://127.0.0.1:8000/mcp tools
+#
+# Qdrant keeps its data in the "qdrant-data" volume, so `index` is needed only once.
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.6
+    ports: ["6333:6333"]
+    volumes: ["qdrant-data:/qdrant/storage"]
+    restart: unless-stopped
+
+  companion:
+    build: .
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    ports: ["8000:8000"]
+    depends_on: [qdrant]
+    restart: unless-stopped
+
+volumes:
+  qdrant-data:

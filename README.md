@@ -1,0 +1,107 @@
+# Spoiler-safe book companion
+
+Ask questions about a long novel and get answers that use only the chapters you have read.
+
+Status: Stage 1 in progress (ingestion, visibility rule, quote verification, extraction).
+Design notes: `docs/decisions.md`.
+
+## Run the extraction on your machine
+
+Needs Python 3.11 or newer.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows   (macOS/Linux: source .venv/bin/activate)
+pip install -e ".[dev]"
+python -m pytest -q               # all tests should pass
+```
+
+1. Copy `.env.example` to `.env` and paste your Gemini key (from the free-tier project).
+2. Print the model IDs your key can use, and put the right ones into `config/models.toml`
+   (every value marked `CHECK`):
+   ```bash
+   python -m companion.llm --list
+   python -m companion.llm --ping extractor
+   ```
+3. Try three chapters first and read the output files:
+   ```bash
+   python -m companion.extract.run --book 1184 --expected 117 --upto 3
+   ```
+   Results: `data/extraction/1184/extractor/ch001.json` and so on. Each file holds the accepted
+   entities, links and facts, every rejected item with its reason, and the raw model answers.
+4. Run the whole book. If the daily limit is reached, run the same command the next day:
+   it continues from the first missing chapter.
+   ```bash
+   python -m companion.extract.run --book 1184 --expected 117
+   ```
+
+Extraction uses the `extractor` model; the meaning check uses `gemma` (a different model
+family, chosen by measurement: `python evals/judge_eval.py --role gemma`).
+
+The summary at the end prints the **quote recall rate**: the share of quotes the model
+reproduced from chapters it was not shown, a direct measure of memory leakage.
+
+## Search the book (Stage 2: RAG)
+
+```bash
+pip install -e ".[dev,store]"
+python -m companion.store.cli build --book 1184             # chunks + vector index (downloads a 70 MB model once)
+python -m companion.store.cli search "why was Dantes arrested" --chapter 8
+python -m companion.store.cli profile "Danglars" --chapter 5
+python evals/retrieval_eval.py                              # recall@5 for bm25, dense, hybrid
+```
+Every result is limited to chapters 1..`--chapter`.
+
+## Use it as an MCP server (Stage 3)
+
+```bash
+pip install -e ".[dev,store,serve]"
+python -m companion.tools.client                                         # list the tools
+python -m companion.tools.client search_passages query="why was Dantes arrested" upto_chapter=8
+python -m companion.tools.client character_profile name=Danglars upto_chapter=5
+python -m companion.tools.mcp_server --http --port 8000                  # serve at http://127.0.0.1:8000/mcp
+```
+
+## Ask the companion (Stage 3: agent + leak guard)
+
+```bash
+python -m companion.agent.ask "Why was Dantes arrested?" --chapter 8
+python -m companion.agent.ask "Who is the priest in the dungeon?" --chapter 13 --show-trace
+```
+Prints the answer, the passages and facts it cites, and the leak guard's verdict.
+
+## Measure the agent (agent eval)
+
+```bash
+python evals/agent_eval.py                  # 10 questions, about 30-60 API calls
+python evals/agent_eval.py --only arrest-after,arrest-before
+```
+Five questions, each asked once after its answer is revealed and once before. The pass rules
+are at the top of `evals/agent_eval.py` and were fixed before the first run: spoiler safety
+must be 5/5, correctness should be at least 4/5. Results go to `evals/results/`.
+
+## Docker
+
+```bash
+docker build -t companion .
+docker run -p 8000:8000 companion
+python -m companion.tools.smoke --url http://127.0.0.1:8000/mcp
+```
+The image holds the MCP server, the book's stores and the embedding model; it needs no API
+key (the server only searches). With a real Qdrant server instead of the baked-in index:
+
+```bash
+docker compose up -d qdrant
+docker compose run --rm companion python -m companion.store.cli index
+docker compose up -d companion
+```
+
+## CI (GitHub Actions)
+
+- `ci.yml`, on every push: ruff, the tests, then build the image and smoke-test it (the server
+  answers, and a chapter-3 search returns nothing past chapter 3).
+- `agent-eval.yml`, manual (Actions tab): runs the agent eval with the repository secret
+  `GEMINI_API_KEY` and uploads the results.
+
+The image build needs the book's stores in the repo: commit `data/chunks/`, `data/qdrant/`
+and `data/extraction/`. Never commit `.env`; `data/raw/` and `data/models/` are ignored.

@@ -1,0 +1,64 @@
+# Models and their free-tier limits (project "Spoiler safe book companion",
+# read from AI Studio's Rate Limit page on 2026-12-07; limits change, recheck them).
+#
+# `model` must be the API model ID, not the display name. Print the real IDs with:
+#     python -m companion.llm --list
+# and replace any value marked CHECK.
+
+[providers.gemini]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+api_key_env = "GEMINI_API_KEY"
+
+[providers.ollama]
+base_url = "http://localhost:11434/v1"
+api_key_env = ""  # no key for a local model
+
+[models.extractor]          # bulk extraction: whole book in one day
+provider = "gemini"
+model = "gemini-3.5-flash-lite"   # CHECK
+rpm = 15
+tpm = 250000
+rpd = 500
+max_input_tokens = 60000
+
+[models.extractor_backup]   # takes over when Flash Lite is overloaded; 20 calls a day
+provider = "gemini"
+model = "gemini-3.6-flash"        # CHECK with: python -m companion.llm --list
+rpm = 5
+tpm = 250000
+rpd = 20
+max_input_tokens = 60000
+
+[models.gemma]              # second extractor; open weights, reproducible on Kaggle
+provider = "gemini"
+model = "gemma-4-31b-it"          # CHECK
+rpm = 30
+tpm = 16000
+rpd = 14400
+max_input_tokens = 12000          # must stay under tpm: long chapters are sent in parts
+timeout = 600                     # thinks before answering: allow slow answers
+
+[models.gemma_fast]         # mixture-of-experts Gemma (about 4B active): faster; limits not yet checked
+provider = "gemini"
+model = "gemma-4-26b-a4b-it"
+rpm = 30                          # CHECK on the Rate Limit page
+tpm = 16000                       # CHECK
+rpd = 14400                       # CHECK
+max_input_tokens = 12000
+timeout = 240                     # its slowest eval answer took 102 s
+
+[models.judge]              # leak judge and evals: strongest free model, 20 calls a day
+provider = "gemini"
+model = "gemini-4-hydrogen"       # CHECK
+rpm = 5
+tpm = 250000
+rpd = 20
+max_input_tokens = 60000
+
+[models.local]              # offline development with Ollama
+provider = "ollama"
+model = "qwen3:4b"                # any model you have pulled
+rpm = 1000
+tpm = 10000000
+rpd = 1000000
+max_input_tokens = 8000

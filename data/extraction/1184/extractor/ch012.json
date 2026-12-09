@@ -1,0 +1,133 @@
+{
+ "chapter": 12,
+ "entities": [],
+ "links": [],
+ "facts": [
+  {
+   "id": "f012-000",
+   "subject": "noirtier",
+   "predicate": "is_vice_president_of",
+   "object": null,
+   "value": "Bonapartist club in the Rue Saint-Jacques",
+   "stance": "claimed",
+   "claimed_by": "noirtier",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 12,
+     "quote": "No. 53; yes, I am vice-president.",
+     "verified": true,
+     "char_start": 1492,
+     "char_end": 1525
+    }
+   ]
+  },
+  {
+   "id": "f012-001",
+   "subject": "m-de-villefort",
+   "predicate": "saved",
+   "object": "noirtier",
+   "value": null,
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 12,
+     "quote": "I do better than that, sir—I save you.",
+     "verified": true,
+     "char_start": 3477,
+     "char_end": 3515
+    }
+   ]
+  },
+  {
+   "id": "f012-004",
+   "subject": "noirtier",
+   "predicate": "disguised_as",
+   "object": null,
+   "value": "Gérard de Villefort's appearance",
+   "stance": "narrated",
+   "claimed_by": null,
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 12,
+     "quote": "His whiskers cut off, Noirtier gave another turn to his hair; took, instead of his black cravat, a colored neckerchief which lay at the top of an open portmanteau; put on, in lieu of his blue and high-buttoned frock-coat, a coat of Villefort’s of dark brown",
+     "verified": true,
+     "char_start": 9674,
+     "char_end": 9931
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "support",
+   "item": {
+    "id": "f012-002",
+    "subject": "the-emperor",
+    "predicate": "landed_in",
+    "object": null,
+    "value": "France",
+    "stance": "claimed",
+    "claimed_by": "noirtier",
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 12,
+      "quote": "the emperor is at this moment on the way to Grenoble; on the 10th or 12th he will be at Lyons, and on the 20th or 25th at Paris.",
+      "verified": true,
+      "char_start": 6477,
+      "char_end": 6605
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "the emperor landed in France (according to Noirtier)."
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f012-003",
+    "subject": "m-de-villefort",
+    "predicate": "destroyed",
+    "object": null,
+    "value": "letter from the Island of Elba addressed to Noirtier",
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 12,
+      "quote": "I burnt it, for fear that even a fragment should remain; for that letter must have led to your condemnation.",
+      "verified": true,
+      "char_start": 3202,
+      "char_end": 3310
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "M. de Villefort destroyed letter from the Island of Elba addressed to Noirtier."
+  }
+ ],
+ "counts": {
+  "verified": 5,
+  "unsupported": 2,
+  "link_accepted": 0,
+  "fact_accepted": 3
+ },
+ "models": {
+  "extractor": [
+   "extractor"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"rue-saint-jacques\",\n      \"name\": \"Rue Saint-Jacques\",\n      \"kind\": \"place\",\n      \"location of the Bonapartist club of which Noirtier is vice-president\",\n      \"description\": \"location of the Bonapartist club of which Noirtier is vice-president\"\n    },\n    {\n      \"id\": \"bonapartist-club\",\n      \"name\": \"Bonapartist club in the Rue Saint-Jacques\",\n      \"kind\": \"group\",\n      \"description\": \"a club in the Rue Saint-Jacques of which Noirtier is vice-president and where General Quesnel was invited\"\n    },\n    {\n      \"id\": \"cannes\",\n      \"name\": \"Cannes\",\n      \"kind\": \"place\",\n      \"description\": \"place where the usurper landed with several men\"\n    },\n    {\n      \"id\": \"grenoble\",\n      \"name\": \"Grenoble\",\n      \"kind\": \"place\",\n      \"description\": \"a city where Bonaparte entered and was saluted as emperor\"\n    },\n    {\n      \"id\": \"lyons\",\n      \"name\": \"Lyons\",\n      \"kind\": \"place\",\n      \"description\": \"a city where Bonaparte was saluted as Bonaparte\"\n    },\n    {\n      \"id\": \"rue-bussy\",\n      \"name\": \"Rue Bussy\",\n      \"kind\": \"place\",\n      \"description\": \"a street where Noirtier disappeared after leaving Villefort\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"son_of\",\n      \"object\": \"noirtier\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"“My dear father,” said Villefort, “I am, on the contrary, delighted...\"\n    },\n    {\n      \"subject\": \"noirtier\",\n      \"predicate\": \"is_vice_president_of\",\n      \"object\": \"bonapartist-club\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"noirtier\",\n      \"supersedes\": null,\n      \"quote\": \"“Father, you have heard speak of a certain Bonapartist club in the Rue Saint-Jacques?”\\n“No. 53; yes, I am vice-president.”\"\n    },\n    {\n      \"subject\": \"general-quesnel\",\n      \"predicate\": \"found_dead_in\",\n      \"object\": \"null\",\n      \"value\": \"the Seine\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"...General Quesnel, who quitted his own house at nine o’clock in the evening, was found the next day in the Seine.\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"discovered_letter_in\",\n      \"object\": \"null\",\n      \"value\": \"pocket-book of the messenger\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"By a letter addressed to you from the Island of Elba... And to you; and which I discovered in the pocket-book of the messenger.\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"burnt\",\n      \"object\": \"null\",\n      \"value\": \"the letter addressed to Noirtier\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"m-de-villefort\",\n      \"supersedes\": null,\n      \"quote\": \"“I burnt it, for fear that even a fragment should remain; for that letter must have led to your condemnation.”\"\n    },\n    {\n      \"subject\": \"general-quesnel\",\n      \"predicate\": \"visited\",\n      \"object\": \"bonapartist-club\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"noirtier\",\n      \"supersedes\": null,\n      \"quote\": \"It was thought reliance might be placed in General Quesnel; he was recommended to us from the Island of Elba; one of us went to him, and invited him to the Rue Saint-Jacques, where he would find some friends. He came there...\"\n    },\n    {\n      \"subject\": \"general-quesnel\",\n      \"predicate\": \"declared_himself_as\",\n      \"object\": \"null\",\n      \"value\": \"a royalist\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"noirtier\",\n      \"supersedes\": null,\n      \"quote\": \"When he had heard and comprehended all to the fullest extent, he replied that he was a royalist.\"\n    },\n    {\n      \"subject\": \"the-emperor\",\n      \"predicate\": \"travelled_towards\",\n      \"object\": \"grenoble\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"noirtier\",\n      \"supersedes\": null,\n      \"quote\": \"“My dear fellow, the emperor is at this moment on the way to Grenoble; on the 10th or 12th he will be at Lyons, and on the 20th or 25th at Paris.”\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"destroyed_evidence_of\",\n      \"object\": \"null\",\n      \"value\": \"Noirtier's disguise items\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"...put the black cravat and blue frock-coat at the bottom of the portmanteau, threw the hat into a dark closet, broke the cane into small bits and flung it in the fire...\"\n    }\n  ]\n}",
+  "{\n  \"entities\": [],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"noirtier\",\n      \"predicate\": \"is_vice_president_of\",\n      \"object\": null,\n      \"value\": \"Bonapartist club in the Rue Saint-Jacques\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"noirtier\",\n      \"supersedes\": null,\n      \"quote\": \"No. 53; yes, I am vice-president.\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"saved\",\n      \"object\": \"noirtier\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"I do better than that, sir—I save you.\"\n    },\n    {\n      \"subject\": \"the-emperor\",\n      \"predicate\": \"landed_in\",\n      \"object\": null,\n      \"value\": \"France\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"noirtier\",\n      \"supersedes\": null,\n      \"quote\": \"the emperor is at this moment on the way to Grenoble; on the 10th or 12th he will be at Lyons, and on the 20th or 25th at Paris.\"\n    },\n    {\n      \"subject\": \"m-de-villefort\",\n      \"predicate\": \"destroyed\",\n      \"object\": null,\n      \"value\": \"letter from the Island of Elba addressed to Noirtier\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"I burnt it, for fear that even a fragment should remain; for that letter must have led to your condemnation.\"\n    },\n    {\n      \"subject\": \"noirtier\",\n      \"predicate\": \"disguised_as\",\n      \"object\": null,\n      \"value\": \"Gérard de Villefort's appearance\",\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"His whiskers cut off, Noirtier gave another turn to his hair; took, instead of his black cravat, a colored neckerchief which lay at the top of an open portmanteau; put on, in lieu of his blue and high-buttoned frock-coat, a coat of Villefort’s of dark brown\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"I am vice-president\",\n      \"supported\": true\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"I save you\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"put on, in lieu of his blue and high-buttoned frock-coat, a coat of Villefort’s of dark brown\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

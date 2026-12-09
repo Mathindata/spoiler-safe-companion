@@ -1,0 +1,32 @@
+Review of 1 chapters in data\extraction\1184\extractor
+Totals: entity_accepted 12, entity_rejected 1, fact_accepted 7, link_accepted 0, name_recalled 1, reference 2, unsupported 4, verified 11
+
+======================================================================
+CHAPTER 1   models: {'extractor': ['extractor'], 'judge': ['gemma']}
+New entities: Notre-Dame de la Garde; Pharaon; Château d’If; Fort Saint-Jean; Dantès; M. Morrel; Captain Leclere; Danglars; Marshal Bertrand; emperor; Policar Morrel; Mercédès
+  KEPT    Captain Leclere died of brain-fever (according to Dantès)
+          "“No, sir, he died of brain-fever in dreadful agony.”"
+  KEPT    Captain Leclere died at off Civita Vecchia (according to Dantès)
+          "“Off Civita Vecchia we lost our brave Captain Leclere.”"
+  KEPT    Danglars is supercargo of Pharaon
+          "here is your supercargo, M. Danglars, coming out of his cabin, who will furnish you with every particular."
+  KEPT    Dantès spoke with emperor (according to Dantès)
+          "“Why, it was he who spoke to me, sir,” said Dantès, with a smile."
+  KEPT    Policar Morrel is uncle of M. Morrel (according to M. Morrel)
+          "“And that was Policar Morrel, my uncle, who was afterwards a captain.”"
+  KEPT    Dantès engaged to Mercédès (according to Dantès)
+          "“She is not my mistress,” replied the young sailor, gravely; “she is my betrothed.”"
+  KEPT    M. Morrel intends to make captain Dantès
+          "“Is it really your intention to make me captain of the _Pharaon_?” — “If I were sole owner we’d shake hands on it now... Rely on me to procure you the other; I will do my best.”"
+  NAME name_recalled: his father (found in chapter 2)  [model id: dantes-father]
+  FACT reference: {"subject": "pharaon", "predicate": "arrived_at", "object": "marseilles", "value": null, "stance": "narrated", "claimed_by": null, "supersedes": null, "quote": "On the 24th of February, 1815, the look-out at Notre-Dame de la Garde signalled the three-master, the _Pharaon_ from Smyrna, Trieste, and Naples."}
+  FACT reference: {"subject": "edmond-dantes", "predicate": "visited", "object": "island-of-elba", "value": null, "stance": "claimed", "claimed_by": "danglars", "supersedes": null, "quote": "Scarcely was the captain’s breath out of his body when he assumed the command without consulting anyone, and he caused us to lose a day and a half at the Island of Elba"}
+  FACT entity_rejected: {"subject": "edmond-dantes", "predicate": "is_son_of", "object": "dantes-father", "value": null, "stance": "narrated", "claimed_by": null, "supersedes": null, "quote": "“My first visit is due to my father, though I am not the less grateful for the honor you have done me.”"}
+  UNSUPPORTED  Pharaon owned by M. Morrel.
+          "especially when this ship, like the _Pharaon_, has been built, rigged, and laden at the old Phocée docks, and belongs to an owner of the city."
+  UNSUPPORTED  Dantès is mate of Pharaon.
+          "standing by the side of the pilot, who was steering the _Pharaon_ towards the narrow entrance of the inner port, was a young man, who, with activity and vigilant eye, watched every motion of the ship"
+  UNSUPPORTED  Dantès delivered packet to Marshal Bertrand (according to Dantès).
+          "it was to fulfil the last instructions of Captain Leclere, who, when dying, gave me a packet for Marshal Bertrand."
+  UNSUPPORTED  Policar Morrel served with emperor (according to emperor).
+          "“The Morrels have been shipowners from father to son; and there was a Morrel who served in the same regiment with me when I was in garrison at Valence.”"

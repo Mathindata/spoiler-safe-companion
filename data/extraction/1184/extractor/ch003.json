@@ -1,0 +1,149 @@
+{
+ "chapter": 3,
+ "entities": [
+  {
+   "id": "fernand",
+   "name": "Fernand",
+   "kind": "character",
+   "first_chapter": 3,
+   "description": "a tall young man of twenty or two-and-twenty, a Catalan fisherman, cousin and rejected suitor of Mercédès"
+  }
+ ],
+ "links": [],
+ "facts": [
+  {
+   "id": "f003-001",
+   "subject": "mercedes",
+   "predicate": "loves",
+   "object": "dantes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "mercedes",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 3,
+     "quote": "I love Edmond Dantès,” the young girl calmly replied, “and none but Edmond shall ever be my husband.",
+     "verified": true,
+     "char_start": 7886,
+     "char_end": 7986
+    }
+   ]
+  },
+  {
+   "id": "f003-003",
+   "subject": "fernand",
+   "predicate": "is_cousin_of",
+   "object": "mercedes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "mercedes",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 3,
+     "quote": "One who will be your best friend, Dantès, for he is my friend, my cousin, my brother; it is Fernand",
+     "verified": true,
+     "char_start": 9523,
+     "char_end": 9622
+    }
+   ]
+  },
+  {
+   "id": "f003-004",
+   "subject": "dantes",
+   "predicate": "intends_to_marry",
+   "object": "mercedes",
+   "value": null,
+   "stance": "claimed",
+   "claimed_by": "dantes",
+   "supersedes": null,
+   "evidence": [
+    {
+     "chapter": 3,
+     "quote": "As soon as possible, M. Danglars; today all preliminaries will be arranged at my father’s, and tomorrow, or next day at latest, the wedding festival here at La Réserve.",
+     "verified": true,
+     "char_start": 19684,
+     "char_end": 19852
+    }
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "kind": "quote",
+   "item": "f003-005",
+   "quote": "Besides, I shall only take the time to go and return.” “Ah, really?—to Paris!",
+   "reason": "not_found",
+   "found_in": null
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f003-000",
+    "subject": "fernand",
+    "predicate": "loves",
+    "object": "mercedes",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 3,
+      "quote": "Ah, to have dreamed for ten years of being your husband, Mercédès, and to lose that hope, which was the only stay of my existence!",
+      "verified": true,
+      "char_start": 2915,
+      "char_end": 3045
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Fernand loves Mercédès."
+  },
+  {
+   "kind": "support",
+   "item": {
+    "id": "f003-002",
+    "subject": "mercedes",
+    "predicate": "is_betrothed_to",
+    "object": "dantes",
+    "value": null,
+    "stance": "narrated",
+    "claimed_by": null,
+    "supersedes": null,
+    "evidence": [
+     {
+      "chapter": 3,
+      "quote": "Edmond and Mercédès were clasped in each other’s arms.",
+      "verified": true,
+      "char_start": 8716,
+      "char_end": 8770
+     }
+    ]
+   },
+   "reason": "unsupported",
+   "statement": "Mercédès is betrothed to Dantès."
+  }
+ ],
+ "counts": {
+  "entity_accepted": 1,
+  "verified": 5,
+  "not_found": 1,
+  "unsupported": 2,
+  "link_accepted": 0,
+  "fact_accepted": 3
+ },
+ "models": {
+  "extractor": [
+   "extractor"
+  ],
+  "judge": [
+   "gemma"
+  ]
+ },
+ "raw": [
+  "{\n  \"entities\": [\n    {\n      \"id\": \"fernand\",\n      \"name\": \"Fernand\",\n      \"kind\": \"character\",\n      \"description\": \"a tall young man of twenty or two-and-twenty, a Catalan fisherman, cousin and rejected suitor of Mercédès\"\n    }\n  ],\n  \"identity_links\": [],\n  \"facts\": [\n    {\n      \"subject\": \"fernand\",\n      \"predicate\": \"loves\",\n      \"object\": \"mercedes\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Ah, to have dreamed for ten years of being your husband, Mercédès, and to lose that hope, which was the only stay of my existence!\"\n    },\n    {\n      \"subject\": \"mercedes\",\n      \"predicate\": \"loves\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"mercedes\",\n      \"supersedes\": null,\n      \"quote\": \"I love Edmond Dantès,\\u201d the young girl calmly replied, \\u201cand none but Edmond shall ever be my husband.\"\n    },\n    {\n      \"subject\": \"mercedes\",\n      \"predicate\": \"is_betrothed_to\",\n      \"object\": \"dantes\",\n      \"value\": null,\n      \"stance\": \"narrated\",\n      \"claimed_by\": null,\n      \"supersedes\": null,\n      \"quote\": \"Edmond and Mercédès were clasped in each other\\u2019s arms.\"\n    },\n    {\n      \"subject\": \"fernand\",\n      \"predicate\": \"is_cousin_of\",\n      \"object\": \"mercedes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"mercedes\",\n      \"supersedes\": null,\n      \"quote\": \"One who will be your best friend, Dantès, for he is my friend, my cousin, my brother; it is Fernand\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"intends_to_marry\",\n      \"object\": \"mercedes\",\n      \"value\": null,\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"dantes\",\n      \"supersedes\": null,\n      \"quote\": \"As soon as possible, M. Danglars; today all preliminaries will be arranged at my father\\u2019s, and tomorrow, or next day at latest, the wedding festival here at La Réserve.\"\n    },\n    {\n      \"subject\": \"dantes\",\n      \"predicate\": \"intends_to_travel_to\",\n      \"object\": null,\n      \"value\": \"Paris\",\n      \"stance\": \"claimed\",\n      \"claimed_by\": \"dantes\",\n      \"supersedes\": null,\n      \"quote\": \"Besides, I shall only take the time to go and return.\\u201d \\u201cAh, really?\\u2014to Paris!\"\n    }\n  ]\n}",
+  "{\n  \"results\": [\n    {\n      \"n\": 1,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 2,\n      \"evidence\": \"I love Edmond Dantès\",\n      \"supported\": true\n    },\n    {\n      \"n\": 3,\n      \"evidence\": \"\",\n      \"supported\": false\n    },\n    {\n      \"n\": 4,\n      \"evidence\": \"he is my friend, my cousin, my brother; it is Fernand\",\n      \"supported\": true\n    },\n    {\n      \"n\": 5,\n      \"evidence\": \"today all preliminaries will be arranged at my father’s, and tomorrow, or next day at latest, the wedding festival here at La Réserve\",\n      \"supported\": true\n    }\n  ]\n}"
+ ]
+}

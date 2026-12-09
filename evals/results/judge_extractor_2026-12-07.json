@@ -1,0 +1,207 @@
+{
+ "role": "extractor",
+ "model": "gemini-3.5-flash-lite",
+ "caught": 4,
+ "bad": 7,
+ "wrongly_dropped": 0,
+ "good": 17,
+ "unusable": 0,
+ "verdicts": [
+  {
+   "statement": "Pharaon belongs to M. Morrel.",
+   "label": false,
+   "judge": true,
+   "said": true,
+   "evidence": "belongs\nto an owner of the city"
+  },
+  {
+   "statement": "Edmond Dantès is mate of Pharaon.",
+   "label": false,
+   "judge": false,
+   "said": true,
+   "evidence": "I was only mate"
+  },
+  {
+   "statement": "Captain Leclere died of brain-fever (according to Edmond Dantès).",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "he died of brain-fever"
+  },
+  {
+   "statement": "Danglars is supercargo of Pharaon.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "here is your supercargo, M. Danglars"
+  },
+  {
+   "statement": "Edmond Dantès met Marshal Bertrand (according to Edmond Dantès).",
+   "label": false,
+   "judge": true,
+   "said": true,
+   "evidence": "gave me a packet for Marshal Bertrand"
+  },
+  {
+   "statement": "Edmond Dantès spoke with emperor (according to Edmond Dantès).",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "it was he who spoke to me"
+  },
+  {
+   "statement": "Policar Morrel served in regiment with emperor (according to emperor).",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "a Morrel who served in the same\nregiment with me"
+  },
+  {
+   "statement": "Edmond Dantès is betrothed to Mercédès (according to Edmond Dantès).",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "she is my\nbetrothed"
+  },
+  {
+   "statement": "Dantès' father father of Edmond Dantès.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "This room was occupied by Dantès’ father"
+  },
+  {
+   "statement": "Dantès' father lives in a small room on the left of the Allées de Meilhan.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "This room was occupied by Dantès’ father"
+  },
+  {
+   "statement": "Edmond Dantès expects to be captain (according to Edmond Dantès).",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "I shall have his place"
+  },
+  {
+   "statement": "Dantès' father repaid Caderousse.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "Why, I paid him"
+  },
+  {
+   "statement": "Caderousse is profession of tailor.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "being a tailor, he was about to make into a coat-lining"
+  },
+  {
+   "statement": "Edmond Dantès visited Dantès' father.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "Here I am back again"
+  },
+  {
+   "statement": "Danglars conspire with Caderousse.",
+   "label": false,
+   "judge": true,
+   "said": true,
+   "evidence": "went downstairs to rejoin Danglars"
+  },
+  {
+   "statement": "a tall, strapping, black-eyed Catalan pays attentions to Mercédès (according to Caderousse).",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "accompanied by a tall, strapping, black-eyed Catalan"
+  },
+  {
+   "statement": "Danglars intends to harm Edmond Dantès (according to Danglars).",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "If we choose,” replied Danglars, “he will remain what he is; and\nperhaps become even less than he is."
+  },
+  {
+   "statement": "village of the Catalans located at on the tongue of land near Marseilles.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "settled on the tongue of land"
+  },
+  {
+   "statement": "Fernand is cousin of Mercédès.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "you are the son of my father’s brother"
+  },
+  {
+   "statement": "Fernand in love with Mercédès.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "dreamed for ten years of being your husband, Mercédès"
+  },
+  {
+   "statement": "Mercédès refuses love of Fernand.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "I love you as a brother; but do not ask\nfrom me more than sisterly affection, for my heart is another’s"
+  },
+  {
+   "statement": "Mercédès is betrothed to Edmond Dantès.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "I love Edmond Dantès,” the young girl calmly replied, “and none but\nEdmond shall ever be my husband."
+  },
+  {
+   "statement": "Fernand is subject to conscription.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "You are included in\nthe conscription, Fernand"
+  },
+  {
+   "statement": "Edmond Dantès intends to travel to Paris.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "I\nmust go to Paris."
+  },
+  {
+   "statement": "Edmond Dantès intends to deliver commission for Captain Leclere.",
+   "label": true,
+   "judge": true,
+   "said": true,
+   "evidence": "the last commission of poor Captain Leclere"
+  },
+  {
+   "statement": "Danglars disliked by Edmond Dantès.",
+   "label": false,
+   "judge": false,
+   "said": false,
+   "evidence": ""
+  },
+  {
+   "statement": "Caderousse repaid Dantès' father.",
+   "label": false,
+   "judge": false,
+   "said": false,
+   "evidence": ""
+  },
+  {
+   "statement": "Mercédès in love with Fernand.",
+   "label": false,
+   "judge": false,
+   "said": false,
+   "evidence": ""
+  }
+ ]
+}
