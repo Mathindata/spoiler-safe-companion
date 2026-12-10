@@ -42,7 +42,9 @@ jobs:
           docker run -d --name companion -p 8000:8000 companion
           docker exec companion python -m companion.tools.smoke --url http://127.0.0.1:8000/mcp --wait 120
           docker exec companion python -c "import urllib.request,json; h=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health')); print(h); assert h['ok'] and h['chapters'] > 0"
-          curl -sf http://127.0.0.1:8000/ | grep -q "Monte Cristo"
+          # every book in the lock (plus Monte Cristo) is served
+          docker exec companion python -c "import urllib.request,json; b=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/books'))['books']; print(len(b), 'books'); assert len(b) == 1 + len(json.load(open('config/library.lock.json')))"
+          curl -sf http://127.0.0.1:8000/ | grep -q 'id="book"'   # the page with its book picker
       - name: Server log (on failure)
         if: failure()
         run: docker logs companion || true
