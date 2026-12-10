@@ -1,7 +1,8 @@
 """Call the MCP server from the terminal, as any MCP client would.
 
     python -m companion.tools.client                          list the tools
-    python -m companion.tools.client search_passages query="why was Dantes arrested" upto_chapter=8
+    python -m companion.tools.client list_books
+    python -m companion.tools.client search_passages query="why was Dantes arrested" upto_chapter=8 book=monte-cristo
     python -m companion.tools.client character_profile name=Danglars upto_chapter=5
 
 By default it starts the server itself over stdio. With --url it talks to a running
@@ -43,10 +44,9 @@ def main() -> None:
     ap.add_argument("tool", nargs="?")
     ap.add_argument("args", nargs="*", help="key=value pairs")
     ap.add_argument("--url", help="URL of a running HTTP server")
-    ap.add_argument("--book", default="1184")
     ap.add_argument("--root", help="project folder holding data/ (default: the server's own)")
     a = ap.parse_args()
-    server_args = ["-m", "companion.tools.mcp_server", "--book", a.book]
+    server_args = ["-m", "companion.tools.mcp_server"]
     if a.root:
         server_args += ["--root", a.root]
     server = a.url or StdioServerParameters(command=sys.executable, args=server_args)

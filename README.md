@@ -4,7 +4,11 @@
 
 Ask questions about a long novel and get answers that use only the chapters you have read.
 
-Status: Stage 1 in progress (ingestion, visibility rule, quote verification, extraction).
+The library: Dumas, Dostoevsky, Tolstoy, Kafka, Gogol and Turgenev, listed in
+`config/books.toml`. Each book's split into parts and chapters is checked by eye once and
+locked (`config/library.lock.json`) before it is built. The Count of Monte Cristo and Crime
+and Punishment also get a knowledge graph of characters, links and facts.
+
 Design notes: `docs/decisions.md`.
 
 ## Run the extraction on your machine
@@ -42,6 +46,41 @@ family, chosen by measurement: `python evals/judge_eval.py --role gemma`).
 
 The summary at the end prints the **quote recall rate**: the share of quotes the model
 reproduced from chapters it was not shown, a direct measure of memory leakage.
+
+## Grow the library (Stage 5)
+
+Run these on your own machine: Project Gutenberg asks that nobody download its books from
+hosted servers, so CI and the deployed site never fetch a text.
+
+```bash
+python -m companion.library resolve          # find each book's Gutenberg number (catalog file)
+python -m companion.library fetch            # download from a mirror, 2 s apart, cached in data/raw
+python -m companion.library inspect the-idiot
+```
+
+`inspect` prints the outline the manifest's heading styles find: how many chapters in each
+part, the first words of each chapter, and warnings for very short sections (often a table
+of contents read as chapters). Compare it with the book's real contents. If it is wrong,
+change `levels`, `chapter` or `epilogue` for that book in `config/books.toml` and inspect
+again. When it is right, record it:
+
+```bash
+python -m companion.library verify the-idiot --sections 50
+python -m companion.library build            # chunks -> data/chunks/<key>.json, vectors -> data/vectors/<key>.npz
+python -m companion.library check            # chunk and vector files agree with the lock?
+python -m companion.library list             # where every book stands
+```
+
+`build` refuses a book whose text changed since it was verified. Each book's vectors are
+one small numpy file, searched exactly in memory: no vector server to run or keep awake.
+(`build --qdrant` also uploads to a Qdrant collection, if you have one.) Commit
+`config/library.lock.json`, `data/chunks/*.json` and `data/vectors/*.npz`. For a knowledge graph (books with `graph = true`):
+`python -m companion.extract.run --key crime-and-punishment` (slow on the free quota: it
+resumes where it stopped).
+
+Eval questions for every stored book, made from the text alone:
+`python evals/library_questions.py`, then
+`python evals/agent_eval.py --questions evals/library_questions.jsonl`.
 
 ## Search the book (Stage 2: RAG)
 

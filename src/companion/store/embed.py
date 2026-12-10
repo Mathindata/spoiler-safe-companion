@@ -26,6 +26,7 @@ class Embedder(Protocol):
 class FastEmbedder:
     """bge-small via fastembed. bge models expect a short instruction before queries;
     fastembed's query_embed adds it, passage_embed does not."""
+    kind = "fast"
 
     def __init__(self, model: str = "BAAI/bge-small-en-v1.5", cache_dir: str = "data/models") -> None:
         from fastembed import TextEmbedding  # imported here: only needed for real runs
@@ -42,6 +43,7 @@ class FastEmbedder:
 
 class HashEmbedder:
     """Bag of words hashed into `dim` buckets, L2-normalized. For tests only."""
+    kind = "hash"
 
     def __init__(self, dim: int = 256) -> None:
         self.dim = dim

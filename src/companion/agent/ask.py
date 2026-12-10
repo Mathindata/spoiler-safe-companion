@@ -1,8 +1,12 @@
-"""Ask the companion a question as a reader at a given chapter.
+"""Ask the companion a question as a reader at a given place in a book.
 
     python -m companion.agent.ask "Why was Dantes arrested?" --chapter 8
+    python -m companion.agent.ask "Who is Sonya?" --book crime-and-punishment --chapter 12
     python -m companion.agent.ask "Who is Busoni?" --chapter 30 --show-trace
     python -m companion.agent.ask "..." --chapter 8 --url http://127.0.0.1:8000/mcp   (running server)
+
+--chapter is the section number (1..N in reading order); `python -m companion.library list`
+and the book_info tool show what each number is called ("Part 2, Chapter 3").
 
 Without --url the MCP server runs in-process (same protocol, no network).
 """
@@ -16,10 +20,10 @@ from dataclasses import replace
 
 from mcp import Client
 
-from ..guard.leak_guard import LeakGuard, NameIndex
+from ..guard.leak_guard import LeakGuard
 from ..llm import ChatClient, FallbackClient, load_env, load_model
-from ..store.cli import load_chunks, open_graph, open_retriever
-from ..tools.mcp_server import build_server
+from ..store.library import from_environment
+from ..tools.mcp_server import build_library_server
 from .loop import Agent
 
 
@@ -32,28 +36,39 @@ def _client(roles: str, timeout: float | None = None) -> FallbackClient:
     return FallbackClient([ChatClient(c, overload_retries=0) for c in cfgs])
 
 
-async def ask(question: str, chapter: int, book: int, url: str | None, agent_roles: str,
+async def ask(question: str, chapter: int, book: str, url: str | None, agent_roles: str,
               judge_roles: str | None, max_steps: int, timeout: float = 60, protocol: str = "tools",
               judge_timeout: float = 120):
-    chunks, _ = load_chunks(book)
-    guard = LeakGuard(NameIndex(chunks), judge=_client(judge_roles, judge_timeout) if judge_roles else None)
-    agent = Agent(_client(agent_roles, timeout), guard, max_steps=max_steps, protocol=protocol)
-    server_retriever = None if url else open_retriever(book)
-    server = url or build_server(server_retriever, open_graph(book),
-                                 chapters=max(c.chapter for c in chunks))
+    library = from_environment(max_loaded=1)
     try:
-        async with Client(server) as client:
-            return await agent.run(question, chapter, client)
+        return await _ask(library, question, chapter, book, url, agent_roles, judge_roles, max_steps,
+                          timeout, protocol, judge_timeout)
     finally:
-        if not url:  # close Qdrant now, not during interpreter shutdown
-            server_retriever.close()
+        library.close()
+
+
+async def _ask(library, question, chapter, book, url, agent_roles, judge_roles, max_steps, timeout,
+               protocol, judge_timeout):
+    if book not in library.info:
+        raise SystemExit(f"book {book!r} is not stored here; stored: {', '.join(library.info) or 'none'}")
+    b = library.get(book)
+    if not 1 <= chapter <= b.info.sections:
+        raise SystemExit(f"--chapter must be between 1 and {b.info.sections} for {b.info.title}")
+    guard = LeakGuard(b.names, judge=_client(judge_roles, judge_timeout) if judge_roles else None)
+    agent = Agent(_client(agent_roles, timeout), guard, max_steps=max_steps, protocol=protocol,
+                  graph=b.graph is not None)
+    server = url or build_library_server(library)
+    async with Client(server) as client:
+        res = await agent.run(question, chapter, client, book=book, label=b.label(chapter))
+    res.labels = b.labels
+    return res
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("question")
-    ap.add_argument("--chapter", type=int, required=True, help="last chapter you have finished")
-    ap.add_argument("--book", type=int, default=1184)
+    ap.add_argument("--chapter", type=int, required=True, help="last section you have finished (1..N)")
+    ap.add_argument("--book", default="monte-cristo", help="book key (python -m companion.library list)")
     ap.add_argument("--url", help="URL of a running MCP server (default: in-process)")
     ap.add_argument("--agent-role", default="extractor,extractor_backup")
     ap.add_argument("--judge-role", default="gemma_fast,extractor",
@@ -77,7 +92,7 @@ def main() -> None:
     print(f"\n{res.text}\n")
     for ref in res.citations:
         ev = res.evidence[ref]
-        print(f"  [{ref}] chapter {ev.chapter}: {ev.text[:160]}{'...' if len(ev.text) > 160 else ''}")
+        print(f"  [{ref}] {res.labels[ev.chapter - 1]}: {ev.text[:160]}{'...' if len(ev.text) > 160 else ''}")
     checks = " -> ".join(f"{v.check}" + ("" if v.ok else " FAILED") for v in res.verdicts)
     print(f"\nguard: {checks or 'no answer given'}{'' if res.passed else ' (fallback shown)'}")
     for v in res.verdicts:

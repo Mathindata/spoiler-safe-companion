@@ -4,7 +4,7 @@ A reading companion that answers questions about a novel using only the chapters
 has read. This file maps the code: what each part does, its key functions, and where the
 MCP, RAG and agent parts sit.
 
-## Status (2026-12-08)
+## Status (2026-12-09)
 
 | Part | State | Where |
 |---|---|---|
@@ -22,8 +22,11 @@ MCP, RAG and agent parts sit.
 | Web app: reader page, JSON API with quota caps, MCP at /mcp | Live at spoiler-safe-companion.onrender.com | `web/` |
 | Render Blueprint | Deployed (free plan) | `render.yaml` |
 | Monitoring: running stats in /api/health, Langfuse traces per question | Built, tested (in-memory exporter) | `monitor.py` |
+| Library: manifest, catalog lookup, mirror download, part/chapter splitter, verify lock, build | Built, tested on synthetic books; real books pending | `library/`, `config/books.toml` |
+| Many books at run time: a numpy vector file per book (exact search), on-demand loading, book as a filter key; Qdrant optional | Built, tested | `store/library.py`, `store/matrix.py` |
+| Eval questions generated from any stored book | Built | `evals/library_questions.py` |
 
-129 tests; about 3,200 lines of Python in `src/` and `evals/`.
+157 tests.
 
 ## The one idea
 
@@ -71,6 +74,18 @@ Everything else is machinery for computing r correctly and enforcing the rule ev
 | `same_identity`, `known_aliases` | Queries on those groups |
 | `visible_facts(facts, state)` | Visible facts, each marked current or superseded *relative to the reader* (showing a fact as superseded by a later, unread fact would itself be a spoiler) |
 | `qdrant_filter(state)`, `cypher_condition(var)` | The same rule written for Qdrant and Neo4j, so the stores cannot drift from it |
+
+### `library/` and `store/library.py`: many books
+
+| Function | What it does |
+|---|---|
+| `library.sections.split_sections(text, levels, chapter, epilogue, expected)` | Headings to sections 1..N in reading order, each with a label ("Part 2, Chapter 3"); the last heading per position wins (skips tables of contents); gaps or a wrong count raise instead of guessing |
+| `python -m companion.library resolve / fetch / inspect / verify / build / check` | The path a book takes: find its number, download from a mirror, show the outline, lock the checked count and text hash, chunk and upload, compare stores with the lock |
+| `ChunkIndex.add_book / scroll / books` | One shared collection; each point carries its book; ids are stable per book and chunk |
+| `qdrant_filter(state, by_book=True)` | The rule r <= c plus book == the reader's book, inside the search |
+| `Library.get(key)` | Load a book on demand (chunks, BM25, name index, optional graph); least recently used out |
+| `VectorMatrix.search(query, state, k)` | Mask chapters after the reader (and other books), then rank by dot product: exact, about a millisecond per book |
+| `from_environment()` | The books that are stored somewhere: chunk files, vector files (else Qdrant if configured); keeps serving keyword search if no vectors answer |
 
 ### `ingest/`: text in
 

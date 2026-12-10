@@ -1,6 +1,6 @@
 # Render Blueprint: one free web service built from the Dockerfile.
 # Render dashboard -> New -> Blueprint -> pick this repo. Then set GEMINI_API_KEY in the
-# service's Environment tab (it is never stored in this file or in the image).
+# service's Environment tab (never in this file or the image). QDRANT_* are optional.
 services:
   - type: web
     name: spoiler-safe-companion
@@ -17,6 +17,12 @@ services:
         value: "60"
       - key: JUDGE_ROLES
         value: gemma_fast,extractor
+      - key: QDRANT_URL            # optional: a Qdrant collection (vectors ship as files)
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: MAX_BOOKS_LOADED      # books kept in memory at once (512 MB plan)
+        value: "2"
       - key: LANGFUSE_PUBLIC_KEY   # optional: tracing (cloud.langfuse.com, free Hobby plan)
         sync: false
       - key: LANGFUSE_SECRET_KEY

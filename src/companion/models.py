@@ -25,18 +25,26 @@ from pydantic import BaseModel, Field, model_validator
 
 
 class ReaderState(BaseModel):
-    """How far the reader has read."""
+    """How far the reader has read, and in which book.
+
+    `chapter` is the reader's position in reading order: section 1..N of the book (for a
+    book with parts, "Part 2, Chapter 3" is one such section). `book` is the library key;
+    None for single-book use (tests, the original one-book stores).
+    """
 
     chapter: int = Field(ge=1)
+    book: str | None = None
     # Reserved for paragraph-level progress; chunks already store positions.
     position: int | None = None
 
 
 class Chunk(BaseModel):
-    """A slice of one chapter. Never crosses a chapter boundary."""
+    """A slice of one section (chapter). Never crosses a section boundary."""
 
     id: str
-    chapter: int = Field(ge=1)
+    chapter: int = Field(ge=1)  # section index in reading order
+    book: str = ""  # library key; "" in the original one-book stores
+    label: str = ""  # what the reader calls this section, e.g. "Part 2, Chapter 3"
     position: int = Field(ge=0)  # order inside its chapter
     char_start: int = Field(ge=0)  # offsets into the chapter text
     char_end: int

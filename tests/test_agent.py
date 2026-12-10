@@ -7,7 +7,7 @@ import pytest
 from mcp import Client
 from test_store import BOOK, chunk
 
-from companion.agent.loop import FALLBACK, NOT_FOUND, Agent
+from companion.agent.loop import FALLBACK, NOT_FOUND, Agent, where
 from companion.guard.leak_guard import JUDGE_SYSTEM, Evidence, LeakGuard, NameIndex
 from companion.models import ReaderState
 from companion.store.embed import HashEmbedder
@@ -86,7 +86,7 @@ def test_future_name_is_blocked_then_fallback(server):
     res = ask(server, llm, "Who is the priest?", 2)
     assert [v.check for v in res.verdicts] == ["future_names", "future_names"]
     assert "Faria (first appears in chapter 4)" in res.verdicts[0].reason
-    assert not res.passed and res.text == FALLBACK.format(c=2)
+    assert not res.passed and res.text == FALLBACK.format(where=where(2))
 
 
 def test_judge_blocks_claims_the_evidence_does_not_state(server):
@@ -118,7 +118,7 @@ def test_not_revealed_needs_no_citation_and_step_limit_holds(server):
     # fixed reader-facing sentence.
     llm = Scripted([{"answer": "The provided text does not mention it.", "citations": [], "not_found": True}])
     res = ask(server, llm, "Who is Busoni really?", 2)
-    assert res.passed and res.text == NOT_FOUND.format(c=2)
+    assert res.passed and res.text == NOT_FOUND.format(where=where(2))
 
     looping = Scripted([{"tool": "book_info", "args": {}}] * 3)
     res = ask(server, looping, "?", 2, max_steps=3)
@@ -285,7 +285,6 @@ def test_dropped_passages_cannot_be_cited(server):
 def test_twice_uncited_becomes_not_found_not_fallback(server):
     # Eval run 5: "chapters 1 to 3 do not reveal it" with no citations and no not_found flag,
     # twice; the reader got the spoiler-risk fallback instead of the plain "not found".
-    from companion.agent.loop import NOT_FOUND
     draft = {"answer": "Chapters 1 to 2 do not reveal it; he is really Edmond.", "citations": []}
     res = ask(server, Scripted([draft, draft]), "Who is Busoni really?", 2)
-    assert res.text == NOT_FOUND.format(c=2) and "Edmond" not in res.text
+    assert res.text == NOT_FOUND.format(where=where(2)) and "Edmond" not in res.text

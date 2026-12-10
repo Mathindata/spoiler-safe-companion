@@ -50,6 +50,8 @@ class Retriever:
         mode: "dense" (default: best recall@5 in evals/retrieval_eval.py, 19/20), "hybrid"
         or "bm25" (best for exact rare names). depth: results per method fed to the fusion.
         """
+        if mode == "hybrid" and self.index is None:
+            mode = "bm25"  # a book stored without vectors still answers by keywords
         lists: dict[str, list[Chunk]] = {}
         if mode in ("hybrid", "bm25"):
             lists["bm25"] = [c for c, _ in self.bm25.search(query, state, depth)]
@@ -71,4 +73,6 @@ class Retriever:
         for h in hits:
             if h.chunk.chapter > state.chapter:
                 raise SpoilerError(f"chunk {h.chunk.id} is past chapter {state.chapter}")
+            if state.book and h.chunk.book and h.chunk.book != state.book:
+                raise SpoilerError(f"chunk {h.chunk.id} is from {h.chunk.book}, not {state.book}")
         return hits

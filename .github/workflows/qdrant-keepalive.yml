@@ -1,0 +1,30 @@
+# Qdrant Cloud suspends a free cluster after one week without use and deletes it after four.
+# This asks the cluster two cheap questions twice a week, so the library's vectors stay up
+# even when nobody visits the site. Needs repository secrets QDRANT_URL and QDRANT_API_KEY;
+# without them it does nothing. (GitHub pauses scheduled workflows in a repository with no
+# commits for 60 days; re-enable it in the Actions tab if that happens.)
+name: qdrant-keepalive
+
+on:
+  schedule:
+    - cron: "17 9 * * 1,4"    # Mondays and Thursdays, 09:17 UTC
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Count and read one point
+        env:
+          QDRANT_URL: ${{ secrets.QDRANT_URL }}
+          QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
+        run: |
+          if [ -z "$QDRANT_URL" ]; then echo "QDRANT_URL secret not set; nothing to do"; exit 0; fi
+          base="${QDRANT_URL%/}/collections/library"
+          curl -sf -X POST "$base/points/count" -H "api-key: $QDRANT_API_KEY" \
+               -H "Content-Type: application/json" -d '{"exact": true}'
+          echo
+          curl -sf -X POST "$base/points/scroll" -H "api-key: $QDRANT_API_KEY" \
+               -H "Content-Type: application/json" -d '{"limit": 1, "with_payload": ["book"]}' > /dev/null
+          echo "cluster answered"

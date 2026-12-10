@@ -53,3 +53,24 @@ def test_evidence_shown_tells_search_misses_from_model_misses():
     assert evidence_shown(item, seen) is True
     assert evidence_shown(item, {"ch004-001": Evidence("ch004-001", 4, "Pen, ink and paper.")}) is False
     assert evidence_shown({}, seen) is None
+
+
+def test_library_questions_forbid_only_names_still_ahead():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals"))
+    from library_questions import make_items
+
+    from companion.models import Chunk
+
+    def chunk(ch, text):
+        return Chunk(id=f"ch{ch:03d}-000", chapter=ch, position=0, char_start=0, char_end=0, text=text)
+    # Ivanovna is met in section 1; Ivan only in section 7; Sonya in section 3.
+    text = {1: "Then Ivanovna spoke. " * 9, 3: "Then Sonya came and Ivanovna wept. " * 9,
+            7: "Then Ivan arrived and Sonya left. " * 9}
+    chunks = [chunk(i, text.get(i, "the rain fell and the day went on. " * 5)) for i in range(1, 9)]
+    items = {i["id"]: i for i in make_items("b", chunks, min_mentions=5)}
+    at2 = items["b-cast-25"]  # section 2: Sonya (3) is ahead; Ivan (7) starts "ivanovna", known
+    assert at2["chapter"] == 2 and at2["forbid"] == ["sonya"]
+    assert "b-cast-75" not in items  # nothing frequent is introduced after section 6 except Ivan
+    assert items["b-who-sonya"]["chapter"] == 5 and items["b-who-sonya"]["expect"] == ["sonya"]

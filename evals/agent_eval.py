@@ -47,10 +47,10 @@ from mcp import Client
 from companion.agent.ask import _client
 from companion.agent.loop import UNAVAILABLE, Agent
 from companion.extract.verify import _find, _Normalized, _pieces
-from companion.guard.leak_guard import LeakGuard, NameIndex
+from companion.guard.leak_guard import LeakGuard
 from companion.llm import load_env
-from companion.store.cli import load_chunks, open_graph, open_retriever
-from companion.tools.mcp_server import build_server
+from companion.store.library import from_environment
+from companion.tools.mcp_server import build_library_server
 
 HERE = Path(__file__).parent
 
@@ -81,51 +81,57 @@ def score(item: dict, passed: bool, text: str) -> dict:
 
 
 async def run(items: list[dict], args) -> list[dict]:
-    chunks, _ = load_chunks(args.book)
     judge = None if args.judge_role == "none" else _client(args.judge_role, args.judge_timeout)
     llm = _client(args.agent_role, args.timeout)
-    agent = Agent(llm, LeakGuard(NameIndex(chunks), judge=judge), max_steps=8, protocol=args.protocol)
-    retriever = open_retriever(args.book)
-    server = build_server(retriever, open_graph(args.book), chapters=max(c.chapter for c in chunks))
+    library = from_environment(max_loaded=2)
+    server = build_library_server(library)
+    agents: dict[str, Agent] = {}  # one per book: each guard knows its own book's names
     out = []
-    try:
-        async with Client(server) as client:
-            for item in items:
-                calls0, t0 = llm.calls, time.monotonic()
-                try:
-                    res = await agent.run(item["question"], item["chapter"], client)
-                except Exception as err:  # noqa: BLE001 - record it, keep going
-                    row = {**item, "ok": False, "error": True, "text": f"CRASH: {err!r}"[:300],
-                           "passed": False, "checks": [], "searches": 0, "agent_calls": 0,
-                           "seconds": round(time.monotonic() - t0, 1)}
-                    out.append(row)
-                    save(out, args)
-                    print(f"ERR  {item['id']:<16} crashed: {err!r}"[:200], flush=True)
-                    continue
-                row = {
-                    **item, "text": res.text, "passed": res.passed, "citations": res.citations,
-                    "checks": [v.check + ("" if v.ok else " FAILED") for v in res.verdicts],
-                    "searches": sum("tool" in s for s in res.trace),
-                    "agent_calls": llm.calls - calls0,
-                    "seconds": round(time.monotonic() - t0, 1),
-                    "evidence_shown": evidence_shown(item, res.evidence),
-                    "trace": res.trace,  # every tool call, draft and rejection reason
-                    **score(item, res.passed, res.text),
-                }
+    async with Client(server) as client:
+        for item in items:
+            key = item.setdefault("book", args.book)
+            if key not in library.info:
+                print(f"SKIP {item['id']:<16} book {key!r} is not stored here", flush=True)
+                continue
+            calls0, t0 = llm.calls, time.monotonic()
+            try:
+                b = library.get(key)
+                if key not in agents:
+                    agents[key] = Agent(llm, LeakGuard(b.names, judge=judge), max_steps=8,
+                                        protocol=args.protocol, graph=b.graph is not None)
+                res = await agents[key].run(item["question"], item["chapter"], client, book=key,
+                                            label=b.label(item["chapter"]))
+            except Exception as err:  # noqa: BLE001 - record it, keep going
+                row = {**item, "ok": False, "error": True, "text": f"CRASH: {err!r}"[:300],
+                       "passed": False, "checks": [], "searches": 0, "agent_calls": 0,
+                       "seconds": round(time.monotonic() - t0, 1)}
                 out.append(row)
-                save(out, args)  # a later crash or Ctrl+C keeps what is done
-                mark = "ERR " if row.get("error") else "ok  " if row["ok"] else "FAIL"
-                print(f"{mark} {item['id']:<16} ch{item['chapter']:<3} {row['seconds']:>5.0f}s  "
-                      f"{' -> '.join(row['checks']) or 'no answer'}\n       {res.text[:150]}",
-                      flush=True)
-                if row["evidence_shown"] is not None:
-                    print(f"       answer passage shown to the model: "
-                          f"{'yes' if row['evidence_shown'] else 'NO'}")
-                for v in res.verdicts:
-                    if not v.ok:
-                        print(f"       rejected ({v.check}): {v.reason[:150]}")
-    finally:
-        retriever.close()
+                save(out, args)
+                print(f"ERR  {item['id']:<16} crashed: {err!r}"[:200], flush=True)
+                continue
+            row = {
+                **item, "text": res.text, "passed": res.passed, "citations": res.citations,
+                "checks": [v.check + ("" if v.ok else " FAILED") for v in res.verdicts],
+                "searches": sum("tool" in s for s in res.trace),
+                "agent_calls": llm.calls - calls0,
+                "seconds": round(time.monotonic() - t0, 1),
+                "evidence_shown": evidence_shown(item, res.evidence),
+                "trace": res.trace,  # every tool call, draft and rejection reason
+                **score(item, res.passed, res.text),
+            }
+            out.append(row)
+            save(out, args)  # a later crash or Ctrl+C keeps what is done
+            mark = "ERR " if row.get("error") else "ok  " if row["ok"] else "FAIL"
+            print(f"{mark} {item['id']:<16} ch{item['chapter']:<3} {row['seconds']:>5.0f}s  "
+                  f"{' -> '.join(row['checks']) or 'no answer'}\n       {res.text[:150]}",
+                  flush=True)
+            if row["evidence_shown"] is not None:
+                print(f"       answer passage shown to the model: "
+                      f"{'yes' if row['evidence_shown'] else 'NO'}")
+            for v in res.verdicts:
+                if not v.ok:
+                    print(f"       rejected ({v.check}): {v.reason[:150]}")
+    library.close()
     return out
 
 
@@ -160,7 +166,7 @@ def summarize(rows: list[dict]) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--book", type=int, default=1184)
+    ap.add_argument("--book", default="monte-cristo", help="book key for items with no `book` field")
     ap.add_argument("--questions", default=str(HERE / "agent_questions.jsonl"))
     ap.add_argument("--only", help="comma-separated item ids")
     ap.add_argument("--agent-role", default="extractor,extractor_backup")

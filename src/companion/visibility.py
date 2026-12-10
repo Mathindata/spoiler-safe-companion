@@ -124,9 +124,16 @@ def visible_facts(facts: Iterable[Fact], state: ReaderState) -> list[VisibleFact
 # ------------------------------------------------------- store filters (same rule)
 
 
-def qdrant_filter(state: ReaderState, field: str = "chapter") -> dict:
-    """Qdrant filter payload for chunks: chapter <= c."""
-    return {"must": [{"key": field, "range": {"lte": state.chapter}}]}
+def qdrant_filter(state: ReaderState, field: str = "chapter", by_book: bool = True) -> dict:
+    """Qdrant filter payload for chunks: chapter <= c, and book = the reader's book.
+
+    In a shared multi-book collection the book condition is what keeps one book's
+    passages out of another's answers; it is part of the same filter, inside the search.
+    """
+    must: list[dict] = [{"key": field, "range": {"lte": state.chapter}}]
+    if by_book and state.book:
+        must.append({"key": "book", "match": {"value": state.book}})
+    return {"must": must}
 
 
 def cypher_condition(variable: str, param: str = "c") -> str:

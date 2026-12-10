@@ -9,3 +9,5 @@ data/processed/
 mlruns/
 data/models/
 data/llm_usage/
+# optional local Qdrant collection (build --qdrant without QDRANT_URL); vectors ship as data/vectors/*.npz
+data/qdrant/library/

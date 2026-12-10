@@ -30,11 +30,11 @@ from ..llm import EmptyReply, LLMError, extract_json
 from ..models import ReaderState
 
 SYSTEM = """\
-You help a reader with a novel they are reading. They have finished chapters 1 to {c}.
+You help a reader with a novel they are reading. They have read {where}.
 You know ONLY what the tools return. Never use your own knowledge of this book: if the
 tools do not show something, it is not revealed yet, and you must say so.
 
-Tools (upto_chapter is filled in for you; do not set it):
+Tools (the book and upto_chapter are filled in for you; do not set them):
 {tools}
 
 {format}
@@ -72,9 +72,14 @@ ANSWER_TOOL = {"type": "function", "function": {
     }, "required": ["answer", "citations"]},
 }}
 
-FALLBACK = ("I can't answer that from chapters 1 to {c} without risking a spoiler. "
+FALLBACK = ("I can't answer that from {where} without risking a spoiler. "
             "It may not be revealed yet.")
-NOT_FOUND = "I could not find this in chapters 1 to {c}; it may not be revealed yet."
+NOT_FOUND = "I could not find this in {where}; it may not be revealed yet."
+
+
+def where(chapter: int, label: str | None = None) -> str:
+    """The reader's position in words: "chapters 1 to 8", or "the book up to Part 2, Chapter 3"."""
+    return f"the book up to {label}" if label else f"chapters 1 to {chapter}"
 
 
 UNAVAILABLE = "The language models are not answering right now. Please try again in a few minutes."
@@ -88,9 +93,12 @@ class Result:
     verdicts: list[Verdict] = field(default_factory=list)
     trace: list[dict] = field(default_factory=list)  # every tool call and answer attempt
     evidence: dict[str, Evidence] = field(default_factory=dict)
+    outcome: str = "not_found"  # answered | not_found | blocked | unavailable
 
 
-HIDDEN = {"upto_chapter", "mode"}  # set by the code, never by the model
+HIDDEN = {"upto_chapter", "mode", "book"}  # set by the code, never by the model
+GRAPH_TOOLS = {"resolve_name", "character_profile", "relationship", "timeline"}
+NOT_FOR_AGENT = {"list_books"}  # the code chooses the book
 
 
 def _fit(result: dict, limit: int) -> dict:
@@ -137,8 +145,10 @@ def _tool_lines(tools) -> str:
 
 class Agent:
     def __init__(self, llm, guard: LeakGuard, max_steps: int = 6, max_result_chars: int = 16000,
-                 max_tool_calls: int = 4, protocol: str = "json") -> None:
-        """protocol: "json" (actions written as JSON text) or "tools" (native function calls)."""
+                 max_tool_calls: int = 4, protocol: str = "json", graph: bool = True) -> None:
+        """protocol: "json" (actions written as JSON text) or "tools" (native function calls).
+        graph=False: the book has no knowledge graph, so its tools are not offered at all."""
+        self.skip = NOT_FOR_AGENT | (set() if graph else GRAPH_TOOLS)
         if protocol not in ("json", "tools"):
             raise ValueError("protocol must be 'json' or 'tools'")
         self.llm, self.guard, self.max_tool_calls = llm, guard, max_tool_calls
@@ -158,13 +168,17 @@ class Agent:
                 evidence[ref] = Evidence(ref, f["chapter"], text)
         return result
 
-    async def run(self, question: str, chapter: int, client) -> Result:
-        state = ReaderState(chapter=chapter)
-        tools = (await client.list_tools()).tools
+    async def run(self, question: str, chapter: int, client, book: str | None = None,
+                  label: str | None = None) -> Result:
+        """Answer `question` for a reader at section `chapter` of `book` (None: the only book).
+        `label` is what the reader calls that section ("Part 2, Chapter 3"), for the wording."""
+        state = ReaderState(chapter=chapter, book=book)
+        pos = where(chapter, label)
+        tools = [t for t in (await client.list_tools()).tools if t.name not in self.skip]
         by_name = {t.name: t for t in tools}
         native = self.protocol == "tools"
         fmt = FORMAT_TOOLS if native else FORMAT_JSON
-        system = SYSTEM.format(c=chapter, tools=_tool_lines(tools), format=fmt)
+        system = SYSTEM.format(where=pos, tools=_tool_lines(tools), format=fmt)
         extra = {"tools": _openai_tools(tools)} if native else {}
         transcript = [f"QUESTION: {question}"]
         res = Result(text="", citations=[], passed=False)
@@ -187,7 +201,7 @@ class Agent:
                 continue
             except LLMError as err:  # every model failed: tell the reader, don't crash
                 res.trace.append({"error": str(err)[:300]})
-                res.text = UNAVAILABLE
+                res.text, res.outcome = UNAVAILABLE, "unavailable"
                 return res
             try:
                 action = extract_json(reply)
@@ -215,6 +229,8 @@ class Agent:
                 args = {k: v for k, v in args.items() if k in props and k not in HIDDEN}
                 if "upto_chapter" in props:
                     args["upto_chapter"] = chapter  # the code decides, not the model
+                if "book" in props and book is not None:
+                    args["book"] = book  # likewise: the reader's book, never another
                 r = await client.call_tool(name, args)
                 text = r.content[0].text if r.content else ""
                 if r.is_error:
@@ -239,21 +255,22 @@ class Agent:
                     verdict = self.guard.check(text, cites, not_found, res.evidence, state)
                 except LLMError as err:  # the judge is down: show nothing unchecked
                     res.trace.append({"answer": text, "citations": cites, "error": str(err)[:200]})
-                    res.text = UNAVAILABLE
+                    res.text, res.outcome = UNAVAILABLE, "unavailable"
                     return res
                 res.verdicts.append(verdict)
                 res.trace.append({"answer": text, "citations": cites, "verdict": verdict.check,
                                   "reason": verdict.reason})
                 if verdict.ok:
                     res.text, res.citations, res.passed = text, cites, True
+                    res.outcome = "answered"
                     if not_found and not cites:  # one fixed wording; no "the provided text"
-                        res.text = NOT_FOUND.format(c=chapter)
+                        res.text, res.outcome = NOT_FOUND.format(where=pos), "not_found"
                     return res
                 if retries_left == 0:
                     if verdict.check == "citations" and not cites:
                         # Twice an answer with no evidence: the honest reply is "not found".
                         # The model's own text is not shown, so nothing unchecked leaks.
-                        res.text = NOT_FOUND.format(c=chapter)
+                        res.text = NOT_FOUND.format(where=pos)
                         return res
                     break
                 retries_left -= 1
@@ -270,7 +287,7 @@ class Agent:
             transcript.append('Reply with {"tool": ...} or {"answer": ...}.')
 
         if res.verdicts and not res.verdicts[-1].ok:
-            res.text = FALLBACK.format(c=chapter)
+            res.text, res.outcome = FALLBACK.format(where=pos), "blocked"
         else:
-            res.text = NOT_FOUND.format(c=chapter)
+            res.text = NOT_FOUND.format(where=pos)
         return res

@@ -298,3 +298,43 @@ Three failures, three causes. Fixes are general, not tuned to these 10 questions
 - **Cost in memory:** +14 MB measured (448 -> about 462 of 512 MB on Render). Imported only
   when the keys are set.
 - **Privacy:** traces hold visitors' questions; the page says so. IPs are not logged.
+
+## Stage 5: from one book to a library (Dec 9)
+
+One book was a proof of concept. The library starts with 12 books (Dostoevsky, Tolstoy,
+Kafka, Gogol, Turgenev, plus Monte Cristo), chosen to cover different shapes: chapters
+only, parts and chapters, books inside parts, epilogues, and bare roman numerals.
+
+- **The reader's position is a section number 1..N in reading order, with a label.** The
+  spoiler rule (r <= c) stays a comparison of two integers; "Part 2, Chapter 3" is only how
+  the number is shown. Every filter, tool and test stayed the same shape.
+- **The book is a second filter key, set by code like the chapter.** One shared Qdrant
+  collection holds every book; each search filters on book AND chapter inside the search.
+  The agent never sees or sets the book (it joins `upto_chapter` and `mode` in HIDDEN), the
+  retriever raises SpoilerError on a passage from another book, and a test runs two books
+  with identical text (equal scores, the hardest case) to show no passage crosses over.
+- **A split is checked by eye once, then locked.** A wrong split moves the spoiler line:
+  chapter 12's text filed under chapter 11 is a spoiler for a reader at 11. Heading styles
+  vary too much to trust a parser blindly (spaced tables of contents, "CHAPTER IV" vs a bare
+  "IV", epilogues). So `inspect` shows the outline, a person types the count into `verify`,
+  and the lock records the count and a hash of the text; `build` refuses anything else.
+- **No vector server: each book's vectors are a numpy file.** The plan was Qdrant Cloud's
+  free cluster. On Dec 9 Qdrant had paused the creation of new free clusters, which forced
+  a second look, and the server turned out to be unnecessary: a reader searches one book,
+  and one book has a few thousand chunks, so scoring all of them is one matrix-vector
+  product (about a millisecond) and exact, where an HNSW index is approximate. The chapter
+  and book mask is applied before ranking, as Qdrant's filter was. Chunk and vector files
+  are small, live in the repository and are baked into the image: no service to keep
+  awake (a free Qdrant cluster is suspended after a week unused and deleted after four),
+  no network call per question. Qdrant stays as an option (`build --qdrant`, QDRANT_URL)
+  for a library too big for this, and in docker-compose. A vector database earns its place
+  at millions of vectors or with many writers; this library has neither.
+- **Books load on demand, at most 2 in memory** (MAX_BOOKS_LOADED), least recently used
+  first out: the 512 MB plan holds a reader's book, not the library.
+- **Knowledge graphs only for flagship books** (quota: Monte Cristo's extraction took days of
+  free-tier calls). Books without a graph do not offer the graph tools to the agent at all,
+  so it does not waste steps on them.
+- **Evals that scale:** `evals/library_questions.py` writes questions from the text alone.
+  The spoiler kind asks "Who are the main characters so far?" at 1/4, 1/2 and 3/4 of a book
+  and forbids the frequent names introduced later: an open question about a famous book is
+  where a model is most tempted to fill in from memory.

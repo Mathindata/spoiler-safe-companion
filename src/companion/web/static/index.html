@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spoiler-safe companion: The Count of Monte Cristo</title>
-<meta name="description" content="Ask about The Count of Monte Cristo up to the chapter you have finished. Every answer is cited and checked for spoilers.">
+<title>Spoiler-safe companion: ask about a classic without reading ahead</title>
+<meta name="description" content="Ask about Dostoevsky, Tolstoy, Kafka, Dumas and other classics up to the chapter you have finished. Every answer is cited and checked for spoilers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
@@ -57,6 +57,17 @@
     opacity: 0.55;
   }
   .tick.here { background: var(--sea); margin-top: -0.35rem; margin-bottom: -0.35rem; }
+  .strip.dense { gap: 0; }
+  .tick.starts { margin-left: 3px; }  /* a new part, book or volume starts here */
+  /* The book picker */
+  .shelf { margin-bottom: 1.6rem; }
+  .shelf label { display: block; font-weight: 600; margin-bottom: 0.45rem; }
+  .shelf select {
+    width: 100%; max-width: 30rem; font: 400 1.1rem var(--serif); color: var(--ink);
+    padding: 0.5rem 0.6rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet);
+  }
+  .shelf select:focus { outline: 2px solid var(--sea); outline-offset: 1px; }
+  .place { font: 400 1.05rem var(--serif); margin: 0 0 0.6rem; }
   .strip-wrap input[type=range] {
     position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
     opacity: 0; cursor: pointer;
@@ -128,24 +139,29 @@
 </head>
 <body>
 <main>
-  <h1>Ask about The Count of Monte Cristo without reading ahead</h1>
-  <p class="lede">Set your bookmark to the last chapter you finished. Answers come only from those chapters, quote the passages they rely on, and are checked for spoilers before you see them.</p>
+  <h1>Ask about the novel you are reading, without reading ahead</h1>
+  <p class="lede">Pick your book and set your bookmark to the last chapter you finished. Answers come only from what you have read, quote the passages they rely on, and are checked for spoilers before you see them.</p>
+  <section class="shelf">
+    <label for="book">Your book</label>
+    <select id="book"></select>
+  </section>
 
   <section class="bookmark" aria-labelledby="bm-label">
     <div class="bookmark-head">
       <label id="bm-label" for="chapter-range">Your bookmark</label>
       <span class="read-count chapter-input">
-        <label for="chapter-num">Finished chapter</label>
+        <label for="chapter-num">Section</label>
         <input id="chapter-num" type="number" min="1" max="117" value="8" inputmode="numeric">
         <span>of <span id="total">117</span></span>
       </span>
     </div>
+    <p class="place">Finished <strong id="place">Chapter 8</strong></p>
     <div class="strip-wrap">
       <div class="strip" id="strip" aria-hidden="true"></div>
       <input id="chapter-range" type="range" min="1" max="117" value="8" aria-describedby="sealed-note">
     </div>
     <div class="strip-legend">
-      <span>Chapter 1</span>
+      <span id="first-label">Chapter 1</span>
       <span class="sealed-note" id="sealed-note">Chapters 9 to 117 stay sealed</span>
     </div>
   </section>
@@ -156,21 +172,16 @@
       <textarea id="question" maxlength="300" placeholder="Why was Dantès arrested?" required></textarea>
       <button class="ask" id="ask-btn" type="submit">Ask</button>
     </div>
-    <ul class="examples" aria-label="Example questions">
-      <li><button type="button">Why was Dantès arrested?</button></li>
-      <li><button type="button">How did Danglars disguise his handwriting?</button></li>
-      <li><button type="button">What did Villefort do with the letter Dantès carried?</button></li>
-      <li><button type="button">Where was Dantès imprisoned?</button></li>
-    </ul>
+    <ul class="examples" id="examples" aria-label="Example questions"></ul>
   </form>
-  <p class="hint">Try the same question with your bookmark at chapter 3. The arrest has not happened yet, so the companion holds the answer back.</p>
+  <p class="hint" id="hint"></p>
 
   <section id="result" aria-live="polite"></section>
 
   <section class="how" aria-labelledby="how-h">
     <h2 id="how-h">How it works</h2>
     <ol>
-      <li>An agent searches the book, but the search can only reach chapters 1 to your bookmark. The limit is set in code, not by the model.</li>
+      <li>An agent searches your book, but the search can only reach the chapters up to your bookmark, and only that book. Both limits are set in code, not by the model.</li>
       <li>It drafts an answer and cites the passages it used.</li>
       <li>A safety check rejects the draft if it cites anything you have not read, names someone the book has not introduced yet, or claims something the cited passages do not say.</li>
       <li>You see the checked answer with its passages, or an honest "not found yet".</li>
@@ -186,80 +197,111 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
-  const range = $("chapter-range"), num = $("chapter-num"), strip = $("strip");
-  let total = 117;
-
-  const store = {
-    get() { try { return parseInt(localStorage.getItem("bookmark"), 10) || null; } catch { return null; } },
-    set(v) { try { localStorage.setItem("bookmark", String(v)); } catch {} },
+  const range = $("chapter-range"), num = $("chapter-num"), strip = $("strip"), pick = $("book");
+  let book = null, labels = [], total = 1;
+  // Example questions for the demo book; any other book gets questions that fit every novel.
+  const EXAMPLES = {
+    "monte-cristo": {
+      q: ["Why was Dantès arrested?", "How did Danglars disguise his handwriting?",
+          "What did Villefort do with the letter Dantès carried?", "Where was Dantès imprisoned?"],
+      hint: "Try “Why was Dantès arrested?” with your bookmark at chapter 3. The arrest has not happened yet, so the companion holds the answer back.",
+    },
   };
-
+  const GENERIC = ["Who are the main characters so far?", "What happened in the chapter I just finished?",
+                   "Where does the story take place?", "How are the two families connected?"];
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} },
+  };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const label = (i) => labels[i - 1] || `Chapter ${i}`;
+  const container = (l) => (l.includes(", ") ? l.slice(0, l.lastIndexOf(", ")) : "");
   function drawStrip() {
     strip.innerHTML = "";
+    strip.classList.toggle("dense", total > 120);
     for (let i = 1; i <= total; i++) {
       const t = document.createElement("div");
-      t.className = "tick";
+      t.dataset.cls = "tick" + (i > 1 && container(label(i)) !== container(label(i - 1)) ? " starts" : "");
       strip.appendChild(t);
     }
   }
-
   function setChapter(v) {
     v = Math.min(total, Math.max(1, parseInt(v, 10) || 1));
     range.value = v; num.value = v;
-    $("sealed-note").textContent = v < total ? `Chapters ${v + 1} to ${total} stay sealed` : "Nothing sealed: you finished the book";
-    range.setAttribute("aria-valuetext", `Finished chapter ${v} of ${total}`);
+    $("place").textContent = label(v);
+    $("sealed-note").textContent = v < total ? `${label(v + 1)} to the end stays sealed` : "Nothing sealed: you finished the book";
+    range.setAttribute("aria-valuetext", `Finished ${label(v)}, section ${v} of ${total}`);
     strip.childNodes.forEach((t, i) => {
-      t.className = "tick" + (i + 1 > v ? " sealed" : "") + (i + 1 === v ? " here" : "");
+      t.className = t.dataset.cls + (i + 1 > v ? " sealed" : "") + (i + 1 === v ? " here" : "");
     });
-    store.set(v);
+    store.set(`bookmark:${book}`, v);
   }
-
   range.addEventListener("input", () => setChapter(range.value));
   num.addEventListener("change", () => setChapter(num.value));
-
-  document.querySelectorAll(".examples button").forEach((b) =>
-    b.addEventListener("click", () => { $("question").value = b.textContent; $("question").focus(); }));
-
-  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
+  function showExamples() {
+    const ex = EXAMPLES[book] || { q: GENERIC, hint: "Move your bookmark back a few chapters and ask again: the answer can only use what you have read by then." };
+    $("examples").innerHTML = ex.q.map((q) => `<li><button type="button">${esc(q)}</button></li>`).join("");
+    $("examples").querySelectorAll("button").forEach((b) =>
+      b.addEventListener("click", () => { $("question").value = b.textContent; $("question").focus(); }));
+    $("hint").textContent = ex.hint;
+    $("question").placeholder = ex.q[0];
+  }
+  async function chooseBook(key) {
+    book = key; pick.value = key;
+    store.set("book", key);
+    const u = new URL(location.href); u.searchParams.set("book", key); history.replaceState(null, "", u);
+    $("result").innerHTML = "";
+    showExamples();
+    try {
+      const b = await (await fetch(`api/books/${encodeURIComponent(key)}`)).json();
+      labels = b.labels || [];
+    } catch { labels = []; }
+    total = labels.length || 1;
+    $("total").textContent = total;
+    $("first-label").textContent = label(1);
+    range.max = num.max = total;
+    drawStrip();
+    setChapter(parseInt(store.get(`bookmark:${key}`), 10) || Math.min(8, total));
+  }
+  pick.addEventListener("change", () => chooseBook(pick.value));
   const VERDICT = {
-    answered: (c) => `Checked: every claim is stated in the passages below, all from chapters 1 to ${c}.`,
-    not_found: (c) => `Nothing in chapters 1 to ${c} answers this. It may come later in the book.`,
-    blocked: (c) => `The safety check stopped the draft answers: they could not be backed by chapters 1 to ${c} alone.`,
+    answered: (w) => `Checked: every claim is stated in the passages below, all from ${w}.`,
+    not_found: (w) => `Nothing in ${w} answers this. It may come later in the book.`,
+    blocked: (w) => `The safety check stopped the draft answers: they could not be backed by ${w} alone.`,
     unavailable: () => "The language models did not respond. Ask again in a minute.",
   };
-
   function render(data, chapter) {
     const blocked = data.status === "blocked";
+    const w = `the book up to ${label(chapter)}`;
     const passages = (data.citations || []).map((p) => {
       const t = p.text.trim();
       const short = t.length > 260 ? t.slice(0, 260).replace(/\s+\S*$/, "") + " …" : t;
-      return `<details class="passage"><summary>Chapter ${p.chapter} passage</summary>
+      return `<details class="passage"><summary>${esc(p.label || label(p.chapter))}</summary>
         <blockquote><span class="short">${esc(short)}</span><span class="full">${esc(t)}</span></blockquote></details>`;
     }).join("");
     $("result").innerHTML = `<div class="answer${blocked ? " blocked" : ""}">
       <p class="answer-text">${esc(data.answer)}</p>
-      <p class="verdict${blocked ? " blocked" : ""}">${VERDICT[data.status](chapter)}${data.cached ? " Answered before, so no new model calls." : ""}</p>
+      <p class="verdict${blocked ? " blocked" : ""}">${VERDICT[data.status](w)}${data.cached ? " Answered before, so no new model calls." : ""}</p>
       ${passages}</div>`;
   }
-
   $("ask-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const question = $("question").value.trim();
     const chapter = parseInt(range.value, 10);
-    if (question.length < 3) return;
+    if (question.length < 3 || !book) return;
     const btn = $("ask-btn");
     btn.disabled = true; btn.textContent = "Asking";
     const started = Date.now();
-    $("result").innerHTML = `<div class="answer waiting"><p class="answer-text" id="wait">Searching chapters 1 to ${chapter}…</p>
-      <p class="verdict">Answers usually take 5 to 30 seconds: the agent searches, drafts, then the draft is checked.</p></div>`;
+    const searching = `Searching up to ${label(chapter)}…`;
+    $("result").innerHTML = `<div class="answer waiting"><p class="answer-text" id="wait">${esc(searching)}</p>
+      <p class="verdict">Answers usually take 10 to 60 seconds: the agent searches, drafts, then the draft is checked. The first question on a book also loads it.</p></div>`;
     const timer = setInterval(() => {
       const w = $("wait");
-      if (w) w.textContent = `Searching chapters 1 to ${chapter}… ${Math.round((Date.now() - started) / 1000)} s`;
+      if (w) w.textContent = `${searching} ${Math.round((Date.now() - started) / 1000)} s`;
     }, 1000);
     try {
       const r = await fetch("api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
-                                         body: JSON.stringify({ question, chapter }) });
+                                         body: JSON.stringify({ question, chapter, book }) });
       const data = await r.json();
       if (!r.ok) {
         const msg = data.error || (Array.isArray(data.detail) ? "The question must be 3 to 300 characters." : "Something went wrong.");
@@ -275,7 +317,6 @@
       btn.disabled = false; btn.textContent = "Ask";
     }
   });
-
   async function refreshBudget() {
     try {
       const h = await (await fetch("api/health")).json();
@@ -284,15 +325,17 @@
       return h;
     } catch { return {}; }
   }
-
   async function init() {
     $("mcp-url").textContent = new URL("mcp", location.href).href;
-    const h = await refreshBudget();
-    total = h.chapters || total;
-    $("total").textContent = total;
-    range.max = num.max = total;
-    drawStrip();
-    setChapter(store.get() || 8);
+    refreshBudget();
+    let lib = { books: [], default: null };
+    try { lib = await (await fetch("api/books")).json(); } catch {}
+    pick.innerHTML = lib.books.map((b) =>
+      `<option value="${esc(b.key)}">${esc(b.title)}${b.author ? ", " + esc(b.author) : ""}</option>`).join("");
+    const keys = lib.books.map((b) => b.key);
+    const wanted = [new URL(location.href).searchParams.get("book"), store.get("book"), lib.default];
+    const first = wanted.find((k) => k && keys.includes(k));
+    if (first) chooseBook(first);
   }
   init();
 })();

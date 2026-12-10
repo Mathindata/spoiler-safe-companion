@@ -2,8 +2,10 @@
 
     python -m companion.extract.run --book 1184 --expected 117
     python -m companion.extract.run --book 1184 --role gemma --upto 5
+    python -m companion.extract.run --key crime-and-punishment     a library book (verified split)
 
-Output: data/extraction/<book>/<role>/chNNN.json, one file per chapter.
+Output: data/extraction/<book or key>/<role>/chNNN.json, one file per chapter (section).
+For a library book the knowledge graph is used only if the manifest says graph = true.
 """
 
 from __future__ import annotations
@@ -33,9 +35,24 @@ def summarize(out_dir: Path) -> None:
               f"accepted links+facts: {accepted}")
 
 
+def library_sections(key: str):
+    """A library book's sections as chapters, exactly as `library verify` recorded them."""
+    from ..library.__main__ import _split, _text
+    from ..library.manifest import load_lock, load_manifest, text_hash
+
+    specs, lock = load_manifest(), load_lock()
+    if key not in specs or "sections" not in lock.get(key, {}):
+        raise SystemExit(f"{key}: not a verified library book (inspect and verify it first)")
+    text = _text(specs[key], lock)
+    if text_hash(text) != lock[key]["hash"]:
+        raise SystemExit(f"{key}: the text differs from the verified one")
+    return [s.as_chapter() for s in _split(specs[key], text, expected=lock[key]["sections"]).sections]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--book", type=int, default=1184)
+    ap.add_argument("--key", help="a library book from config/books.toml, split as verified")
     ap.add_argument("--expected", type=int, default=None, help="expected chapter count")
     ap.add_argument("--role", default="extractor,extractor_backup",
                     help="extractor model role(s), comma-separated; later ones take over if "
@@ -53,8 +70,12 @@ def main() -> None:
     load_env()
     roles = [r.strip() for r in args.role.split(",") if r.strip()]
     cfg = load_model(roles[0])
-    chapters = split_chapters(load_book(args.book), expected=args.expected)
-    out = Path("data/extraction") / str(args.book) / roles[0]
+    if args.key:
+        chapters = library_sections(args.key)
+        out = Path("data/extraction") / args.key / roles[0]
+    else:
+        chapters = split_chapters(load_book(args.book), expected=args.expected)
+        out = Path("data/extraction") / str(args.book) / roles[0]
     if args.restart_from:
         for p in out.glob("ch*.json"):
             if int(p.stem[2:]) >= args.restart_from:

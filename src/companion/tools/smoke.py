@@ -16,32 +16,51 @@ import time
 
 from mcp import Client
 
-EXPECTED_TOOLS = {"book_info", "search_passages", "resolve_name", "character_profile",
+EXPECTED_TOOLS = {"list_books", "book_info", "search_passages", "resolve_name", "character_profile",
                   "relationship", "timeline"}
 
 
+QUERIES = {"monte-cristo": "why was Dantes arrested"}
+GENERIC = "letter money house door said"  # words every novel has
+
+
 async def check(url: str) -> list[str]:
+    """Every book: search stays inside the book and the bookmark; bad input is refused."""
     problems = []
     async with Client(url) as c:
         names = {t.name for t in (await c.list_tools()).tools}
         if missing := EXPECTED_TOOLS - names:
             problems.append(f"missing tools: {sorted(missing)}")
-        info = json.loads((await c.call_tool("book_info", {})).content[0].text)
-        last = info["chapters"]
-        for chapter in sorted({min(3, last), min(8, last)}):
-            r = await c.call_tool("search_passages", {"query": "why was Dantes arrested",
-                                                      "upto_chapter": chapter, "k": 10})
-            if r.is_error:
-                problems.append(f"search at chapter {chapter} failed: {r.content[0].text}")
-                continue
-            got = [p["chapter"] for p in json.loads(r.content[0].text)["passages"]]
-            if not got:
-                problems.append(f"search at chapter {chapter} returned nothing")
-            if any(ch > chapter for ch in got):
-                problems.append(f"SPOILER: chapter {chapter} search returned chapters {got}")
-        r = await c.call_tool("search_passages", {"query": "x", "upto_chapter": last + 1})
-        if not r.is_error:
-            problems.append("an out-of-range chapter was accepted")
+        books = json.loads((await c.call_tool("list_books", {})).content[0].text)["books"]
+        if not books:
+            problems.append("the library is empty")
+        for book in books:
+            key, last = book["key"], book["sections"]
+            info = json.loads((await c.call_tool("book_info", {"book": key})).content[0].text)
+            if len(info["sections"]) != last:
+                problems.append(f"{key}: book_info lists {len(info['sections'])} sections, not {last}")
+            for chapter in sorted({min(3, last), min(8, last)}):
+                r = await c.call_tool("search_passages", {"query": QUERIES.get(key, GENERIC), "book": key,
+                                                          "upto_chapter": chapter, "k": 10})
+                if r.is_error:
+                    problems.append(f"{key}: search at section {chapter} failed: {r.content[0].text}")
+                    continue
+                out = json.loads(r.content[0].text)
+                got = [p["chapter"] for p in out["passages"]]
+                if not got:
+                    problems.append(f"{key}: search at section {chapter} returned nothing")
+                if any(ch > chapter for ch in got):
+                    problems.append(f"SPOILER: {key} search at section {chapter} returned {got}")
+                if out.get("book") != key:
+                    problems.append(f"{key}: search answered for book {out.get('book')!r}")
+            r = await c.call_tool("search_passages", {"query": "x", "book": key, "upto_chapter": last + 1})
+            if not r.is_error:
+                problems.append(f"{key}: an out-of-range section was accepted")
+            print(f"  {key}: {last} sections ok", flush=True)
+        if len(books) > 1:
+            r = await c.call_tool("search_passages", {"query": "x", "upto_chapter": 1})
+            if not r.is_error:
+                problems.append("a search with no book was accepted in a library of several books")
     return problems
 
 

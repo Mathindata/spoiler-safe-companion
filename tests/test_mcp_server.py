@@ -38,10 +38,10 @@ def test_every_content_tool_requires_the_chapter(server):
         async with Client(server) as c:
             return (await c.list_tools()).tools
     tools = {t.name: t for t in asyncio.run(go())}
-    assert set(tools) == {"book_info", "search_passages", "resolve_name", "character_profile",
-                          "relationship", "timeline"}
+    assert set(tools) == {"list_books", "book_info", "search_passages", "resolve_name",
+                          "character_profile", "relationship", "timeline"}
     for name, t in tools.items():
-        if name != "book_info":
+        if name not in ("book_info", "list_books"):
             assert "upto_chapter" in t.input_schema["required"], name
 
 

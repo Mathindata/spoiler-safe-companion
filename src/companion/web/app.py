@@ -4,8 +4,10 @@
 
 Routes
     GET  /              the reader page (static/index.html)
-    GET  /api/health    is it up, how far the stores reach, memory used, questions left today
-    POST /api/ask       {"question": str, "chapter": int} -> checked answer with its citations
+    GET  /api/health    is it up, the books, memory used, questions left today
+    GET  /api/books     the library: key, title, author, number of sections
+    GET  /api/books/{k} one book's section names (1 -> "Part 1, Chapter 1", ...)
+    POST /api/ask       {"question": str, "chapter": int, "book": str} -> checked answer
     /mcp                the same MCP server as companion.tools.mcp_server (Streamable HTTP)
 
 What the API returns, and what it never returns
@@ -19,7 +21,7 @@ Protecting the free API quota (the Gemini key is the owner's free tier)
       4-8 model calls each, against 500 a day for the main model), reset at midnight Pacific
       like Google's quota;
     - a per-visitor cap (PER_IP questions per PER_IP_WINDOW seconds, default 5 per 10 min);
-    - identical questions at the same chapter are answered from a cache, at no cost;
+    - identical questions at the same place in the same book come from a cache, at no cost;
     - one question runs at a time (the model calls are blocking, and the rate limits are
       per minute anyway); others wait their turn.
 
@@ -28,7 +30,8 @@ rate); with LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY set, every question is a
 Langfuse (see companion.monitor).
 
 Environment: GEMINI_API_KEY (without it, /api/ask says so; search and /mcp still work),
-BOOK, TITLE, AGENT_ROLES, JUDGE_ROLES ("none" to skip), DAILY_QUESTIONS, PER_IP,
+QDRANT_URL and QDRANT_API_KEY (the shared library collection; without them, the books
+stored on this machine), MAX_BOOKS_LOADED (default 2: memory), AGENT_ROLES, JUDGE_ROLES ("none" to skip), DAILY_QUESTIONS, PER_IP,
 PER_IP_WINDOW, ALLOWED_HOSTS (extra Host names for /mcp), RENDER_EXTERNAL_HOSTNAME (set by
 Render).
 """
@@ -51,11 +54,12 @@ from mcp import Client
 from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BaseModel, Field
 
-from ..agent.loop import FALLBACK, NOT_FOUND, UNAVAILABLE, Agent
-from ..guard.leak_guard import LeakGuard, NameIndex
+from ..agent.loop import Agent
+from ..guard.leak_guard import LeakGuard
 from ..llm import PACIFIC
 from ..monitor import Monitor, Stats, TracedClient, TracedGuard, TracedLLM, make_monitor
-from ..tools.mcp_server import build_server
+from ..store.library import Library, LoadedBook
+from ..tools.mcp_server import build_library_server
 
 STATIC = Path(__file__).parent / "static"
 
@@ -63,6 +67,7 @@ STATIC = Path(__file__).parent / "static"
 class Ask(BaseModel):
     question: str = Field(min_length=3, max_length=300)
     chapter: int = Field(ge=1)
+    book: str | None = Field(default=None, max_length=80)  # None: the only (or first) book
 
 
 @dataclass
@@ -102,16 +107,6 @@ class Limits:
         return None
 
 
-def _status(text: str, passed: bool, chapter: int) -> str:
-    if text == UNAVAILABLE:
-        return "unavailable"
-    if text == NOT_FOUND.format(c=chapter):
-        return "not_found"
-    if text == FALLBACK.format(c=chapter):
-        return "blocked"
-    return "answered" if passed else "blocked"
-
-
 def _peak_memory_mb() -> float | None:
     try:
         import resource  # not on Windows
@@ -128,16 +123,22 @@ def _transport_security() -> TransportSecuritySettings:
     return TransportSecuritySettings(enable_dns_rebinding_protection=True, allowed_hosts=hosts)
 
 
-def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
-               limits: Limits | None = None, cache_size: int = 500,
-               monitor: Monitor | None = None) -> FastAPI:
-    chapters = max(c.chapter for c in chunks)
-    server = build_server(retriever, graph, chapters=chapters, title=title)
+def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None, **kw) -> FastAPI:
+    """One book already in memory (the tests, and the original one-book setup)."""
+    library = Library.single(retriever, graph, list(chunks), title)
+    return create_library_app(library, (lambda _b: agent) if agent else None, **kw)
+
+
+def create_library_app(library: Library, make_agent: Callable[[LoadedBook], Agent] | None, *,
+                       limits: Limits | None = None, cache_size: int = 500,
+                       monitor: Monitor | None = None) -> FastAPI:
+    """`make_agent(book)` gives an agent whose guard knows that book's names (None: no model)."""
+    server = build_library_server(library)
     mcp_app = server.streamable_http_app(stateless_http=True, transport_security=_transport_security())
     limits = limits or Limits()
     monitor = monitor or Monitor()
     stats = Stats()
-    cache: OrderedDict[tuple[str, int], dict] = OrderedDict()
+    cache: OrderedDict[tuple[str, str, int], dict] = OrderedDict()
     turn = asyncio.Lock()
 
     @contextlib.asynccontextmanager
@@ -149,25 +150,46 @@ def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
     app = FastAPI(title="Spoiler-safe companion", lifespan=lifespan, docs_url="/api/docs",
                   openapi_url="/api/openapi.json")
 
+    def books_json():
+        return [{"key": i.key, "title": i.title, "author": i.author, "sections": i.sections}
+                for i in library.books()]
+
     @app.get("/", include_in_schema=False)
     def page():
         return FileResponse(STATIC / "index.html")
 
     @app.get("/api/health")
     def health():
-        return {"ok": True, "title": title, "chapters": chapters,
-                "knowledge_graph_upto": graph.last_chapter, "agent": agent is not None,
+        first = library.info[library.default()]
+        return {"ok": True, "title": first.title, "chapters": first.sections, "books": len(library.info),
+                "loaded": list(library._loaded), "agent": make_agent is not None,
                 "questions_left_today": limits.left_today(), "peak_memory_mb": _peak_memory_mb(),
                 "tracing": monitor.enabled, "stats": stats.summary()}
 
+    @app.get("/api/books")
+    def books():
+        return {"books": books_json(), "default": library.default()}
+
+    @app.get("/api/books/{key}")
+    def book(key: str):
+        if key not in library.info:
+            return JSONResponse({"error": f"unknown book {key!r}"}, 404)
+        b = library.get(key)
+        return {"key": key, "title": b.info.title, "author": b.info.author, "labels": b.labels,
+                "knowledge_graph_upto": b.graph.last_chapter if b.graph else 0}
+
     @app.post("/api/ask")
     async def ask(body: Ask, request: Request):
-        if body.chapter > chapters:
-            return JSONResponse({"error": f"chapter must be between 1 and {chapters}"}, 422)
-        if agent is None:
+        key_book = body.book or library.default()
+        if key_book not in library.info:
+            return JSONResponse({"error": f"unknown book {key_book!r}"}, 422)
+        sections = library.info[key_book].sections
+        if body.chapter > sections:
+            return JSONResponse({"error": f"chapter must be between 1 and {sections}"}, 422)
+        if make_agent is None:
             return JSONResponse({"error": "The model is not configured on this server "
                                           "(no GEMINI_API_KEY)."}, 503)
-        key = (" ".join(body.question.lower().split()), body.chapter)
+        key = (key_book, " ".join(body.question.lower().split()), body.chapter)
         if key in cache:
             cache.move_to_end(key)
             hit = {**cache[key], "cached": True}
@@ -180,17 +202,24 @@ def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
 
         t0 = time.monotonic()
         async with turn:
+            b = library.get(key_book)
+            label = b.label(body.chapter) if len(library.info) > 1 or b.labels[0] != "Chapter 1" else None
+            agent = make_agent(b)
             with monitor.observe("question", as_type="agent", root=True,
-                                 input={"question": body.question, "chapter": body.chapter}) as root:
+                                 input={"question": body.question, "chapter": body.chapter,
+                                        "book": key_book}) as root:
                 async with Client(server) as client:
-                    res = await agent.run(body.question, body.chapter, TracedClient(client, monitor))
-                status = _status(res.text, res.passed, body.chapter)
+                    res = await agent.run(body.question, body.chapter, TracedClient(client, monitor),
+                                          book=key_book, label=label)
+                status = res.outcome
                 root.update(output=res.text, metadata={"status": status, "citations": res.citations,
                                                        "checks": [v.check for v in res.verdicts]})
         out = {
             "answer": res.text,
             "status": status,
-            "citations": [{"ref": r, "chapter": res.evidence[r].chapter, "text": res.evidence[r].text}
+            "book": key_book,
+            "citations": [{"ref": r, "chapter": res.evidence[r].chapter,
+                           "label": b.label(res.evidence[r].chapter), "text": res.evidence[r].text}
                           for r in res.citations if r in res.evidence],
             "checks": [v.check + ("" if v.ok else " failed") for v in res.verdicts],  # names only
             "searches": sum("tool" in s for s in res.trace),
@@ -209,28 +238,30 @@ def create_app(retriever, graph, chunks, *, title: str, agent: Agent | None,
 
 
 def create_from_data() -> FastAPI:
-    """The real app: the book's stores from data/, models from config/models.toml."""
+    """The real app: the books stored locally or in Qdrant Cloud, models from config/models.toml."""
     from ..agent.ask import _client
     from ..llm import load_env
-    from ..store.cli import load_chunks, open_graph, open_retriever
+    from ..store.library import from_environment
 
     load_env()
-    book = int(os.environ.get("BOOK", 1184))
-    chunks, _ = load_chunks(book)
-    agent = None
+    library = from_environment(max_loaded=int(os.environ.get("MAX_BOOKS_LOADED", 2)))
+    if not library.info:
+        raise SystemExit("no books stored: run `python -m companion.library build` first")
     monitor = make_monitor()
+    make_agent = None
     if os.environ.get("GEMINI_API_KEY"):
         judge_roles = os.environ.get("JUDGE_ROLES", "gemma_fast,extractor")
         judge = None if judge_roles == "none" else TracedLLM(_client(judge_roles, 120), monitor, "judge")
         llm = TracedLLM(_client(os.environ.get("AGENT_ROLES", "extractor,extractor_backup"), 60),
                         monitor, "agent")
-        guard = TracedGuard(LeakGuard(NameIndex(chunks), judge=judge), monitor)
-        agent = Agent(llm, guard, max_steps=8, protocol="tools")
+
+        def make_agent(b: LoadedBook) -> Agent:  # cheap: the book's name index is already built
+            return Agent(llm, TracedGuard(LeakGuard(b.names, judge=judge), monitor),
+                         max_steps=8, protocol="tools", graph=b.graph is not None)
     limits = Limits(daily=int(os.environ.get("DAILY_QUESTIONS", 60)),
                     per_ip=int(os.environ.get("PER_IP", 5)),
                     window=float(os.environ.get("PER_IP_WINDOW", 600)))
-    return create_app(open_retriever(book), open_graph(book), chunks, agent=agent, limits=limits,
-                      title=os.environ.get("TITLE", "The Count of Monte Cristo"), monitor=monitor)
+    return create_library_app(library, make_agent, limits=limits, monitor=monitor)
 
 
 def main() -> None:
