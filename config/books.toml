@@ -1,0 +1,112 @@
+# The library: one entry per book. A book is built only after its split is verified.
+#
+#   key         library key, used in URLs and tool calls
+#   gutenberg   Project Gutenberg ebook number; 0 = look it up with `library resolve`
+#   levels      containers above chapters, outermost first ([] = chapters only)
+#   chapter     "chapter" ("CHAPTER IV" / "Chapter Four"), "bare" ("IV" alone on a line),
+#               or "either"
+#   epilogue    true when "EPILOGUE" / "FIRST EPILOGUE" are top-level containers
+#   graph       true for flagship books with a knowledge graph
+#
+# The heading styles below are first guesses. `library inspect <key>` shows what they find;
+# fix them here until the outline is right, then `library verify <key>` records the count.
+
+[[book]]
+key = "monte-cristo"
+title = "The Count of Monte Cristo"
+author = "Dumas"
+gutenberg = 1184
+legacy = true        # built by the original one-book pipeline; its chunks are kept as they are
+graph = true
+
+[[book]]
+key = "crime-and-punishment"
+title = "Crime and Punishment"
+author = "Dostoyevsky"
+gutenberg = 0
+levels = ["part"]
+chapter = "either"
+epilogue = true
+graph = true         # flagship: knowledge graph after `extract.run --key`
+
+[[book]]
+key = "brothers-karamazov"
+title = "The Brothers Karamazov"
+author = "Dostoyevsky"
+gutenberg = 0
+levels = ["part", "book"]
+chapter = "chapter"
+epilogue = true
+
+[[book]]
+key = "the-idiot"
+title = "The Idiot"
+author = "Dostoyevsky"
+gutenberg = 0
+levels = ["part"]
+chapter = "bare"
+
+[[book]]
+key = "notes-from-underground"
+title = "Notes from the Underground"
+author = "Dostoyevsky"
+gutenberg = 0
+levels = ["part"]
+chapter = "bare"
+
+[[book]]
+key = "anna-karenina"
+title = "Anna Karenina"
+author = "Tolstoy"
+gutenberg = 0
+levels = ["part"]
+chapter = "chapter"
+
+[[book]]
+key = "war-and-peace"
+title = "War and Peace"
+author = "Tolstoy"
+gutenberg = 0
+levels = ["book"]
+chapter = "chapter"
+epilogue = true
+
+[[book]]
+key = "resurrection"
+title = "Resurrection"
+author = "Tolstoy"
+gutenberg = 1938      # Louise Maude. (The Death of Ivan Ilych is only in a story collection here.)
+levels = ["book"]     # BOOK I. / CHAPTER I MASLOVA IN PRISON (titles on the heading line)
+chapter = "chapter"
+
+[[book]]
+key = "metamorphosis"
+title = "Metamorphosis"
+author = "Kafka"
+gutenberg = 0
+levels = []
+chapter = "bare"
+
+[[book]]
+key = "the-trial"
+title = "The Trial"
+author = "Kafka"
+gutenberg = 0
+levels = []
+chapter = "chapter"
+
+[[book]]
+key = "dead-souls"
+title = "Dead Souls"
+author = "Gogol"
+gutenberg = 0
+levels = ["part"]
+chapter = "chapter"
+
+[[book]]
+key = "fathers-and-sons"
+title = "Fathers and Children"
+author = "Turgenev"
+gutenberg = 0
+levels = []
+chapter = "chapter"

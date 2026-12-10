@@ -1,0 +1,129 @@
+{
+  "anna-karenina": {
+    "gutenberg": 1399,
+    "hash": "8c17942439a37d85",
+    "sections": 239,
+    "style": {
+      "chapter": "chapter",
+      "epilogue": false,
+      "levels": [
+        "part"
+      ]
+    }
+  },
+  "brothers-karamazov": {
+    "gutenberg": 28054,
+    "hash": "a8da4f61494ed71b",
+    "sections": 96,
+    "style": {
+      "chapter": "chapter",
+      "epilogue": true,
+      "levels": [
+        "part",
+        "book"
+      ]
+    }
+  },
+  "crime-and-punishment": {
+    "gutenberg": 2554,
+    "hash": "ca13494d1b2b07cb",
+    "sections": 41,
+    "style": {
+      "chapter": "either",
+      "epilogue": true,
+      "levels": [
+        "part"
+      ]
+    }
+  },
+  "dead-souls": {
+    "gutenberg": 1081,
+    "hash": "09dd2d70d89d7325",
+    "sections": 15,
+    "style": {
+      "chapter": "chapter",
+      "epilogue": false,
+      "levels": [
+        "part"
+      ]
+    }
+  },
+  "fathers-and-sons": {
+    "gutenberg": 30723,
+    "hash": "30eaf51468876db8",
+    "sections": 28,
+    "style": {
+      "chapter": "chapter",
+      "epilogue": false,
+      "levels": []
+    }
+  },
+  "metamorphosis": {
+    "gutenberg": 5200,
+    "hash": "966b9c1c7e0cb17f",
+    "sections": 3,
+    "style": {
+      "chapter": "bare",
+      "epilogue": false,
+      "levels": []
+    }
+  },
+  "notes-from-underground": {
+    "gutenberg": 600,
+    "hash": "0ed3fdada4fbbf8b",
+    "sections": 21,
+    "style": {
+      "chapter": "bare",
+      "epilogue": false,
+      "levels": [
+        "part"
+      ]
+    }
+  },
+  "resurrection": {
+    "gutenberg": 1938,
+    "hash": "5838958dfc1aa658",
+    "sections": 129,
+    "style": {
+      "chapter": "chapter",
+      "epilogue": false,
+      "levels": [
+        "book"
+      ]
+    }
+  },
+  "the-idiot": {
+    "gutenberg": 2638,
+    "hash": "bfb81db707d14263",
+    "sections": 50,
+    "style": {
+      "chapter": "bare",
+      "epilogue": false,
+      "levels": [
+        "part"
+      ]
+    }
+  },
+  "the-trial": {
+    "gutenberg": 7849,
+    "hash": "c68303ca3cb88e9a",
+    "sections": 10,
+    "style": {
+      "chapter": "chapter",
+      "epilogue": false,
+      "levels": []
+    }
+  },
+  "war-and-peace": {
+    "gutenberg": 2600,
+    "hash": "c7156148ecaa12b6",
+    "sections": 365,
+    "style": {
+      "chapter": "chapter",
+      "epilogue": true,
+      "levels": [
+        "book"
+      ]
+    }
+  }
+}
